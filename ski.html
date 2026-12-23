@@ -233,9 +233,16 @@ const fmtCM=v=>Number.isFinite(v)?Math.round(v)+"cm":"未取得";
 function stamp(t){return new Intl.DateTimeFormat("ja-JP",{timeZone:"Asia/Tokyo",month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).format(t);}
 const statusData={asOf:null,resorts:{}};
 async function loadStatus(){
- try{const r=await fetch("ski-status.json",{cache:"no-cache"});if(!r.ok)return;const j=await r.json();
-   if(j&&j.resorts&&typeof j.resorts==="object"){statusData.asOf=j.asOf;statusData.resorts=j.resorts;}}
- catch(e){}
+ const urls=["ski-status.json","https://raw.githubusercontent.com/NEKOMAKISARA/tsuruga-eco-navi/status-data/ski-status.json"];
+ for(const url of urls)try{
+   const r=await fetch(url,{cache:"no-cache",signal:AbortSignal.timeout?AbortSignal.timeout(5000):undefined});if(!r.ok)continue;const j=await r.json();
+   if(!j||!j.resorts||typeof j.resorts!=="object")continue;
+   for(const [name,entry] of Object.entries(j.resorts)){
+     const old=statusData.resorts[name],d=entry.statusAt||entry.asOf||j.asOf,prev=old&&(old.statusAt||old.asOf||statusData.asOf);
+     if(!old||Date.parse(d)>=Date.parse(prev))statusData.resorts[name]={...entry,asOf:entry.asOf||j.asOf};
+   }
+   if(!statusData.asOf||j.asOf>statusData.asOf)statusData.asOf=j.asOf;
+ }catch(e){}
 }
 function opInfo(r,k){
  const a=statusData.resorts[r.name],sel=dateKey(k),today=dateKey(0);
@@ -261,7 +268,9 @@ function badge(op){return `<span class="opbadge op-${op.kind}">${esc(op.label)}<
 function operationDetail(op){
  const a=op.raw;if(!a)return `<div class="opbox">${badge(op)}<br>公式のお知らせを確認してください。</div>`;
  const link=typeof a.source==="string"&&/^https:\/\//.test(a.source)?`<a href="${esc(a.source)}" target="_blank" rel="noopener">公式情報</a>`:"";
- const cm=Number.isFinite(a.observedSnowCm)?`<br>公式発表積雪：${fmtCM(a.observedSnowCm)}（${esc(a.observedAt?stamp(Date.parse(a.observedAt)):op.asOf)}${a.observedPoint?"・"+esc(a.observedPoint):""}）`:"";
+ const obsDate=Number.isFinite(Date.parse(a.observedAt))?stamp(Date.parse(a.observedAt)):op.asOf;
+ const obsLink=typeof a.observedSource==="string"&&/^https:\/\//.test(a.observedSource)?` <a href="${esc(a.observedSource)}" target="_blank" rel="noopener">積雪の出典</a>`:"";
+ const cm=Number.isFinite(a.observedSnowCm)?`<br>公式発表積雪：${fmtCM(a.observedSnowCm)}（${esc(obsDate)}${a.observedPoint?"・"+esc(a.observedPoint):""}）${obsLink}`:"";
  return `<div class="opbox">${badge(op)} <span class="mut">確認日：${esc(op.asOf||"不明")}</span>${cm}<br>${esc(a.note||"")}${link?" "+link:""}${op.kind==="unknown"?"<br>情報が古いため現在の営業は未確認。":""}</div>`;
 }
 function snowSum(p,from,to){ // snowfall は直前1時間。from の次の時刻から to を含める。
@@ -462,7 +471,7 @@ function drawMarks(items){
 function renderSearch(){
   const list=$("list"),L2=S.qList;
   list.innerHTML=L2.map((r,i)=>{const e=evalDay(r,S.day);if(e)return rowHtml(e,i);
-    return`<div class="row" data-id="${esc(r.id)}"><span class="rk">${i+1}</span><span class="nm">${esc(r.name)}<small>${S.from?"約"+fmtMin(r.est):""}</small></span><span class="sc"></span><span class="ln mut">${badge(opInfo(r,S.day))} リフト${r.n}本・予報未取得</span></div>`;}).join("")||
+    return`<div class="row" data-id="${esc(r.id)}"><span class="rk">${i+1}</span><span class="nm">${esc(r.name)}<small>${S.from?"約"+fmtMin(r.est):""}</small></span><span class="sc"></span><span class="ln mut">${badge(opInfo(r,S.day))} 地図登録リフト${r.n}本・予報未取得</span></div>`;}).join("")||
     `<div class="mut" style="padding:8px 10px">「${esc(S.q)}」に合うスキー場がありません</div>`;
   drawMarks(L2);
   if(S.open)drawDetail();
@@ -733,7 +742,7 @@ function drawDetail(){
   const e=evalDay(r,S.day),dl=$("dl"),d=dayStart(S.day),wd="日月火水木金土"[d.getDay()];
   const el=ELEV[r.id],base=el?el.base:[r.c[0],r.c[1]];
   let h=`<h2><span>${esc(r.name)}</span><button class="close" id="dClose" aria-label="閉じる">✕</button></h2>`;
-  h+=`<div class="mut" style="font-size:12px">${d.getMonth()+1}/${d.getDate()}(${wd})・リフト${r.n}本${el?`・山麓${el.base[2]}m${el.top[2]-el.base[2]>=80?`／山頂${el.top[2]}m`:""}`:""}${e?`・${e.tt.ok?"":"約"}${fmtMin(e.tt.m)}${e.tt.km?`（${e.tt.km}km）`:""}`:""}</div>`;
+  h+=`<div class="mut" style="font-size:12px">${d.getMonth()+1}/${d.getDate()}(${wd})・地図登録リフト${r.n}本${el?`・山麓${el.base[2]}m${el.top[2]-el.base[2]>=80?`／山頂${el.top[2]}m`:""}`:""}${e?`・${e.tt.ok?"":"約"}${fmtMin(e.tt.m)}${e.tt.km?`（${e.tt.km}km）`:""}`:""}</div>`;
   const q=encodeURIComponent(r.name);
   h+=operationDetail(opInfo(r,S.day));
   h+=`<div class="acts"><a href="https://www.google.com/search?q=${q}+%E5%96%B6%E6%A5%AD%E7%8A%B6%E6%B3%81+%E7%A9%8D%E9%9B%AA" target="_blank" rel="noopener">営業状況・積雪</a>`+
