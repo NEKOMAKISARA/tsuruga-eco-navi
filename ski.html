@@ -489,6 +489,115 @@ header:before{display:none}
 .hr b,.wk div b{font-family:KawasakiAlpine,var(--jp);font-size:13px}
 @media(max-width:360px){#sorts{gap:3px}#sorts .menu-tile{min-height:56px;border-radius:11px!important}#sorts .menu-tile .menu-illustration{width:34px;height:34px}#sorts .menu-tile span{font-size:10px}.brand-name{font-size:16px}.brand-emblem{width:24px}.dl{--rulerWidth:48px}.scene-depth-value{font-size:67px}.ruler-tick.major b{font-size:15px;min-width:25px}}
 
+
+/* Game-home inspired action dock. The art intentionally extends beyond its pill. */
+#sorts{gap:3px;padding:9px 0 5px;overflow:visible;position:relative}
+#sorts .menu-tile,#sorts .menu-tile.on{height:76px;min-height:76px;position:relative;overflow:visible!important;border:0!important;border-radius:0!important;box-shadow:none!important;filter:none!important;background:transparent!important;padding:0!important;align-items:center;justify-content:flex-end;isolation:isolate}
+#sorts .menu-tile:before{position:absolute;content:"";inset:31px 0 0;border-radius:13px;background:linear-gradient(#fff,#f2faff);border:1px solid #d2e8f5;box-shadow:0 3px 7px #5891c418;z-index:-1;transition:background .16s,border .16s,transform .14s}
+#sorts .menu-tile:focus-visible{outline:2px solid #167bd0;outline-offset:2px;border-radius:12px!important}
+#sorts .menu-tile.on:before{background:linear-gradient(#e3f8ff,#ccecff);border:1px solid #59b4e8;box-shadow:0 2px 6px #60a9ea35}
+#sorts .menu-tile .menu-illustration{position:absolute;top:-3px;left:50%;margin-left:-29px;width:58px;height:58px;object-fit:contain;pointer-events:none;filter:drop-shadow(0 4px 3px #547eaa28);transform-origin:50% 88%;z-index:2}
+#sorts .menu-tile span{position:relative;z-index:2;font-size:12px;font-weight:850;margin:0 0 7px;line-height:1;white-space:nowrap}
+#sorts .menu-tile.on:after{height:3px;bottom:0;left:22%;right:22%;border-radius:3px 3px 0 0;background:#26a7e3;z-index:3}
+#sorts .menu-tile:active .menu-illustration{transform:translateY(4px) scale(1.06,.83)}
+#sorts .menu-tile.on .menu-illustration{animation:iconJump .43s cubic-bezier(.2,.78,.32,1) both}
+@keyframes iconJump{0%{transform:translateY(4px) scale(1.08,.84) rotate(-2deg)}30%{transform:translateY(-12px) scale(.98,1.08) rotate(4deg)}58%{transform:translateY(-5px) scale(1.03,.98) rotate(-3deg)}79%{transform:translateY(1px) scale(1.07,.91)}100%{transform:translateY(0) scale(1)}}
+.dl .acts a{position:relative;overflow:visible!important;min-height:67px;display:flex;align-items:center;justify-content:flex-end;background:transparent!important;box-shadow:none!important;padding:0 2px 6px!important;isolation:isolate}
+.dl .acts a:before{position:absolute;content:"";inset:25px 0 0;border-radius:13px;background:#fffffff5;border:1px solid #d9e9f4;box-shadow:0 2px 5px #7ca9c721;z-index:-1}
+.dl .acts img,.dl .acts .action-vector{position:absolute;left:50%;margin-left:-24px;top:-2px;width:48px;height:48px;object-fit:contain;pointer-events:none;filter:drop-shadow(0 2px 2px #699fc339)}
+.dl .acts a.tapFx img,.dl .acts a.tapFx .action-vector{animation:iconJump .43s cubic-bezier(.2,.78,.32,1)}
+.dl .acts span{font-size:10px;font-weight:730;line-height:1.07;position:relative;z-index:2}
+/* Calendar: a single selected date replaces the always-scrolling row. */
+.opts#filterRow{position:relative;display:flex;gap:5px;justify-content:space-between;align-items:center;flex-wrap:nowrap;padding:6px 0 0;font-size:12px;min-height:39px}
+#dayToggle{flex:0 0 auto;display:flex;align-items:center;gap:3px;font-weight:850;padding:4px 6px!important;min-height:33px;border-radius:11px!important;color:#236c9c}
+.calendar-symbol{width:21px;height:21px;flex:0 0 auto}
+.calendar-chevron{width:6px;height:6px;border-right:2px solid #3b8cb5;border-bottom:2px solid #3b8cb5;transform:rotate(45deg);margin-left:4px;margin-right:3px;margin-top:-3px;transition:transform .15s}
+#dayToggle[aria-expanded="true"] .calendar-chevron{transform:rotate(225deg);margin-top:3px}
+#filterRow label{font-size:11px;white-space:nowrap;gap:3px}
+#filterRow select{min-height:30px;padding:2px 3px;font-size:12px}
+.calendar-pop{position:absolute;top:calc(100% + 6px);left:0;width:min(360px,100%);z-index:1101;background:#fff;border:1px solid #cee3f2;border-radius:18px;padding:12px 12px 14px;box-shadow:0 12px 32px #255a8750;max-height:min(69dvh,560px);overflow:auto;animation:calendarEnter .19s ease-out both}
+.calendar-pop[hidden]{display:none}
+@keyframes calendarEnter{from{opacity:0;transform:translateY(-7px) scale(.98)}to{opacity:1;transform:none}}
+.calendar-head{display:flex;justify-content:space-between;align-items:center;color:#194c73;font-size:16px;padding-bottom:4px}
+.cal-close{background:#eaf5fc;border:0;border-radius:10px;width:33px;height:33px;color:#236c9c;font-size:22px;line-height:30px}
+.cal-month{font-size:13px;font-weight:850;color:#205e88;padding:9px 1px 5px}
+.cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;align-items:stretch}
+.cal-wk{text-align:center;font-size:11px;font-weight:700;color:#55788e;padding-bottom:2px}
+.cal-day{min-height:39px;border:1px solid #d6e6f2;background:#f5faff;border-radius:10px;color:#22577f;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:1px;padding:4px 2px;transition:transform .12s,background .14s}
+.cal-day b{font-family:KawasakiAlpine,var(--jp);font-size:18px;line-height:1}
+.cal-day small{font-size:9px;color:#487c9e}
+.cal-wk.hol,.cal-day.hol{color:#b74c60}.cal-wk.sat,.cal-day.sat{color:#1976b8}
+.cal-day.on{background:linear-gradient(145deg,#5ecaf0,#1a83d0);border-color:#2283ca;box-shadow:0 2px 4px #4ca6d740;color:white;font-weight:900}
+.cal-day.on small{color:#edf9ff}
+.cal-day:active{transform:scale(.91)}
+.cal-empty{height:39px}
+@media(max-width:360px){#sorts .menu-tile,#sorts .menu-tile.on{height:68px;min-height:68px}#sorts .menu-tile .menu-illustration{width:54px;height:54px;margin-left:-27px}#sorts .menu-tile span{font-size:10px}.opts#filterRow{gap:3px;flex-wrap:wrap}#dayToggle{font-size:11px;padding:3px 5px!important}.calendar-symbol{width:18px;height:18px}#filterRow label{font-size:10px}}
+
+
+/* Home screen redesign. It is not a re-skin of the original toolbar. */
+body{background:linear-gradient(165deg,#f6fbff,#e8f5fd 43%,#f4f9ff)}
+header{padding:max(7px,env(safe-area-inset-top)) 12px 9px;background:#fffffff5;box-shadow:0 3px 17px #688cb51c;border:0;backdrop-filter:blur(10px)}
+header .bar{min-height:36px;margin-bottom:4px}
+.bar .ttl{gap:6px;height:33px}
+.bar .ttl .brand-name{font-size:20px}
+.bar .from{justify-content:flex-end;gap:3px}
+#locBtn{padding:4px 8px!important;font-size:11px;min-height:30px;border:0!important;background:#eaf5fd!important;color:#2c78aa}
+.from span{font-size:10px;max-width:75px}
+.opts#filterRow{display:grid;grid-template-columns:1.13fr 1fr .72fr;gap:7px;padding:2px 0 6px;min-height:37px}
+#dayToggle,.home-control{min-width:0;min-height:35px;display:flex;align-items:center;justify-content:center;gap:4px;border:0!important;background:#eaf5fd!important;color:#235e8c;box-shadow:none!important;font-weight:800;font-size:12px;padding:3px 6px!important;border-radius:11px!important}
+#dayToggle{justify-content:space-between}
+.home-control svg,.home-control img{width:22px;height:22px;object-fit:contain;flex:0 0 auto}
+.home-control.on{background:#d3ecff!important;color:#1878b5!important}
+.home-control span{white-space:nowrap;min-width:0}
+#mapToggle img{width:25px;height:25px}
+.srch{position:relative;padding:0}
+.srch input{height:35px;border:0;background:#eef5fb;border-radius:12px;padding-left:36px;font-size:16px}
+.search-symbol{position:absolute;left:10px;top:6px;width:23px;height:23px;pointer-events:none}
+#map{height:clamp(170px,28dvh,260px);border-bottom:1px solid #c1def0}
+#map[hidden]{display:none}
+.condition-pop{position:absolute;left:0;right:0;top:calc(100% + 6px);max-height:70dvh;overflow:auto;background:white;border:1px solid #d2e6f2;border-radius:18px;box-shadow:0 12px 32px #255a8750;z-index:1102;padding:12px;animation:calendarEnter .19s ease-out}
+.condition-pop[hidden]{display:none}
+#filterRow .condition-pop label{font-size:14px;display:flex;justify-content:space-between;align-items:center;white-space:normal;padding:9px 5px;min-height:42px;gap:10px;color:#285c83;font-weight:700}
+#filterRow .condition-pop select{font-size:14px;padding:5px 12px;border:1px solid #bcd9eb;border-radius:9px;background:#f5faff}
+#filterRow .condition-pop label.condition-check{justify-content:flex-start}
+.condition-check input{width:20px;height:20px}
+.condition-done{width:100%;margin-top:6px}
+.calendar-pop{top:calc(100% + 6px);left:0;width:min(360px,100%);z-index:1103}
+.home-list-head{padding:10px 14px 2px;display:flex;align-items:center;justify-content:space-between;gap:8px;color:#1e5a88}
+.home-list-head strong{font-size:15px;font-weight:850;letter-spacing:-.02em}
+.list-count{color:#6c879d;font-size:12px;font-weight:700;white-space:nowrap}
+#status{padding:3px 14px;background:transparent;color:#69839a;font-size:10px}
+#status:empty{display:none}
+#list{padding:7px 10px calc(108px + env(safe-area-inset-bottom))}
+.row{margin-bottom:9px;border-radius:17px!important;padding:12px 10px;gap:4px 8px}
+.row .nm{font-size:15px}
+.row.featured{padding:14px 12px 12px;background:linear-gradient(100deg,#fffffffc 0%,#f8fdfff5 42%,#ffffff9c 100%),url("ski-assets/alpine-slope.webp") right 26%/cover no-repeat!important;box-shadow:0 5px 20px #5288c32d!important;border:1px solid #c0e5f7!important;grid-template-columns:23px minmax(0,1fr) auto}
+.row.featured .nm{font-size:17px;font-weight:900;color:#183f65}
+.row.featured .nm small{font-size:11px}
+.row.featured .rk{background:#1478c9!important;color:#fff!important;border-radius:7px;line-height:24px}
+.row.featured .sc{font-size:28px;line-height:1.10;background:#dff2ff;letter-spacing:-.02em}
+.row.featured .metric{background:#e6f5ffeb;box-shadow:0 1px 4px #698aac13}
+.row.featured .metric:nth-child(2){background:#e9f9f6ee}
+.row.featured .metric:nth-child(3){background:#f1f6ffed}
+.row.featured .metrics{gap:5px}
+.row.featured .metric b{font-size:25px}
+.row.featured .metric:last-child b{font-size:14px}
+.row.featured .wxline{border-top-color:#d0e7f6}
+/* Thumb-reachable action dock. Bigger touch targets with art extending from a
+   lower pill. Search suspends the sort dock so results retain full height. */
+#menuDock{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:min(520px,100%);z-index:1100;border-top:1px solid #d3e9f5;border-radius:22px 22px 0 0;background:linear-gradient(180deg,#ffffffed,#f2f9fffa);box-shadow:0 -5px 22px #6997b72c;backdrop-filter:blur(12px);padding:0 9px max(5px,env(safe-area-inset-bottom));overflow:visible}
+#menuDock[hidden]{display:none}
+.dock-indicator{position:absolute;right:14px;left:14px;top:3px;color:#688ba4;font-size:9px;text-align:center;line-height:1.1;pointer-events:none}
+#menuDock #sorts{padding:10px 0 4px;gap:3px}
+#menuDock #sorts .menu-tile{height:72px;min-height:72px}
+#menuDock #sorts .menu-tile:before{inset:27px 0 0;border-radius:12px}
+#menuDock #sorts .menu-tile .menu-illustration{top:-3px;width:57px;height:57px;margin-left:-28.5px}
+#menuDock #sorts .menu-tile span{margin-bottom:7px;font-size:11px}
+#menuDock #sorts .menu-tile.on .menu-illustration{animation:iconJump .43s cubic-bezier(.2,.78,.32,1) both}
+#menuDock #sorts .menu-tile:focus-visible{outline-offset:0}
+@media(max-width:360px){header{padding-left:8px;padding-right:8px}.bar .ttl .brand-name{font-size:17px}.opts#filterRow{gap:4px}.home-control{font-size:11px}.home-control img,.home-control svg{width:19px;height:19px}#menuDock{padding-left:6px;padding-right:6px}#menuDock #sorts{gap:2px}#menuDock #sorts .menu-tile .menu-illustration{width:51px;height:51px;margin-left:-25.5px}#menuDock #sorts .menu-tile span{font-size:10px}.row.featured .nm{font-size:15px}}
+@media(min-width:560px){#menuDock{box-shadow:0 -5px 24px #396d9f31}}
+
 /* Responsive motion, only on deliberate navigation (not background forecast refreshes). */
 @keyframes panelEnter{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
 @keyframes cardEnter{from{opacity:.2;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
@@ -515,15 +624,19 @@ header:before{display:none}
     <b class="ttl" aria-label="カワサキサーチ"><svg viewBox="0 0 51 38" class="brand-emblem" aria-hidden="true"><path fill="#187dc0" d="M1 33 20 4l8 13 7-8 15 24H39L35 24l-7 9-9-16L11 33Z"/><path fill="#5ee1e5" d="m11 33 8-12 9 12h-7l-2-5-3 5ZM35 14l8 11-8-5-7 8 3-9Z"/><path fill="#fff" d="m17 9 3-5 8 13-6-4-4 3Z"/></svg><span class="brand-name">カワサキサーチ</span></b>
     <div class="from"><button class="btn" id="locBtn">現在地</button><span id="fromTx"></span></div>
   </div>
-  <div class="chips" id="days"></div>
-  <div class="opts">
-    <label>片道<select id="lim"><option value="1.5">1時間半</option><option value="2">2時間</option><option value="3">3時間</option><option value="4">4時間</option><option value="5">5時間</option><option value="6">6時間</option><option value="7">7時間</option><option value="8">8時間</option><option value="9">9時間</option></select>まで</label>
-    <label><input type="checkbox" id="small">小さいスキー場も</label>
+  <div class="opts" id="filterRow">
+    <button class="btn calendar-toggle" id="dayToggle" type="button" aria-expanded="false" aria-controls="days" aria-haspopup="dialog"><svg class="calendar-symbol" viewBox="0 0 28 28" aria-hidden="true"><rect x="4" y="5" width="20" height="19" rx="4" fill="#e8f6ff" stroke="#2685c4" stroke-width="2"/><path d="M4 11h20M10 3v5M18 3v5" stroke="#2685c4" stroke-width="2.2" stroke-linecap="round"/><rect x="9" y="14" width="4" height="4" rx="1" fill="#39a9db"/><rect x="15" y="14" width="4" height="4" rx="1" fill="#a2d6ed"/><rect x="9" y="20" width="4" height="2" rx="1" fill="#a2d6ed"/></svg><span id="daySelected">日付</span><span class="calendar-chevron"></span></button>
+    <div id="days" class="calendar-pop" role="dialog" aria-label="予報日を選択" hidden></div>
+    <button class="btn home-control" id="conditionsButton" type="button" aria-expanded="false" aria-controls="conditionsPop"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M5 8h18M5 14h18M5 20h18" stroke="#3987b5" stroke-width="2.2" stroke-linecap="round"/><circle cx="11" cy="8" r="3" fill="#6cceec" stroke="#277ead" stroke-width="1.5"/><circle cx="18" cy="14" r="3" fill="#6cceec" stroke="#277ead" stroke-width="1.5"/><circle cx="10" cy="20" r="3" fill="#6cceec" stroke="#277ead" stroke-width="1.5"/></svg><span id="conditionLabel">条件</span><span class="calendar-chevron"></span></button>
+    <button class="btn home-control" id="mapToggle" type="button" aria-expanded="false"><img src="ski-assets/menu-course.webp" alt="" width="24" height="24"><span>地図</span></button>
+    <div class="condition-pop" id="conditionsPop" role="dialog" aria-label="検索条件" hidden><div class="calendar-head"><b>検索条件</b><button type="button" id="conditionClose" class="cal-close" aria-label="閉じる">×</button></div>
+      <label for="lim">片道の所要時間<select id="lim"><option value="1.5">1時間半</option><option value="2">2時間</option><option value="3">3時間</option><option value="4">4時間</option><option value="5">5時間</option><option value="6">6時間</option><option value="7">7時間</option><option value="8">8時間</option><option value="9">9時間</option></select></label>
+      <label class="condition-check"><input type="checkbox" id="small">小さいスキー場も表示</label><button type="button" class="btn on condition-done" id="conditionDone">閉じる</button></div>
   </div>
-  <div class="srch"><input id="q" type="search" placeholder="スキー場をさがす" enterkeyhint="search" autocomplete="off"></div>
-  <div class="chips" id="sorts"></div>
+  <div class="srch"><svg viewBox="0 0 24 24" aria-hidden="true" class="search-symbol"><circle cx="10" cy="10" r="6" fill="none" stroke="#5d9ac7" stroke-width="2.4"/><path d="m15 15 5 5" stroke="#5d9ac7" stroke-width="2.4" stroke-linecap="round"/></svg><input id="q" type="search" placeholder="スキー場をさがす" enterkeyhint="search" autocomplete="off"></div>
 </header>
-<main><div class="mapbar"><span>スキー場マップ</span><button id="mapToggle" type="button" aria-expanded="true">地図を隠す</button></div><div id="map"></div><div id="listWrap"><div id="status"></div><div id="list"></div></div></main>
+<main><div id="map" hidden></div><div id="listWrap"><div class="home-list-head"><strong id="listHeading">スキー場</strong><span id="listCount" class="list-count"></span></div><div id="status"></div><div id="list"></div></div></main>
+<nav id="menuDock" aria-label="並べ替え"><div class="dock-indicator">並べ替え</div><div class="chips" id="sorts"></div></nav>
 <div id="detail" hidden><div class="dl" id="dl"></div></div>
 <script>
 "use strict";
@@ -605,7 +718,7 @@ function searchDb(q){
 }
 let qTimer=0;
 function onQuery(){
-  const q=$("q").value.trim();S.q=q;$("sorts").hidden=!!q;hh();
+  const q=$("q").value.trim();S.q=q;$("sorts").hidden=!!q;$("menuDock").hidden=!!q;hh();
   if(!q){S.qList=[];setStatus("");render();fitted="";fitMap();return;}
   S.qList=searchDb(q);render();
   setStatus(S.qList.length?`${S.qList.length}か所`:"");
@@ -851,11 +964,11 @@ let fitted="";
 function fitMap(){if(S.q||$("map").hidden)return;const k=S.from+"|"+S.lim;if(fitted===k||!S.cands.length)return;fitted=k;
   const b=L.latLngBounds([S.from,...S.cands.map(r=>r.c)]);map.fitBounds(b,{padding:[20,20]});}
 function rowHtml(e,i){
- const lbl=S.q?"total":S.sort;
+ const lbl=S.q?"total":S.sort;const featured=i===0&&!S.q&&!e.op.blocked&&S.sort==="total";
  const sc=e.op.blocked?"—":lbl==="near"?fmtMin(e.tt.m):`${Math.round(e.total*10)/10}<small>点</small>`;
  const qs=e.qs[0],quality=qs.every(q=>q?.k===qs[0]?.k)?qChip(qs[0]):qs.map(qChip).join("");
  const depth=e.P.length>1&&Number.isFinite(e.dep)&&Number.isFinite(e.depB)?"上"+Math.round(e.dep)+"／下"+Math.round(e.depB)+"cm":e.P.length>1?"上"+fmtCM(e.dep)+"／下"+fmtCM(e.depB):fmtCM(e.depB);
- return `<div class="row${i<3&&!S.q&&!e.op.blocked?" top3":""}" data-id="${esc(e.r.id)}"><span class="rk">${i+1}</span>`+
+ return `<div class="row${i<3&&!S.q&&!e.op.blocked?" top3":""}${featured?" featured":""}" data-id="${esc(e.r.id)}"><span class="rk">${i+1}</span>`+
  `<span class="nm">${esc(e.r.name)}<small>${S.from?(e.tt.ok?"":"約")+fmtMin(e.tt.m):""}</small></span><span class="sc">${sc}</span>`+
  `<div class="ln"><div class="opline">${badge(e.op)}<span class="qs">${quality}</span></div>`+
  `<div class="metrics"><div class="metric"><small>日降雪</small><b>${fmtCM(e.dayTotal)}</b></div><div class="metric"><small>朝まで</small><b>${fmtCM(e.nw)}</b></div><div class="metric"><small>8時予想積雪</small><b>${depth}</b></div></div>`+
@@ -873,6 +986,7 @@ function renderSearch(){
   list.innerHTML=L2.map((r,i)=>{const e=evalDay(r,S.day);if(e)return rowHtml(e,i);
     return`<div class="row" data-id="${esc(r.id)}"><span class="rk">${i+1}</span><span class="nm">${esc(r.name)}<small>${S.from?"約"+fmtMin(r.est):""}</small></span><span class="sc"></span><span class="ln mut">${badge(opInfo(r,S.day))} 地図登録リフト${r.n}本・予報未取得</span></div>`;}).join("")||
     `<div class="mut" style="padding:8px 10px">「${esc(S.q)}」に合うスキー場がありません</div>`;
+  $("listHeading").textContent="検索結果";$("listCount").textContent=L2.length+"件";
   drawMarks(L2);
   if(S.open)drawDetail();
 }
@@ -886,16 +1000,48 @@ function render(){
   S.ev=ev;
   list.innerHTML=ev.map((e,i)=>rowHtml(e,i)).join("")||
     (S.cands.length&&!Object.keys(S.W).length?"":`<div class="mut" style="padding:8px 10px">予報未取得</div>`);
+  $("listHeading").textContent=S.sort==="total"?"おすすめのスキー場":SORTS.find(x=>x[0]===S.sort)[1]+"順";$("listCount").textContent=ev.length+"件";
   drawMarks(ev.map(e=>e.r));
   if(S.open)drawDetail();
 }
 function dayChips(){
-  const box=$("days");let h="";
-  for(let k=0;k<NDAY;k++){const d=dayStart(k),w="日月火水木金土"[d.getDay()],cls=isHol(d)||d.getDay()===0||yearEnd(d)?"hol":d.getDay()===6?"sat":"";
-    h+=`<button class="btn${k===S.day?" on":""}" data-k="${k}">${k===0?"今日":k===1?"明日":""} ${d.getMonth()+1}/${d.getDate()}<span class="${cls}">(${w})</span></button>`;}
-  box.innerHTML=h;
-  const on=box.querySelector(".on");if(on)on.scrollIntoView({block:"nearest",inline:"nearest"});
+ const box=$("days"),now=dayStart(0),selected=dayStart(S.day),months=new Map();
+ $("daySelected").textContent=`${selected.getMonth()+1}/${selected.getDate()}(${"日月火水木金土"[selected.getDay()]})`;
+ for(let k=0;k<NDAY;k++){
+   const d=dayStart(k),key=`${d.getFullYear()}-${d.getMonth()}`;
+   if(!months.has(key))months.set(key,[]);months.get(key).push({d,k});
+ }
+ let h='<div class="calendar-head"><b>予報日</b><button type="button" class="cal-close" aria-label="閉じる">×</button></div>';
+ for(const entries of months.values()){
+   const first=entries[0].d;h+=`<div class="cal-month">${first.getFullYear()}年 ${first.getMonth()+1}月</div><div class="cal-grid"><span class="cal-wk hol">日</span><span class="cal-wk">月</span><span class="cal-wk">火</span><span class="cal-wk">水</span><span class="cal-wk">木</span><span class="cal-wk">金</span><span class="cal-wk sat">土</span>`;
+   for(let blank=0;blank<first.getDay();blank++)h+='<span class="cal-empty"></span>';
+   for(const {d,k} of entries){
+     const weekend=isHol(d)||d.getDay()===0?" hol":d.getDay()===6?" sat":"";
+     h+=`<button type="button" class="cal-day${weekend}${k===S.day?" on":""}" data-k="${k}" aria-label="${d.getFullYear()}年${d.getMonth()+1}月${d.getDate()}日" aria-pressed="${k===S.day}"><b>${d.getDate()}</b>${k===0?'<small>今日</small>':k===1?'<small>明日</small>':''}</button>`;
+   }h+='</div>';
+ }
+ box.innerHTML=h;
 }
+function setCalendar(open,focus=false){
+ if(open)setConditions(false);
+ const box=$("days"),btn=$("dayToggle");box.hidden=!open;btn.setAttribute("aria-expanded",String(open));
+ if(open){dayChips();if(focus)box.querySelector(".cal-day.on")?.focus();}
+ else if(focus)btn.focus();
+}
+function updateConditionLabel(){if(!S.lim)return;$("conditionLabel").textContent="片道"+(S.lim==="1.5"?"1.5":S.lim)+"h";}
+function setConditions(open,focus=false){
+ const p=$("conditionsPop"),b=$("conditionsButton");
+ if(!p)return;p.hidden=!open;b.setAttribute("aria-expanded",String(open));
+ if(open){setCalendar(false);if(focus)$("lim").focus();}
+ else if(focus)b.focus();
+}
+$("conditionsButton").onclick=()=>setConditions($("conditionsPop").hidden,true);
+$("conditionClose").onclick=$("conditionDone").onclick=()=>setConditions(false,true);
+document.addEventListener("pointerdown",e=>{if(!$("conditionsPop").hidden&&!e.target.closest("#conditionsPop,#conditionsButton"))setConditions(false);},{passive:true});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("conditionsPop").hidden){setConditions(false,true);e.stopPropagation();}});
+$("dayToggle").onclick=()=>setCalendar($("days").hidden,true);
+document.addEventListener("pointerdown",e=>{if(!$("days").hidden&&!e.target.closest("#days,#dayToggle"))setCalendar(false);},{passive:true});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("days").hidden){setCalendar(false,true);e.stopPropagation();}});
 const MENU_ART={total:"overall",snow:"quality",new:"fresh",depth:"depth",sky:"weather",wind:"wind",near:"distance"};
 function menuArt(key){return `<img class="menu-illustration" src="ski-assets/menu-${key}.webp" width="52" height="52" alt="" draggable="false">`;}
 function sortChips(){$("sorts").innerHTML=SORTS.map(([k,t])=>`<button class="btn menu-tile${k===S.sort?" on":""}" data-s="${k}" aria-pressed="${k===S.sort}">${menuArt(MENU_ART[k])}<span>${t}</span></button>`).join("");}
@@ -1250,21 +1396,21 @@ document.addEventListener("pointerup",e=>{
 $("detail").addEventListener("click",e=>{if(e.target.id==="detail")closeDetail();});
 
 /* ---- 操作 ---- */
-$("days").addEventListener("click",e=>{const b=e.target.closest("[data-k]");if(!b)return;S.day=+b.dataset.k;dayChips();render();listMotion();});
+$("days").addEventListener("click",e=>{if(e.target.closest(".cal-close")){setCalendar(false,true);return;}const b=e.target.closest("[data-k]");if(!b)return;S.day=+b.dataset.k;dayChips();setCalendar(false,true);render();listMotion();});
 $("sorts").addEventListener("click",e=>{const b=e.target.closest("[data-s]");if(!b)return;S.sort=b.dataset.s;sortChips();render();listMotion();});
 $("list").addEventListener("click",e=>{const b=e.target.closest(".row");if(b)openDetail(b.dataset.id);});
 $("locBtn").addEventListener("click",locate);
 $("q").addEventListener("input",()=>{onQuery();listMotion();});
 $("q").addEventListener("keydown",e=>{if(e.key==="Enter")e.target.blur();});
-$("lim").addEventListener("change",e=>{S.lim=e.target.value;LS.set("skiLim",S.lim);refresh();});
+$("lim").addEventListener("change",e=>{S.lim=e.target.value;LS.set("skiLim",S.lim);updateConditionLabel();refresh();});
 $("small").addEventListener("change",e=>{S.small=e.target.checked;LS.set("skiSmall",S.small);refresh();});
 const hh=()=>document.documentElement.style.setProperty("--hh",$("hdr").offsetHeight+"px");addEventListener("resize",()=>{hh();if(map)map.invalidateSize();});
 
-$("lim").value=S.lim;$("small").checked=!!S.small;
+$("lim").value=S.lim;$("small").checked=!!S.small;updateConditionLabel();
 dayChips();sortChips();hh();initMap();showFrom();
-function setMapVisible(v){$("map").hidden=!v;$("mapToggle").setAttribute("aria-expanded",String(v));$("mapToggle").textContent=v?"地図を隠す":"地図を表示";LS.set("skiMapVisible",v);
+function setMapVisible(v){$("map").hidden=!v;$("mapToggle").setAttribute("aria-expanded",String(v));$("mapToggle").querySelector("span").textContent=v?"一覧":"地図";$("mapToggle").classList.toggle("on",v);LS.set("skiMapVisible",v);
  if(v){requestAnimationFrame(()=>{map.invalidateSize();fitted="";if(S.q&&S.qList.length){map.fitBounds(L.latLngBounds(S.qList.map(r=>r.c)),{padding:[30,30],maxZoom:11});}else fitMap();});}}
-setMapVisible(LS.get("skiMapVisible",true));
+setMapVisible(LS.get("skiMapVisible",false));
 $("mapToggle").onclick=()=>setMapVisible($("map").hidden);
 Promise.all([loadDb(),loadStatus()]).then(loadWxCache).then(()=>{if(S.from)refresh();locate();}).catch(e=>setStatus("スキー場の一覧が読めません（"+e.message+"）",true));
 setInterval(async()=>{if(!document.hidden&&S.from){await loadStatus();refresh();}},30*60e3);
