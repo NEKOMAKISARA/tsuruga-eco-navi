@@ -41,6 +41,9 @@ STATUS = {
     "営業終了": "closed",
 }
 
+# 滑れる範囲の公式表現。コース数が発表されない所の採点に使う
+EXTENT = {"大部分可能": "most", "一部可能": "part"}
+
 def plain(s):
     return " ".join(unescape(re.sub(r"<[^>]*>", " ", s)).split())
 
@@ -77,6 +80,8 @@ def parse_hakuba(html, now):
         if not within(stamp, now):
             continue
         entry = record(STATUS[label], HV, stamp, "HAKUBA VALLEY公式：" + label)
+        if label in EXTENT:
+            entry["extent"] = EXTENT[label]
         snow = capture(r'<div class="status-field snow_status".*?'
                        r'<span class="status-item">(.*?)</span>', block)
         if snow and re.fullmatch(r"\d{1,3}", snow) and int(snow) <= 1000:
@@ -179,6 +184,8 @@ def merge_update(old, new):
         old.get("status") == "planned" and new["status"] == "closed")
     if new["asOf"] == old.get("asOf") and not old_time and compatible:
         merged = dict(old)
+        if "extent" in new:
+            merged["extent"] = new["extent"]
         # Do not attach statusAt: the status source remains the dated seed.
     else:
         merged = dict(new)

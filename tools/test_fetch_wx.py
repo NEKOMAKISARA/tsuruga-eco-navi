@@ -44,6 +44,19 @@ class FetchWeatherTests(unittest.TestCase):
         self.assertIn("end_date=2027-01-07", fetch.call_args.args[0])
         pause.assert_called_once_with(wx.BATCH_PAUSE)
 
+    def test_early_morning_jst_stays_in_api_range(self):
+        # 日本の朝4時はUTCでは前日。最終日を1日短くし、配列の長さもそろえる
+        early = datetime(2026, 12, 24, 4, 0, tzinfo=wx.JST)
+        self.assertEqual(wx.last_day(early.date(), early), date(2027, 1, 7))
+        late = datetime(2026, 12, 24, 9, 0, tzinfo=wx.JST)
+        self.assertEqual(wx.last_day(late.date(), late), date(2027, 1, 8))
+        item = example()
+        item["hourly"] = {k: v[:-24] for k, v in item["hourly"].items()}
+        fetch = Mock(return_value=[item])
+        data = wx.build_forecast(PTS[:1], TODAY, fetch, Mock(), end=date(2027, 1, 6))
+        self.assertEqual(data["n"], N - 24)
+        self.assertIn("end_date=2027-01-06", fetch.call_args.args[0])
+
     def test_missing_point_rejected(self):
         with self.assertRaisesRegex(ValueError, "地点数"):
             wx.build_forecast(PTS, TODAY, lambda _: [example()], Mock())

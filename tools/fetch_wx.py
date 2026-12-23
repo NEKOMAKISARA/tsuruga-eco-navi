@@ -50,7 +50,13 @@ def locations(resorts):
     return pts
 
 
-def url_for(batch, today):
+def last_day(today, now=None):
+    """予報の最終日。Open-Meteo の範囲は UTC の今日から16日間なので、日本の0〜9時は1日短くする（超えると400で全部失敗する）。"""
+    utc = (now or datetime.now(timezone.utc)).astimezone(timezone.utc).date()
+    return min(today, utc) + timedelta(days=NDAY - 1)
+
+
+def url_for(batch, today, end=None):
     # JSTの深夜0時を途中でまたいでも、全バッチの日時範囲を同じにする。
     query = {
         "latitude": ",".join(f"{p[2][0]:.4f}" for p in batch),
@@ -58,7 +64,7 @@ def url_for(batch, today):
         "elevation": ",".join(str(p[2][2]) for p in batch),
         "hourly": ",".join(VARS),
         "start_date": (today - timedelta(days=PAST)).isoformat(),
-        "end_date": (today + timedelta(days=NDAY - 1)).isoformat(),
+        "end_date": (end or today + timedelta(days=NDAY - 1)).isoformat(),
         "timezone": "Asia/Tokyo",
         "timeformat": "unixtime",
         "wind_speed_unit": "ms",
@@ -81,6 +87,7 @@ def fetch_json(url, opener=None, pause=None):
                 if any(word in why for word in ("daily", "hourly", "per day", "per hour", "monthly")):
                     raise QuotaError("Open-Meteo quota: " + msg[:200]) from exc
             elif exc.code < 500 and exc.code != 408:
+                print("HTTP", exc.code, msg[:200], flush=True)
                 raise
             print("retry", exc.code, msg[:120], flush=True)
             retry_after = exc.headers.get("Retry-After", "") if exc.headers else ""
@@ -116,17 +123,20 @@ def scaled(values, factor=10):
     return [None if v is None else round(v * factor) for v in values]
 
 
-def build_forecast(pts, today=None, fetch=None, pause=None):
-    today = today or datetime.now(JST).date()
+def build_forecast(pts, today=None, fetch=None, pause=None, end=None):
+    if today is None:
+        now = datetime.now(JST)
+        today, end = now.date(), last_day(now.date(), now)
+    end = end or today + timedelta(days=NDAY - 1)
     fetch = fetch or fetch_json
     pause = pause or time.sleep
     t0 = int(datetime.combine(today - timedelta(days=PAST), datetime.min.time(), tzinfo=JST).timestamp())
-    n = (PAST + NDAY) * 24
+    n = (PAST + (end - today).days + 1) * 24
     expected_times = [t0 + 3600 * i for i in range(n)]
     out = {}
     for i in range(0, len(pts), BATCH_SIZE):
         ch = pts[i:i + BATCH_SIZE]
-        res = fetch(url_for(ch, today))
+        res = fetch(url_for(ch, today, end))
         if isinstance(res, dict):
             res = [res]
         if not isinstance(res, list) or len(res) != len(ch):
