@@ -1,0 +1,278 @@
+{
+  "asOf": "2026-12-23",
+  "resorts": {
+    "赤倉温泉スキー場": {
+      "asOf": "2026-12-23",
+      "status": "closed",
+      "source": "https://akakura-ski.com/",
+      "note": "妙高：19日のプレオープン延期、再開日未定",
+      "openCourses": 0
+    },
+    "赤倉観光リゾートスキー場": {
+      "asOf": "2026-12-23",
+      "status": "planned",
+      "source": "https://akr-ski.com/news/post2077/",
+      "note": "26日目標、コース未定",
+      "openCourses": 0,
+      "plannedOpen": "2026-12-26"
+    },
+    "奥只見丸山スキー場": {
+      "asOf": "2026-12-23",
+      "status": "partial",
+      "source": "https://www.okutadami.co.jp/ski/index.html",
+      "note": "22日再開、山頂丸山ゲレンデのみ",
+      "observedSnowCm": 30,
+      "observedAt": "2026-12-23T08:00:00+09:00",
+      "observedSource": "https://www.okutadami.co.jp/ski/index.html",
+      "observedPoint": "山頂"
+    },
+    "峰の原高原スキー場": {
+      "asOf": "2026-12-23",
+      "status": "planned",
+      "source": "https://minenoharakogen.com/",
+      "note": "旧NINJA、初日のコース数未発表",
+      "openCourses": 0,
+      "totalCourses": 10,
+      "plannedOpen": "2026-12-26"
+    },
+    "栂池高原": {
+      "asOf": "2026-12-23",
+      "status": "partial",
+      "source": "https://www.tsugaike.gr.jp/archives/19361",
+      "note": "ゴンドラ山頂の2リフト沿いのコース",
+      "observedSnowCm": 115,
+      "observedAt": "2026-12-23T17:08:00+09:00",
+      "observedSource": "https://www.hakubavalley.com/weather/",
+      "observedPoint": "エリア公式発表・測定地点未指定"
+    },
+    "白馬八方尾根": {
+      "asOf": "2026-12-23",
+      "status": "partial",
+      "source": "https://www.happo-one.jp/news/39887/",
+      "note": "うさぎ平・黒菱・パノラマ、初心者専用バニーエリア。下部閉鎖",
+      "openCourses": 3,
+      "observedSnowCm": 65,
+      "observedAt": "2026-12-23T08:04:00+09:00",
+      "observedSource": "https://www.hakubavalley.com/weather/",
+      "observedPoint": "エリア公式発表・測定地点未指定"
+    },
+    "白馬五竜": {
+      "asOf": "2026-12-23",
+      "status": "partial",
+      "source": "https://www.hakubagoryu.jp/ski/gelande/slope-conditions/",
+      "note": "パノラマ・グランプリ・スーパー・とおみ。いいもり・下山閉鎖",
+      "openCourses": 4,
+      "observedSnowCm": 60,
+      "observedAt": "2026-12-23T17:08:00+09:00",
+      "observedSource": "https://www.hakubavalley.com/weather/",
+      "observedPoint": "エリア公式発表・測定地点未指定"
+    },
+    "白馬47": {
+      "asOf": "2026-12-23",
+      "status": "partial",
+      "source": "https://www.hakubavalley.com/weather/",
+      "note": "22日再開、ゴンドラ下山。開放コース数は要公式再確認",
+      "observedSnowCm": 75,
+      "observedAt": "2026-12-23T07:03:00+09:00",
+      "observedSource": "https://www.hakubavalley.com/weather/",
+      "observedPoint": "エリア公式発表・測定地点未指定"
+    },
+    "白馬岩岳コルチナ": {
+      "asOf": "2026-12-23",
+      "status": "closed",
+      "source": "https://www.hgp.co.jp/cortina/ski/gelande",
+      "note": "白馬コルチナは25日まで休場、26日以降未定",
+      "openCourses": 0,
+      "closedThrough": "2026-12-25"
+    },
+    "白馬乗鞍スキー場": {
+      "asOf": "2026-12-23",
+      "status": "closed",
+      "source": "https://www.hakubavalley.com/weather/",
+      "note": "23日17:08未開業",
+      "openCourses": 0,
+      "observedSnowCm": 15,
+      "observedAt": "2026-12-23T17:08:00+09:00",
+      "observedSource": "https://www.hakubavalley.com/weather/",
+      "observedPoint": "エリア公式発表・測定地点未指定"
+    },
+    "白馬さのさか": {
+      "asOf": "2026-12-23",
+      "status": "partial",
+      "source": "https://www.hakubavalley.com/weather/",
+      "note": "23日17:08一部滑走可",
+      "observedSnowCm": 15,
+      "observedAt": "2026-12-23T17:08:00+09:00",
+      "observedSource": "https://www.hakubavalley.com/weather/",
+      "observedPoint": "エリア公式発表・測定地点未指定"
+    },
+    "爺ガ岳スキー場": {
+      "asOf": "2026-12-23",
+      "status": "partial",
+      "source": "https://jiigatake.com/news/26-27-open/",
+      "note": "23日営業開始、エコーゲレンデ一部",
+      "observedSnowCm": 40,
+      "observedAt": "2026-12-23T17:08:00+09:00",
+      "observedSource": "https://www.hakubavalley.com/weather/",
+      "observedPoint": "エリア公式発表・測定地点未指定"
+    },
+    "鹿島槍スキー場": {
+      "asOf": "2026-12-23",
+      "status": "planned",
+      "source": "https://www.kashimayari.net/snow/topics/1854/",
+      "note": "限定エリアで24日開業予定",
+      "openCourses": 0,
+      "plannedOpen": "2026-12-24",
+      "observedSnowCm": 25,
+      "observedAt": "2026-12-23T08:14:00+09:00",
+      "observedSource": "https://www.hakubavalley.com/weather/",
+      "observedPoint": "エリア公式発表・測定地点未指定"
+    },
+    "妙高杉ノ原スキー場": {
+      "asOf": "2026-12-23",
+      "status": "planned",
+      "source": "https://snow.myokotourism.jp/",
+      "note": "公式観光協会掲載、26日予定",
+      "openCourses": 0,
+      "plannedOpen": "2026-12-26"
+    },
+    "斑尾高原スキー場": {
+      "asOf": "2026-12-23",
+      "status": "closed",
+      "source": "https://www.madarao.jp/information/14328",
+      "note": "延期、日程未定",
+      "openCourses": 0
+    },
+    "タングラムスキーサーカス": {
+      "asOf": "2026-12-23",
+      "status": "planned",
+      "source": "https://www.tangram.jp/ski/news/detail.php?CN=451092&date=20261223",
+      "note": "24～26日は滑走不可、27日再開目標",
+      "plannedOpen": "2026-12-27",
+      "closedFrom": "2026-12-24",
+      "closedThrough": "2026-12-26"
+    },
+    "かぐらエリア": {
+      "asOf": "2026-12-23",
+      "status": "partial",
+      "source": "https://www.princehotels.co.jp/ski/kagura/winter/",
+      "note": "23日営業再開。田代26日以降予定"
+    },
+    "田代エリア": {
+      "asOf": "2026-12-23",
+      "status": "planned",
+      "source": "https://www.princehotels.co.jp/ski/kagura/winter/",
+      "note": "26日以降の営業開始予定で確定日ではない",
+      "openCourses": 0,
+      "plannedOpen": "2026-12-26"
+    },
+    "上越国際": {
+      "asOf": "2026-12-23",
+      "status": "closed",
+      "source": "https://jkokusai.co.jp/ski/news/20261210/",
+      "note": "25日まで休場、26日以降降雪次第",
+      "openCourses": 0,
+      "closedThrough": "2026-12-25"
+    },
+    "戸隠スキー場": {
+      "asOf": "2026-12-23",
+      "status": "partial",
+      "source": "https://www.togakusi.com/ski/information/2026/open2026/",
+      "note": "22日一部開業。越水第2リフト沿い",
+      "openCourses": 1,
+      "totalCourses": 19
+    },
+    "たんばらスキーバーク": {
+      "asOf": "2026-12-23",
+      "status": "partial",
+      "source": "https://www.tambara.co.jp/winter/news/12%E6%9C%8821%E6%9C%8825%E6%97%A5%E9%87%91%E3%81%AE%E5%96%B6%E6%A5%AD%E5%86%85%E5%AE%B9%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6/",
+      "note": "22～25日センター約1450mのみ",
+      "openCourses": 1
+    },
+    "スノーパーク尾瀬戸倉": {
+      "asOf": "2026-12-23",
+      "status": "planned",
+      "source": "https://ozetokura.co.jp/blogs/news/2026-2027%E3%82%B7%E3%83%BC%E3%82%BA%E3%83%B3-%E3%82%AA%E3%83%BC%E3%83%97%E3%83%B3%E5%BB%B6%E6%9C%9F%E3%81%AE%E3%81%8A%E7%9F%A5%E3%82%89%E3%81%9B",
+      "note": "24日一部開業目標",
+      "openCourses": 0,
+      "plannedOpen": "2026-12-24"
+    },
+    "宝台樹スキー場": {
+      "asOf": "2026-12-23",
+      "status": "planned",
+      "source": "https://hodaigi.jp/news-event/2176/",
+      "note": "25日オープン、薄い箇所あり",
+      "openCourses": 0,
+      "plannedOpen": "2026-12-25"
+    },
+    "川場スキー場": {
+      "asOf": "2026-12-23",
+      "status": "partial",
+      "source": "https://www.kawaba.co.jp/topics/475/",
+      "note": "23日営業、桜川コース",
+      "openCourses": 1
+    },
+    "野沢温泉スキー場": {
+      "asOf": "2026-12-23",
+      "status": "planned",
+      "source": "https://nozawaski.com/report/41783/",
+      "note": "28日やまびこDコース目標、27日まで観光営業のみ",
+      "openCourses": 0,
+      "plannedOpen": "2026-12-28",
+      "closedThrough": "2026-12-27"
+    },
+    "ガーラ湯沢スノーリゾート": {
+      "asOf": "2026-12-23",
+      "status": "closed",
+      "source": "https://gala.co.jp/winter/information/%E3%82%AA%E3%83%BC%E3%83%97%E3%83%B3%E5%BB%B6%E6%9C%9F%E3%81%AE%E3%81%8A%E7%9F%A5%E3%82%89%E3%81%9B/",
+      "note": "営業延期、観光営業のみ",
+      "openCourses": 0
+    },
+    "ムイカスノーリゾート": {
+      "asOf": "2026-12-23",
+      "status": "closed",
+      "source": "https://www.muikamachi.com/info/%E3%80%902026-27%E3%82%B7%E3%83%BC%E3%82%BA%E3%83%B3-%E3%82%AA%E3%83%BC%E3%83%97%E3%83%B3%E5%BB%B6%E6%9C%9F%E3%81%AE%E3%81%8A%E7%9F%A5%E3%82%89%E3%81%9B%E3%80%91",
+      "note": "24日予定から延期、日程未定",
+      "openCourses": 0
+    },
+    "パルコール嬬恋リゾート スキー & ホテル": {
+      "asOf": "2026-12-23",
+      "status": "partial",
+      "source": "https://palcallresort.com/",
+      "note": "23日開業、D2・D3・D4のみ",
+      "openCourses": 3
+    },
+    "白樺高原国際スキー場": {
+      "asOf": "2026-12-23",
+      "status": "planned",
+      "source": "https://whitebirch.co.jp/winter-season/news/%E7%99%BD%E6%A8%BA%E9%AB%98%E5%8E%9F%E5%9B%BD%E9%9A%9B%E3%82%B9%E3%82%AD%E3%83%BC%E5%A0%B4%E3%82%AA%E3%83%BC%E3%83%97%E3%83%B3%E6%97%A5%E6%B1%BA%E5%AE%9A%E3%81%A8%E3%81%97%E3%82%89%E3%81%8B%E3%81%B02i/",
+      "note": "26日営業開始予定",
+      "openCourses": 0,
+      "plannedOpen": "2026-12-26"
+    },
+    "グランデコスノーリゾート": {
+      "asOf": "2026-12-23",
+      "status": "partial",
+      "source": "https://grandecoresort.co.jp/snow/2026/12/19/treeopen1220/",
+      "note": "プレ営業3コース、26日に第1クワッド・メインストリート全面拡大予定",
+      "openCourses": 3
+    },
+    "丸沼高原スキー場": {
+      "asOf": "2026-12-23",
+      "status": "partial",
+      "source": "https://www.marunuma.jp/winter/",
+      "note": "23日一部営業",
+      "observedSnowCm": 60,
+      "observedAt": "2026-12-23T17:30:00+09:00",
+      "observedSource": "https://www.marunuma.jp/winter/",
+      "observedPoint": "エリア公式発表・測定地点未指定"
+    },
+    "池の平温泉アルペンブリックスキー場": {
+      "asOf": "2026-12-23",
+      "status": "closed",
+      "source": "https://alpenblick-resort.com/ski",
+      "note": "23日コース滑走不可、開業日未確定",
+      "openCourses": 0
+    }
+  }
+}
