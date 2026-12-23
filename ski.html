@@ -634,6 +634,185 @@ header .bar{min-height:36px;margin-bottom:4px}
 #detail.closing{animation:veilOut .14s ease-in both;pointer-events:none}
 #detail.closing .dl{animation:sheetExit .14s ease-in both}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* Readability rebuild: plain white data panels; illustrations are only on action buttons. */
+body{background:#f1f5fa}
+header{background:#fff;backdrop-filter:none}
+.row.featured{background:#fff!important;border:1px solid #8dcced!important;box-shadow:0 5px 15px #5689b719!important}
+.row .sc,.row .metric b{font-family:system-ui,-apple-system,var(--jp);font-variant-numeric:tabular-nums;letter-spacing:-.035em}
+.row .metric b{font-weight:800;font-size:22px}
+.row .metric:last-child b{font-size:13px}
+.row .metric:last-child small{font-size:11px}
+#detail{background:#152b416b}
+.dl{width:min(560px,100%);max-height:96dvh;--sheetHeight:96dvh;--rulerWidth:0;background:#f5f7fb!important;color:#19354e;isolation:auto;position:relative;padding:0 12px calc(18px + env(safe-area-inset-bottom));overflow-y:auto;box-shadow:0 -9px 32px #152b4140;border:0;border-radius:22px 22px 0 0}
+.detail-titlebar{position:sticky;top:0;z-index:15;background:#fff;border-bottom:1px solid #dbe5ef;margin:0 -12px 11px;padding:10px 13px 9px;box-shadow:0 2px 9px #355b7f10}
+.detail-titlebar h2{font-family:var(--jp);font-weight:850;font-size:22px;color:#153954;line-height:1.25;display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0}
+.detail-titlebar h2 span{min-width:0;overflow-wrap:anywhere}
+.detail-titlebar h2 button.close{height:37px;width:37px;border:0!important;border-radius:50%!important;background:#edf3f9!important;color:#42617a;font-size:24px;line-height:1;box-shadow:none!important;padding:0!important;flex:0 0 auto}
+.detail-meta{font-size:12px;color:#587288;margin:4px 1px 0}
+#dA,#dB,#dC{position:relative;z-index:1}
+.depth-summary{background:#fff;border:1px solid #dce8f2;border-radius:17px;padding:11px 13px 13px;margin-bottom:9px;box-shadow:0 2px 8px #395c7e0d}
+.depth-summary .scene-date{margin:0 0 13px;display:grid;grid-template-columns:40px 1fr 40px;align-items:center;gap:6px}
+.depth-summary .scene-date strong{font-family:system-ui,-apple-system,var(--jp);font-size:20px;font-weight:800;color:#173a59;text-align:center;letter-spacing:-.02em;text-shadow:none}
+.depth-summary .scene-date .btn{min-height:39px;background:#edf5fc!important;box-shadow:none!important;color:#236f9f;border:1px solid #d7e7f1!important;padding:0!important;border-radius:11px!important;font-size:27px;line-height:1}
+.depth-summary .scene-date .btn:disabled{opacity:.35}
+.depth-content{display:grid;grid-template-columns:minmax(0,1fr) 100px;gap:10px;align-items:center}
+.depth-main{text-align:left;min-width:0}
+.depth-summary .scene-depth-label{color:#4b6a82;font:700 13px/1.4 var(--jp);display:flex;gap:8px;align-items:center;justify-content:flex-start}
+.depth-summary .scene-weather{font-size:11px;color:#1f74af;display:inline-flex;align-items:center;gap:2px;background:#edf7ff;padding:3px 6px;border-radius:6px}
+.depth-summary .scene-depth-value{font-family:system-ui,-apple-system,var(--jp);font-size:53px;font-weight:850;color:#153f67;font-variant-numeric:tabular-nums;letter-spacing:-.055em;line-height:1.2;text-shadow:none;-webkit-text-stroke:0;margin-top:2px;overflow-wrap:normal}
+.depth-summary .scene-depth-value small{font-family:var(--jp);font-size:21px;letter-spacing:0;color:#476c87;font-weight:700;text-shadow:none}
+.depth-summary .scene-depth-value.reading-enter{animation:readingIn .40s cubic-bezier(.16,.85,.29,1) both}
+@keyframes readingIn{0%{opacity:0;transform:translateY(9px) scale(.97)}65%{opacity:1;transform:translateY(-1px) scale(1.01)}100%{opacity:1;transform:none}}
+.depth-summary .scene-point{justify-content:flex-start;gap:3px;margin:6px 0 0}
+.depth-summary .scene-point .btn{min-height:32px;font-family:var(--jp);font-weight:750;font-size:11px;line-height:1.2;padding:5px 8px!important;border-radius:8px!important;border:1px solid #c8deee!important;background:#f3f8fc!important;box-shadow:none!important;color:#365d79;text-shadow:none;white-space:nowrap}
+.depth-summary .scene-point .btn.on{background:#207cc0!important;border-color:#207cc0!important;color:#fff!important;box-shadow:0 2px 5px #207cc029!important}
+.mini-depth-chart{height:126px;position:relative;padding:9px 0 8px 0;color:#3b617d;font-size:10px}
+.mini-unit{position:absolute;top:0;right:0;color:#587890;font:700 10px/1.1 system-ui,-apple-system,sans-serif}
+.mini-measure{position:absolute;inset:13px 0 8px 0;display:flex;align-items:stretch;gap:9px}
+.mini-track{position:relative;width:54px;height:100%;background:#edf5fb;border-radius:9px;overflow:hidden;border:1px solid #d5e5ef}
+.mini-track::before{content:"";position:absolute;inset:0;z-index:2;background:repeating-linear-gradient(to bottom,transparent 0 calc(25% - 1px),#c3d8e847 calc(25% - 1px) 25%);pointer-events:none}
+.mini-snow{position:absolute;bottom:0;left:0;width:100%;height:0%;background:linear-gradient(0deg,#3294d4,#8ccef2 70%,#d6f4ff);border-radius:8px 8px 0 0;transition:height .62s cubic-bezier(.16,.8,.25,1);box-shadow:0 -2px #fff9;z-index:1}
+.mini-marker{position:absolute;bottom:0;left:0;width:100%;height:2px;background:#176eae;z-index:3;transition:bottom .62s cubic-bezier(.16,.8,.25,1)}
+.mini-marker[hidden]{display:none}
+.mini-ticks{position:relative;flex:1;min-width:27px}
+.mini-tick{position:absolute;display:flex;align-items:center;gap:4px;line-height:1;transform:translateY(50%);color:#526f86;font-size:10px;white-space:nowrap}
+.mini-tick i{height:1px;width:7px;background:#7da0bb}
+.mini-tick b{font-family:system-ui,-apple-system,sans-serif;font-weight:700}
+.mini-weather{position:absolute;inset:0;z-index:0;pointer-events:none}
+.mini-depth-chart[data-weather="snow"] .mini-weather{background-image:radial-gradient(circle at 9px 5px,#8ec7e7 1px,transparent 1.8px),radial-gradient(circle at 22px 20px,#a3d7ed 1.4px,transparent 2px);background-size:29px 34px;animation:miniSnow 3.3s linear infinite}
+@keyframes miniSnow{from{background-position:0 -34px}to{background-position:0 0}}
+.mini-depth-chart[data-weather="rain"] .mini-weather{background:repeating-linear-gradient(100deg,transparent 0 12px,#a3c8e955 13px 14px,transparent 15px 22px);animation:miniSnow 1.1s linear infinite}
+.mini-depth-chart[data-weather="sun"] .mini-weather{background:radial-gradient(circle at top left,#ffe7a19c,transparent 66%)}
+.mini-depth-chart[data-has-depth="false"] .mini-snow,.mini-depth-chart[data-has-depth="false"] .mini-marker{display:none}
+.dl .opbox{background:#fff!important;box-shadow:none!important;border:1px solid #dce8f2;border-radius:13px;padding:11px 12px;margin:8px 0;font-size:12px;color:#2c4d68;line-height:1.5}
+.op-line{display:flex;align-items:center;justify-content:space-between;gap:7px}
+.op-line small{font-size:11px;color:#5a7487}
+.official-depth{background:#f2f7fc;border-radius:9px;padding:8px 10px;margin:7px 0;display:grid;grid-template-columns:1fr auto;gap:3px 7px;align-items:center}
+.official-depth span{font-weight:700;font-size:12px}
+.official-depth strong{font-family:system-ui,-apple-system,var(--jp);font-size:21px;font-weight:800;color:#1c5682;font-variant-numeric:tabular-nums}
+.official-depth small{grid-column:1/-1;font-size:10px;line-height:1.35;color:#5e788b}
+.op-note{font-size:12px;margin-top:5px;line-height:1.5}
+.dl .opbox a{font-size:11px;line-height:1.45;color:#2878af}
+.dl .acts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin:10px 0 12px}
+.dl .acts a{position:relative;overflow:visible!important;height:59px;min-height:59px;box-shadow:none!important;background:#fff!important;border:1px solid #e0eaf2!important;border-radius:12px!important;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:4px 1px!important;color:#234d70}
+.dl .acts a::before{display:none}
+.dl .acts img,.dl .acts .action-vector{position:static;width:32px;height:32px;margin:0;object-fit:contain;filter:drop-shadow(0 1px 1px #709ab225);pointer-events:none}
+.dl .acts span{font-size:10px;line-height:1.15;font-weight:750;white-space:nowrap}
+.dl .acts a:active img,.dl .acts a:active .action-vector{transform:scale(.87) translateY(2px)}
+.dl .acts a.tapFx img,.dl .acts a.tapFx .action-vector{animation:actionSpring .48s cubic-bezier(.17,.8,.32,1) both}
+@keyframes actionSpring{0%{transform:translateY(3px) scale(1.08,.84)}32%{transform:translateY(-9px) rotate(-5deg) scale(.97,1.08)}64%{transform:translateY(1px) scale(1.07,.94)}100%{transform:none}}
+#dB,#dC{background:#fff!important;border:1px solid #dce8f2!important;border-radius:15px!important;filter:none!important;box-shadow:0 2px 8px #395c7e0d!important;padding:10px 12px 12px;margin:9px 0}
+.dl h3{font-family:var(--jp);font-size:16px;font-weight:850;color:#1d496e;border-left:3px solid #4cb3e6;background:none;padding:3px 0 3px 7px;margin:3px 0 8px}
+#courseHead{margin:13px 0 7px}
+#dB .wxage{font-size:11px;color:#5c758a;margin-bottom:6px}
+.snow-grid{grid-template-columns:.83fr 1fr 1fr 1fr;gap:5px}
+.snow-grid small{font-size:11px;color:#486b84;font-weight:650}
+.snow-grid b{font-family:system-ui,-apple-system,var(--jp);font-weight:800;font-variant-numeric:tabular-nums;font-size:18px;letter-spacing:-.035em;line-height:1.3;padding:8px 3px;background:#eef6fc;color:#245c86;border-radius:8px}
+.snow-grid .point{font-family:var(--jp);font-size:12px;font-weight:800;color:#315b77;background:none;text-align:left;letter-spacing:0}
+.snow-grid .point small{font-size:10px}
+.qual-row{font-size:11px;gap:4px 5px;margin-top:8px}
+.qual-row strong{font-size:11px;color:#41647e}
+.q{line-height:18px;font-size:11px}
+.hr span,.wk div{background:#f0f6fb;border:1px solid #e2edf4;color:#3b607d}
+.hr b,.wk div b{font-family:system-ui,-apple-system,var(--jp);font-size:14px;font-weight:750}
+.note{font-size:10px;color:#617b8e;line-height:1.5}
+.cleg{font-size:11px}.cleg a{color:#267cb0}
+#detail:not([hidden]){animation:readableVeil .27s ease-out both}
+#detail:not([hidden]) .dl{animation:readableSheet .39s cubic-bezier(.18,.83,.24,1) both}
+#detail.closing{animation:readableVeilOut .20s ease-in both;pointer-events:none}
+#detail.closing .dl{animation:readableSheetOut .21s cubic-bezier(.4,0,1,1) both}
+@keyframes readableVeil{from{background:#152b4100}to{background:#152b416b}}
+@keyframes readableVeilOut{from{background:#152b416b}to{background:#152b4100}}
+@keyframes readableSheet{0%{opacity:.4;transform:translateY(55px) scale(.99)}72%{opacity:1;transform:translateY(-2px) scale(1)}100%{opacity:1;transform:none}}
+@keyframes readableSheetOut{from{opacity:1;transform:none}to{opacity:0;transform:translateY(36px) scale(.985)}}
+@media(max-width:360px){.depth-content{grid-template-columns:minmax(0,1fr) 83px;gap:6px}.mini-track{width:43px}.depth-summary .scene-depth-value{font-size:45px}.depth-summary .scene-point .btn{font-size:10px;padding:4px 6px!important}.dl{padding-left:9px;padding-right:9px}.detail-titlebar{margin-left:-9px;margin-right:-9px}.snow-grid b{font-size:15px}.dl .acts span{font-size:9px}}
+@media(prefers-reduced-motion:reduce){.mini-snow,.mini-marker{transition:none!important}.mini-weather,.reading-enter{animation:none!important}}
+
+
+/* Final direction: plain familiar UI; rich motion comes from meaningful state changes. */
+:root{--jp:"Hiragino Sans","Noto Sans JP",system-ui,-apple-system,sans-serif;--fg:#233b50;--mut:#567086;--acc:#1976ba;--line:#dce5ee;--bg:#f4f7fb}
+body{background:#f4f7fb;font-family:var(--jp);font-weight:400}
+header{background:#fff;box-shadow:0 1px 8px #345c7a12;border-bottom:1px solid #dce6ef}
+.bar .ttl,.bar .ttl .brand-name{font-family:var(--jp);font-size:18px;font-weight:800;transform:none;letter-spacing:0;text-shadow:none;color:#18436b}
+#locBtn{font-weight:700}
+#dayToggle,.home-control,.srch input{background:#f3f7fb!important;color:#2d526f;border:1px solid #e0e9f1!important;box-shadow:none!important}
+#mapToggle{justify-content:center}
+.home-list-head{color:#274761}
+.row,.row.featured{background:#fff!important;border:1px solid #e0e8ef!important;box-shadow:0 2px 7px #355c7c0b!important;border-radius:13px!important}
+.row.featured .nm{font-size:15px}
+.row.featured .sc,.row .sc{background:#eef5fb;color:#1e5b89;font-family:system-ui,-apple-system,var(--jp);font-weight:800;font-size:22px;box-shadow:none;text-shadow:none;border-radius:8px}
+.row .rk,.row.top3 .rk,.row.featured .rk{background:#edf5fc!important;color:#377eae!important;font-family:system-ui,-apple-system,var(--jp);font-weight:800;box-shadow:none;border:0}
+.row .metric,.row.featured .metric{border:0;background:#edf5fc;box-shadow:none}
+.row .metric:nth-child(2),.row.featured .metric:nth-child(2){background:#edf7f5}
+.row .metric:nth-child(3),.row.featured .metric:nth-child(3){background:#f2f5f9}
+.row .metric b,.row.featured .metric b{font-family:system-ui,-apple-system,var(--jp);font-weight:800;font-size:22px;color:#205e8a;letter-spacing:-.04em;text-shadow:none}
+.row .metric:nth-child(2) b{color:#277b71}
+.row .metric:last-child b,.row.featured .metric:last-child b{color:#355d7e;font-size:13px;letter-spacing:-.01em}
+.cal-day b,.scene-date strong{font-family:system-ui,-apple-system,var(--jp)}
+#menuDock{border-radius:12px 12px 0 0;background:#fff!important;box-shadow:0 -3px 14px #536f8a1a;padding:0 9px max(5px,env(safe-area-inset-bottom));backdrop-filter:none}
+#menuDock .dock-indicator{display:none}
+#menuDock #sorts{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;padding:7px 0 5px;position:relative;overflow:visible;isolation:isolate}
+#menuDock #sorts .text-sort{position:relative;z-index:2;display:flex;align-items:center;justify-content:center;border:0!important;background:transparent!important;box-shadow:none!important;filter:none!important;border-radius:9px!important;min-height:43px;height:43px;padding:4px 0!important;color:#526d84;font-family:var(--jp);font-size:12px;font-weight:750;white-space:nowrap;animation:none!important}
+#menuDock #sorts .text-sort.on{color:#166ba8!important;background:transparent!important;text-shadow:none}
+#menuDock #sorts .text-sort.on:before,#menuDock #sorts .text-sort.on:after{display:none}
+#menuDock #sorts .text-sort:active{transform:scale(.92)}
+.sort-rail{position:absolute;z-index:1;height:43px;top:7px;left:0;width:calc((100% - 24px)/7);border-radius:9px;background:#dfedfb;border:1px solid #c5e1f3;pointer-events:none;transform:translateX(calc(var(--slot) * (100% + 4px)));animation:sortGlide .34s cubic-bezier(.18,.84,.25,1) both}
+@keyframes sortGlide{from{transform:translateX(calc(var(--from-slot) * (100% + 4px)))}to{transform:translateX(calc(var(--slot) * (100% + 4px)))}}
+#list{padding-bottom:calc(75px + env(safe-area-inset-bottom))}
+.dl{overflow-x:hidden}
+.dl .acts{grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin:10px 0 12px}
+.dl .acts a{height:auto;min-height:45px;padding:5px 2px!important;background:#fff!important;border:1px solid #d9e7f0!important;border-radius:9px!important;box-shadow:none!important;justify-content:center}
+.dl .acts span{font-size:11px;line-height:1.2;white-space:normal;font-weight:750;text-align:center}
+#detail .dl .scene-date strong,.scene-depth-value,.snow-grid b{font-family:system-ui,-apple-system,var(--jp)}
+.scene-point .btn.on{animation:none!important}
+#list.list-in .row{animation:listReveal .32s cubic-bezier(.18,.78,.3,1) both}
+#list.list-date-in .row{animation:listDateSlide .34s cubic-bezier(.18,.82,.32,1) both}
+#list.list-in .row:nth-child(2),#list.list-date-in .row:nth-child(2){animation-delay:18ms}
+#list.list-in .row:nth-child(3),#list.list-date-in .row:nth-child(3){animation-delay:36ms}
+#list.list-in .row:nth-child(4),#list.list-date-in .row:nth-child(4){animation-delay:54ms}
+@keyframes listReveal{from{opacity:.35;transform:translateY(12px) scale(.988)}to{opacity:1;transform:none}}
+@keyframes listDateSlide{from{opacity:.15;transform:translateX(var(--date-slide,30px))}to{opacity:1;transform:none}}
+.dl.detail-date-in #dA,.dl.detail-date-in #dB,.dl.detail-date-in #dC{animation:detailDateSlide .34s cubic-bezier(.16,.84,.27,1) both}
+.dl.detail-date-in #dB{animation-delay:18ms}
+@keyframes detailDateSlide{0%{opacity:.18;transform:translateX(var(--detail-slide,34px))}100%{opacity:1;transform:none}}
+.calendar-pop,.condition-pop{animation:calendarSpring .26s cubic-bezier(.17,.82,.29,1) both}
+@keyframes calendarSpring{0%{opacity:0;transform:translateY(-10px) scale(.97)}72%{opacity:1;transform:translateY(1px) scale(1)}100%{opacity:1;transform:none}}
+.btn,.cal-day,.dl .acts a,.home-control{transition:transform .15s ease,filter .18s ease,background .18s ease!important}
+.btn:active,.cal-day:active,.dl .acts a:active,.home-control:active{transform:scale(.94);filter:brightness(.96)}
+.btn.tapFx,.cal-day.tapFx,.dl .acts a.tapFx{animation:buttonRelease .30s cubic-bezier(.18,.8,.25,1) both}
+@keyframes buttonRelease{0%{transform:scale(.94)}55%{transform:scale(1.025)}100%{transform:scale(1)}}
+@media(max-width:360px){#menuDock #sorts .text-sort{font-size:11px;min-height:42px;height:42px}.sort-rail{height:42px}.dl .acts span{font-size:10px}}
+@media(prefers-reduced-motion:reduce){.sort-rail,.detail-date-in #dA,.detail-date-in #dB,.detail-date-in #dC,.list-date-in .row{animation:none!important}}
+
+
+.row .sc,.row.featured .sc{font-size:16px;font-weight:750;color:#56738b;background:#eef3f7;}
+.row .decision-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:6px;align-items:stretch}
+.row .depth-primary,.row .course-primary{border-radius:10px;padding:7px 9px 8px;min-width:0;min-height:72px;background:#edf5fc}
+.row .depth-primary{background:#e7f4ff;border:1px solid #d3e9fb}
+.primary-label{display:block;color:#466581;font-size:12px;font-weight:750;line-height:1.25;margin-bottom:3px}
+.depth-line{display:flex;align-items:baseline;justify-content:space-between;gap:4px;line-height:1.25;margin-top:2px;white-space:nowrap}
+.depth-line>span{color:#476985;font-size:11px;font-weight:700}
+.row .depth-line>b{font-family:system-ui,-apple-system,var(--jp);font-weight:850;font-variant-numeric:tabular-nums;font-size:24px;color:#155c92;letter-spacing:-.055em;white-space:nowrap}
+.row .depth-line>b small{font-family:var(--jp);font-size:12px;color:#467197;margin-left:1px;letter-spacing:0}
+.row .depth-line>b.unavailable{font-size:12px;letter-spacing:0;color:#617f99}
+.course-primary{background:#f1f5f9;border:1px solid #e0eaf3;display:flex;flex-direction:column;justify-content:center;gap:3px}
+.row .course-primary .count-value{font-family:system-ui,-apple-system,var(--jp);font-size:24px;font-weight:850;color:#1d7758;font-variant-numeric:tabular-nums;letter-spacing:-.045em;line-height:1.2}
+.row .course-primary .count-value small{font-family:var(--jp);font-size:10px;font-weight:700;margin-left:2px;letter-spacing:0}
+.row .course-primary .course-word{font-size:18px;color:#536f86;font-weight:850;line-height:1.25}
+.course-primary .primary-hint{font-size:11px;font-weight:650;color:#59778d;line-height:1.3;overflow-wrap:anywhere}
+.course-primary.kind-open,.course-primary.kind-partial{background:#edf8f2;border-color:#d5eade}
+.course-primary.kind-planned{background:#fff8e9;border-color:#f0e3c7}
+.course-primary.kind-closed{background:#fbf0f1;border-color:#f0dce0}
+.course-primary.kind-closed .course-word{color:#aa5060}
+.course-primary.kind-planned .course-word{color:#967036}
+.official-box .course-primary{margin-top:8px;padding:9px 11px;display:grid;grid-template-columns:1fr auto;gap:2px 9px;align-items:center}
+.official-box .course-primary .primary-label{margin:0;font-size:13px;color:#2f607f}
+.official-box .course-primary .primary-hint{grid-column:1/-1;font-size:11px}
+.official-box .course-primary .count-value,.official-box .course-primary .course-word{justify-self:end;font-family:system-ui,-apple-system,var(--jp);font-weight:800;color:#365d79;font-size:21px}.official-box .course-primary.kind-open .count-value,.official-box .course-primary.kind-partial .count-value{color:#1d7758}
+.row .wxline{margin-top:1px}
+@media(max-width:360px){.row .decision-grid{gap:4px}.row .depth-primary,.row .course-primary{padding:6px 6px}.depth-line>b{font-size:21px}.course-primary .count-value{font-size:20px}.course-primary .course-word{font-size:16px}}
+
 </style></head><body>
 <header id="hdr">
   <div class="bar">
@@ -643,8 +822,8 @@ header .bar{min-height:36px;margin-bottom:4px}
   <div class="opts" id="filterRow">
     <button class="btn calendar-toggle" id="dayToggle" type="button" aria-expanded="false" aria-controls="days" aria-haspopup="dialog"><svg class="calendar-symbol" viewBox="0 0 28 28" aria-hidden="true"><rect x="4" y="5" width="20" height="19" rx="4" fill="#e8f6ff" stroke="#2685c4" stroke-width="2"/><path d="M4 11h20M10 3v5M18 3v5" stroke="#2685c4" stroke-width="2.2" stroke-linecap="round"/><rect x="9" y="14" width="4" height="4" rx="1" fill="#39a9db"/><rect x="15" y="14" width="4" height="4" rx="1" fill="#a2d6ed"/><rect x="9" y="20" width="4" height="2" rx="1" fill="#a2d6ed"/></svg><span id="daySelected">日付</span><span class="calendar-chevron"></span></button>
     <div id="days" class="calendar-pop" role="dialog" aria-label="予報日を選択" hidden></div>
-    <button class="btn home-control" id="conditionsButton" type="button" aria-expanded="false" aria-controls="conditionsPop"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M5 8h18M5 14h18M5 20h18" stroke="#3987b5" stroke-width="2.2" stroke-linecap="round"/><circle cx="11" cy="8" r="3" fill="#6cceec" stroke="#277ead" stroke-width="1.5"/><circle cx="18" cy="14" r="3" fill="#6cceec" stroke="#277ead" stroke-width="1.5"/><circle cx="10" cy="20" r="3" fill="#6cceec" stroke="#277ead" stroke-width="1.5"/></svg><span id="conditionLabel">条件</span><span class="calendar-chevron"></span></button>
-    <button class="btn home-control" id="mapToggle" type="button" aria-expanded="false"><img src="ski-assets/menu-course.webp" alt="" width="24" height="24"><span>地図</span></button>
+    <button class="btn home-control" id="conditionsButton" type="button" aria-expanded="false" aria-controls="conditionsPop"><span id="conditionLabel">条件</span><span class="calendar-chevron"></span></button>
+    <button class="btn home-control" id="mapToggle" type="button" aria-expanded="false"><span>地図</span></button>
     <div class="condition-pop" id="conditionsPop" role="dialog" aria-label="検索条件" hidden><div class="calendar-head"><b>検索条件</b><button type="button" id="conditionClose" class="cal-close" aria-label="閉じる">×</button></div>
       <label for="lim">片道の所要時間<select id="lim"><option value="1.5">1時間半</option><option value="2">2時間</option><option value="3">3時間</option><option value="4">4時間</option><option value="5">5時間</option><option value="6">6時間</option><option value="7">7時間</option><option value="8">8時間</option><option value="9">9時間</option></select></label>
       <label class="condition-check"><input type="checkbox" id="small">小さいスキー場も表示</label><button type="button" class="btn on condition-done" id="conditionDone">閉じる</button></div>
@@ -791,13 +970,36 @@ function opInfo(r,k){
  return {...unknown,raw:a,asOf};
 }
 function badge(op){return `<span class="opbadge op-${op.kind}">${esc(op.label)}</span>`;}
+function courseInfo(op,k){
+ const a=op?.raw,kind=op?.kind||"unknown",sel=dateKey(k);
+ if(!a||kind==="unknown")return {title:"未確認",sub:"公式発表待ち",kind:"unknown",count:false};
+ const total=Number.isInteger(a.totalCourses)&&a.totalCourses>0?a.totalCourses:null;
+ const hint=total?`全${total}コース`:"";
+ if(kind==="planned")return {title:"未発表",sub:hint||"当日コース数未発表",kind:"planned",count:false};
+ if(kind==="closed"){
+   const explicitlyClosed=k===0||a.closedThrough&&sel<=a.closedThrough&&(!a.closedFrom||sel>=a.closedFrom)||a.plannedOpen&&sel<a.plannedOpen&&(!a.closedFrom||sel>=a.closedFrom);
+   return {title:explicitlyClosed?"休場":"未確認",sub:explicitlyClosed?"滑走不可":"現在休場・当日未確認",kind:"closed",count:false};
+ }
+ if(Number.isInteger(a.openCourses)&&a.openCourses>=0){
+   const n=a.openCourses,display=total?`${n}/${total}`:`${n}`;
+   return {title:display,sub:`${fmtDate(op.asOf)}確認${k>0?"・当日未確定":""}`,kind,count:true};
+ }
+ const note=String(a.note||"");
+ const currentArea=/山頂丸山ゲレンデのみ/.test(note)?"山頂のみ":/ゴンドラ山頂の2リフト沿い/.test(note)?"上部のみ":kind==="open"?"営業中":"一部滑走可";
+ return {title:currentArea,sub:`${fmtDate(op.asOf)}確認・本数未確認`,kind,count:false};
+}
+function courseBox(op,k){
+ const c=courseInfo(op,k);
+ return `<div class="course-primary kind-${c.kind}"><span class="primary-label">滑走可能コース</span><b class="${c.count?"count-value":"course-word"}">${esc(c.title)}${c.count?"<small>コース</small>":""}</b><span class="primary-hint">${esc(c.sub)}</span></div>`;
+}
 function operationDetail(op){
- const a=op.raw;if(!a)return `<div class="opbox">${badge(op)}<br>公式情報未取得</div>`;
+ const a=op.raw;
+ if(!a)return `<div class="opbox official-box">${courseBox(op,S.day)}<small>公式情報未取得</small></div>`;
  const link=typeof a.source==="string"&&/^https:\/\//.test(a.source)?`<a href="${esc(a.source)}" target="_blank" rel="noopener">公式情報</a>`:"";
  const obsDate=Number.isFinite(Date.parse(a.observedAt))?stamp(Date.parse(a.observedAt)):op.asOf;
- const obsLink=typeof a.observedSource==="string"&&/^https:\/\//.test(a.observedSource)?` <a href="${esc(a.observedSource)}" target="_blank" rel="noopener">積雪の出典</a>`:"";
- const cm=Number.isFinite(a.observedSnowCm)?`<br>公式発表積雪：${fmtCM(a.observedSnowCm)}（${esc(obsDate)}${a.observedPoint?"・"+esc(a.observedPoint):""}）${obsLink}`:"";
- return `<div class="opbox">${badge(op)} <span class="mut">確認日：${esc(op.asOf||"不明")}</span>${cm}<br>${esc(a.note||"")}${link?" "+link:""}${op.kind==="unknown"?"<br>営業情報：更新待ち":""}</div>`;
+ const obsLink=typeof a.observedSource==="string"&&/^https:\/\//.test(a.observedSource)?`<a href="${esc(a.observedSource)}" target="_blank" rel="noopener">出典</a>`:"";
+ const cm=Number.isFinite(a.observedSnowCm)?`<div class="official-depth"><span>公式発表積雪</span><strong>${fmtCM(a.observedSnowCm)}</strong><small>${esc(obsDate)}${a.observedPoint?"・"+esc(a.observedPoint):""} ${obsLink}</small></div>`:"";
+ return `<div class="opbox official-box"><div class="op-line">${badge(op)}<small>確認 ${esc(op.asOf||"不明")}</small></div>${courseBox(op,S.day)}${cm}${a.note?`<div class="op-note">${esc(a.note)}</div>`:""}${link}${op.kind==="unknown"?'<small>更新待ち</small>':""}</div>`;
 }
 function snowSum(p,from,to){ // snowfall は直前1時間。from の次の時刻から to を含める。
  const a=(from-p.time[0])/3600+1,b=(to-p.time[0])/3600;
@@ -980,16 +1182,17 @@ let fitted="";
 function fitMap(){if(S.q||$("map").hidden)return;const k=S.from+"|"+S.lim;if(fitted===k||!S.cands.length)return;fitted=k;
   const b=L.latLngBounds([S.from,...S.cands.map(r=>r.c)]);map.fitBounds(b,{padding:[20,20]});}
 function rowHtml(e,i){
- const lbl=S.q?"total":S.sort;const featured=i===0&&!S.q&&!e.op.blocked&&S.sort==="total";
+ const lbl=S.q?"total":S.sort,featured=i===0&&!S.q&&!e.op.blocked&&S.sort==="total";
  const sc=e.op.blocked?"—":lbl==="near"?fmtMin(e.tt.m):`${Math.round(e.total*10)/10}<small>点</small>`;
  const qs=e.qs[0],quality=qs.every(q=>q?.k===qs[0]?.k)?qChip(qs[0]):qs.map(qChip).join("");
- const depth=e.P.length>1&&Number.isFinite(e.dep)&&Number.isFinite(e.depB)?"上"+Math.round(e.dep)+"／下"+Math.round(e.depB)+"cm":e.P.length>1?"上"+fmtCM(e.dep)+"／下"+fmtCM(e.depB):fmtCM(e.depB);
+ const value=v=>Number.isFinite(v)?`<b>${Math.round(v)}<small>cm</small></b>`:`<b class="unavailable">未取得</b>`;
+ const depths=e.P.length>1?`<div class="depth-line"><span>山頂</span>${value(e.dep)}</div><div class="depth-line"><span>山麓</span>${value(e.depB)}</div>`:`<div class="depth-line"><span>山麓</span>${value(e.depB)}</div>`;
  return `<div class="row${i<3&&!S.q&&!e.op.blocked?" top3":""}${featured?" featured":""}" data-id="${esc(e.r.id)}"><span class="rk">${i+1}</span>`+
  `<span class="nm">${esc(e.r.name)}<small>${S.from?(e.tt.ok?"":"約")+fmtMin(e.tt.m):""}</small></span><span class="sc">${sc}</span>`+
  `<div class="ln"><div class="opline">${badge(e.op)}<span class="qs">${quality}</span></div>`+
- `<div class="metrics"><div class="metric"><small>日降雪</small><b>${fmtCM(e.dayTotal)}</b></div><div class="metric"><small>朝まで</small><b>${fmtCM(e.nw)}</b></div><div class="metric"><small>8時予想積雪</small><b>${depth}</b></div></div>`+
+ `<div class="decision-grid"><div class="depth-primary"><span class="primary-label">朝8時 予想積雪</span>${depths}</div>${courseBox(e.op,e.k)}</div>`+
  `<div class="wxline"><span>${wxIcon(e.code)}<b>${e.tmin}〜${e.tmax}°</b>${e.rain?' <span class="warn">雨</span>':""}</span>`+
- `<span class="${e.g>=15?"warn":""}">風${e.wm}m / 瞬${e.g}m</span>${e.road?`<span class="${e.road==="冷え込み"?"":"warn"}">${e.road}</span>`:""}<span class="wxage">${esc(e.age)}</span></div></div></div>`;
+ `<span class="${e.g>=15?"warn":""}">風${e.wm}m / 瞬${e.g}m</span>${lbl==="new"?`<span>日降雪 ${fmtCM(e.dayTotal)}</span>`:""}${e.road?`<span class="${e.road==="冷え込み"?"":"warn"}">${e.road}</span>`:""}<span class="wxage">${esc(e.age)}</span></div></div></div>`;
 }
 function drawMarks(items){
   mks.forEach(m=>m.remove());mks=[];
@@ -1071,17 +1274,14 @@ const SIMPLE_MENU={
  near:'<path d="m5 11 12-5 14 6 12-5v32l-12 5-14-6-12 5Z" fill="#b9e6ff"/><path d="M17 6v32M31 12v32" fill="none"/><path d="M30 12q-7-9-14-3-6 7 8 19 11-11 6-16Z" fill="#f5fbff"/><circle cx="23" cy="15" r="3" fill="#b9e6ff"/>'
 };
 function simpleMenuIcon(key){return `<svg viewBox="0 0 48 48" width="48" height="48" class="menu-illustration menu-glyph" aria-hidden="true"><g stroke="#277cbb" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${SIMPLE_MENU[key]||SIMPLE_MENU.total}</g></svg>`;}
-function sortChips(){$("sorts").innerHTML=SORTS.map(([k,t])=>`<button class="btn menu-tile${k===S.sort?" on":""}" data-s="${k}" aria-pressed="${k===S.sort}">${simpleMenuIcon(k)}<span>${t}</span></button>`).join("");}
+function sortChips(){
+ const idx=Math.max(0,SORTS.findIndex(([k])=>k===S.sort)),from=Number.isInteger(S.prevSortIndex)?S.prevSortIndex:idx;
+ $("sorts").innerHTML=`<i class="sort-rail" aria-hidden="true" style="--slot:${idx};--from-slot:${from}"></i>`+SORTS.map(([k,t])=>`<button class="btn text-sort${k===S.sort?" on":""}" data-s="${k}" aria-pressed="${k===S.sort}">${t}</button>`).join("");
+ S.prevSortIndex=idx;
+}
 
 /* ---- 詳細 ---- */
-// The selected resort's detail background is a snow-depth cross section.
-const snowBackdropHTML=`<div id="detailScene" class="detail-scene" aria-hidden="true"><div class="landscape">
-  <div class="sky-glow"></div><div class="mountain-range"></div><div class="far-hills"></div>
-  <div class="wx-clouds"><i></i><i></i></div>
-  <div class="weather-particles"><i></i><i></i><i></i></div>
-  <div class="measure-space"><div id="snowCover" class="snow-cover"><div class="snow-surface"></div></div>
-  <div class="snow-ruler" id="snowRuler"><div id="rulerTicks" class="ruler-ticks"></div><div id="rulerLevel" class="ruler-level"><span></span></div></div></div>
-</div></div>`;
+// Compact data visual, not a background illustration.
 function sceneWeather(e){
  if(!e)return "unknown";
  const wx=WXC(e.code);
@@ -1098,31 +1298,42 @@ function sceneData(e){
  return {j,p,depth:valid?depth:null,maxDepth,weather:sceneWeather(e)};
 }
 function refreshScene(e){
- const scene=$("detailScene");if(!scene)return;
+ const chart=$("miniDepth");if(!chart)return;
  const d=sceneData(e),level=d.depth===null?0:Math.max(0,Math.min(100,100*d.depth/d.maxDepth));
- scene.dataset.weather=d.weather;scene.dataset.hasDepth=String(d.depth!==null);
- const ticks=$("rulerTicks");
- if(ticks.dataset.max!==String(d.maxDepth)){
-   ticks.dataset.max=String(d.maxDepth);
-   ticks.innerHTML=Array.from({length:21},(_,i)=>`<div class="ruler-tick${i%5===0?" major":""}" style="bottom:${i*5}%"><i></i>${i%5===0?`<b>${Math.round(i*d.maxDepth/20)}</b>`:""}</div>`).join("");
- }
- const cover=$("snowCover"),marker=$("rulerLevel");cover.style.height=level+"%";marker.style.bottom=level+"%";
- marker.hidden=d.depth===null;marker.classList.toggle("near-top",level>=94);marker.querySelector("span").textContent=d.depth===null?"":Math.round(d.depth)+" cm";
+ const key=[S.open,S.day,d.j,d.depth,d.maxDepth].join("|"),prev=S.sceneVisual,changed=prev?.key!==key;
+ chart.dataset.weather=d.weather;chart.dataset.hasDepth=String(d.depth!==null);
+ $("rulerTicks").innerHTML=Array.from({length:5},(_,i)=>`<div class="mini-tick" style="bottom:${i*25}%"><i></i><b>${Math.round(i*d.maxDepth/4)}</b></div>`).join("");
+ const cover=$("snowCover"),marker=$("rulerLevel");
+ const old=changed&&prev&&prev.maxDepth===d.maxDepth?prev.level:changed?0:level;
+ cover.style.height=old+"%";marker.style.bottom=old+"%";marker.hidden=d.depth===null;
+ chart.setAttribute("aria-label",d.depth===null?"積雪予報未取得":`予想積雪 ${Math.round(d.depth)}cm、目盛り上限 ${d.maxDepth}cm`);
+ S.sceneVisual={key,level,maxDepth:d.maxDepth,depth:d.depth};
+ if(changed&&!matchMedia("(prefers-reduced-motion: reduce)").matches){
+  const el=$("depthReading"),num=$("depthNumber");el?.classList.add("reading-enter");void cover.offsetHeight;
+  requestAnimationFrame(()=>{if(!cover.isConnected)return;cover.style.height=level+"%";marker.style.bottom=level+"%";});
+  if(num&&d.depth!==null){
+   const from=prev&&Number.isFinite(prev.depth)?Math.round(prev.depth):0,to=Math.round(d.depth),start=performance.now();
+   num.textContent=String(from);
+   const count=now=>{if(!num.isConnected)return;const t=Math.min(1,(now-start)/560),ease=1-Math.pow(1-t,3);num.textContent=String(Math.round(from+(to-from)*ease));if(t<1)requestAnimationFrame(count);};
+   requestAnimationFrame(count);
+  }
+ }else{cover.style.height=level+"%";marker.style.bottom=level+"%";}
 }
 function sceneSummary(e){
  const d=sceneData(e),wxName={snow:"雪",rain:"雨",sun:"晴れ",cloud:"曇り",unknown:"天気未取得"}[d.weather];
- return `<div class="scene-summary"><div class="scene-date"><button class="btn scene-prev" aria-label="前の日" ${S.day===0?"disabled":""}>‹</button><strong>${fmtDate(dateKey(S.day))} (${"日月火水木金土"[dayStart(S.day).getDay()]})</strong><button class="btn scene-next" aria-label="次の日" ${S.day===NDAY-1?"disabled":""}>›</button></div>
-  <div class="scene-depth-label">8時 予想積雪 <span class="scene-weather">${e?wxIcon(e.code,18):""}${wxName}</span></div>
-  <div class="scene-depth-value">${d.depth===null?"未取得":`${Math.round(d.depth)}<small> cm</small>`}</div>
-  <div class="scene-point">${e?.P.length>1?`<button data-scene-point="top" class="btn${d.j===0?" on":""}">山頂 ${e.P[0].e}m</button><button data-scene-point="base" class="btn${d.j!==0?" on":""}">山麓 ${e.P.at(-1).e}m</button>`:`<span>${d.p?esc(d.p.nm)+" "+d.p.e+"m":""}</span>`}</div>
- </div>`;
+ return `<section class="depth-summary"><div class="scene-date"><button class="btn scene-prev" aria-label="前の日" ${S.day===0?"disabled":""}>‹</button><strong>${fmtDate(dateKey(S.day))} (${"日月火水木金土"[dayStart(S.day).getDay()]})</strong><button class="btn scene-next" aria-label="次の日" ${S.day===NDAY-1?"disabled":""}>›</button></div>
+  <div class="depth-content"><div class="depth-main"><div class="scene-depth-label">8時の予想積雪 <span class="scene-weather">${e?wxIcon(e.code,17):""}${wxName}</span></div>
+  <div id="depthReading" class="scene-depth-value" aria-label="${d.depth===null?"積雪未取得":Math.round(d.depth)+"センチメートル"}">${d.depth===null?"未取得":`<span id="depthNumber" aria-hidden="true">${Math.round(d.depth)}</span><small aria-hidden="true"> cm</small>`}</div>
+  <div class="scene-point">${e?.P.length>1?`<button data-scene-point="top" class="btn${d.j===0?" on":""}" aria-pressed="${d.j===0}">山頂 ${fmtCM(e.snow[0].depth)}</button><button data-scene-point="base" class="btn${d.j!==0?" on":""}" aria-pressed="${d.j!==0}">山麓 ${fmtCM(e.snow.at(-1).depth)}</button>`:`<span>${d.p?esc(d.p.nm)+" "+d.p.e+"m":""}</span>`}</div></div>
+  <div id="miniDepth" class="mini-depth-chart" role="img"><div class="mini-measure"><div class="mini-track"><div class="mini-weather" aria-hidden="true"></div><div class="mini-snow" id="snowCover"></div><div class="mini-marker" id="rulerLevel"></div></div><div class="mini-ticks" id="rulerTicks"></div></div></div></div>
+ </section>`;
 }
 function changeSceneDate(step){
- S.day=Math.max(0,Math.min(NDAY-1,S.day+step));dayChips();render();listMotion();
+ const next=Math.max(0,Math.min(NDAY-1,S.day+step));if(next===S.day)return;S.detailDirection=Math.sign(next-S.day);S.day=next;dayChips();render();listMotion(S.detailDirection||Math.sign(step));
 }
-function openDetail(id){S.scenePoint="top";S.open=id;$("detail").classList.remove("closing");$("detail").hidden=false;
+function openDetail(id){S.scenePoint="top";S.sceneVisual=null;S.detailDirection=0;S.open=id;$("detail").classList.remove("closing");$("detail").hidden=false;
   const r=S.cands.find(x=>x.id===id)||S.db.find(x=>x.id===id);
-  $("dl").innerHTML=snowBackdropHTML+`<div id="dA"></div><div id="dB"></div><h3 id="courseHead">コースマップ</h3><div id="cmap"></div><div class="cleg"><span><i style="background:${PC.g}"></i>初級</span><span><i style="background:${PC.r}"></i>中級</span><span><i style="background:${PC.b}"></i>上級</span><span><i style="background:${PC.f}"></i>非圧雪</span><span><i class="lift"></i>リフト</span><span><b style="display:inline-block;width:14px;height:14px;line-height:14px;text-align:center;border-radius:3px;background:#1a73e8;color:#fff;font-size:10px">P</b> 駐車場</span><span><b style="display:inline-block;width:14px;height:14px;border-radius:3px;background:#e8710a;vertical-align:-2px"></b> センターハウス</span><button class="btn" id="cBig">拡大</button>`+
+  $("dl").innerHTML=`<div id="detailTitle" class="detail-titlebar"></div><div id="dA"></div><div id="dB"></div><h3 id="courseHead">コースマップ</h3><div id="cmap"></div><div class="cleg"><span><i style="background:${PC.g}"></i>初級</span><span><i style="background:${PC.r}"></i>中級</span><span><i style="background:${PC.b}"></i>上級</span><span><i style="background:${PC.f}"></i>非圧雪</span><span><i class="lift"></i>リフト</span><span><b style="display:inline-block;width:14px;height:14px;line-height:14px;text-align:center;border-radius:3px;background:#1a73e8;color:#fff;font-size:10px">P</b> 駐車場</span><span><b style="display:inline-block;width:14px;height:14px;border-radius:3px;background:#e8710a;vertical-align:-2px"></b> センターハウス</span><button class="btn" id="cBig">拡大</button>`+
     `<a href="https://www.google.com/search?tbm=isch&q=${encodeURIComponent(r.name)}+%E3%82%B3%E3%83%BC%E3%82%B9%E3%83%9E%E3%83%83%E3%83%97" target="_blank" rel="noopener" style="margin-left:auto">公式のコースマップ</a></div><div id="cname"></div><div id="dC"></div>`;
   S.cbig=false;$("cBig").onclick=()=>{if(S.c3){c3Full(true);return;}S.cbig=!S.cbig;$("cBig").textContent=S.cbig?"戻す":"拡大";drawCourse2D(r);};
   $("dl").scrollTop=0;drawDetail();drawCourse(r);}
@@ -1362,15 +1573,15 @@ function drawDetail(){
   const r=S.cands.find(x=>x.id===S.open)||S.db.find(x=>x.id===S.open);if(!r)return;
   const e=evalDay(r,S.day),dl=$("dl"),d=dayStart(S.day),wd="日月火水木金土"[d.getDay()];
   const el=ELEV[r.id],base=el?el.base:[r.c[0],r.c[1]];
-  let h=`<h2><span>${esc(r.name)}</span><button class="close" id="dClose" aria-label="閉じる">✕</button></h2>`;
-  h+=`<div class="mut" style="font-size:12px">${d.getMonth()+1}/${d.getDate()}(${wd})・地図登録リフト${r.n}本${el?`・山麓${el.base[2]}m${el.top[2]-el.base[2]>=80?`／山頂${el.top[2]}m`:""}`:""}${e?`・${e.tt.ok?"":"約"}${fmtMin(e.tt.m)}${e.tt.km?`（${e.tt.km}km）`:""}`:""}</div>`;
+  $("detailTitle").innerHTML=`<h2><span>${esc(r.name)}</span><button class="close" id="dClose" aria-label="閉じる">×</button></h2><div class="detail-meta">${e?`${e.tt.ok?"":"約"}${fmtMin(e.tt.m)}${e.tt.km?`（${e.tt.km}km）`:""}・`:""}リフト${r.n}本（地図登録）</div>`;
+  let h="";
   const q=encodeURIComponent(r.name);
   h+=sceneSummary(e);
   h+=operationDetail(opInfo(r,S.day));
-  h+=`<div class="acts"><a href="https://www.google.com/search?q=${q}+%E5%96%B6%E6%A5%AD%E7%8A%B6%E6%B3%81+%E7%A9%8D%E9%9B%AA" target="_blank" rel="noopener">${menuArt("overall")}<span>営業情報</span></a>`+
-    `<a href="https://www.google.com/search?q=${q}+%E3%83%A9%E3%82%A4%E3%83%96%E3%82%AB%E3%83%A1%E3%83%A9" target="_blank" rel="noopener"><svg class="action-vector" viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="12" width="38" height="27" rx="8" fill="#e5f5fe" stroke="#438fc9" stroke-width="2.4"/><path d="M15 12l4-6h11l4 6Z" fill="#78c2eb" stroke="#438fc9" stroke-width="2"/><circle cx="24" cy="25" r="10" fill="#45a4d5" stroke="#276fae" stroke-width="2.5"/><circle cx="24" cy="25" r="6.5" fill="#c5f2ff"/><circle cx="27" cy="22" r="2" fill="#fff"/><circle cx="38" cy="17" r="2" fill="#f4a46d"/></svg><span>ライブカメラ</span></a>`+
-    `<a href="https://www.google.com/search?q=${q}+%E3%83%AA%E3%83%95%E3%83%88%E5%88%B8" target="_blank" rel="noopener"><svg class="action-vector" viewBox="0 0 48 48" aria-hidden="true"><path d="M6 14h36v7a5 5 0 0 0 0 10v7H6v-7a5 5 0 0 0 0-10Z" fill="#ffe6a5" stroke="#bb8a42" stroke-width="2.4" stroke-linejoin="round"/><path d="M29 15v22" stroke="#d2aa67" stroke-width="2" stroke-dasharray="3 3"/><path d="m11 30 9-12 9 12Z" fill="#63badb" stroke="#3a87b7" stroke-width="1.6"/><path d="m17 22 3-4 4 5-4-1Z" fill="#fff"/></svg><span>リフト券</span></a>`+
-    `<a href="https://www.google.com/maps/dir/?api=1&destination=${base[0]},${base[1]}" target="_blank" rel="noopener">${menuArt("distance")}<span>経路</span></a><a href="#courseHead" class="jumpMap">${menuArt("course")}<span>コースマップ</span></a></div>`;
+  h+=`<div class="acts"><a href="https://www.google.com/search?q=${q}+%E5%96%B6%E6%A5%AD%E7%8A%B6%E6%B3%81+%E7%A9%8D%E9%9B%AA" target="_blank" rel="noopener"><span>営業情報</span></a>`+
+    `<a href="https://www.google.com/search?q=${q}+%E3%83%A9%E3%82%A4%E3%83%96%E3%82%AB%E3%83%A1%E3%83%A9" target="_blank" rel="noopener"><span>カメラ</span></a>`+
+    `<a href="https://www.google.com/search?q=${q}+%E3%83%AA%E3%83%95%E3%83%88%E5%88%B8" target="_blank" rel="noopener"><span>リフト券</span></a>`+
+    `<a href="https://www.google.com/maps/dir/?api=1&destination=${base[0]},${base[1]}" target="_blank" rel="noopener"><span>経路</span></a><a href="#courseHead" class="jumpMap"><span>コース図</span></a></div>`;
   $("dA").innerHTML=h;h="";
   refreshScene(e);
   $("dA").querySelector(".scene-prev").onclick=()=>changeSceneDate(-1);
@@ -1403,17 +1614,26 @@ function drawDetail(){
   $("dC").innerHTML=h;
   $("dClose").onclick=closeDetail;
   dl.querySelector(".jumpMap").onclick=e=>{e.preventDefault();$("courseHead").scrollIntoView({block:"start"});};
-  dl.querySelectorAll(".wk div[data-k]").forEach(b=>b.onclick=()=>{S.day=+b.dataset.k;dayChips();render();listMotion();});
+  dl.querySelectorAll(".wk div[data-k]").forEach(b=>b.onclick=()=>{const next=+b.dataset.k;if(next===S.day)return;const dir=Math.sign(next-S.day);S.detailDirection=dir;S.day=next;dayChips();render();listMotion(dir);});
+  if(S.detailDirection){const dir=S.detailDirection;S.detailDirection=0;detailDateMotion(dir);}
 }
 function closeDetail(){
  S.open=null;c3Dispose();const sheet=$("detail");
  if(matchMedia("(prefers-reduced-motion: reduce)").matches){sheet.hidden=true;return;}
- sheet.classList.add("closing");setTimeout(()=>{if(!S.open){sheet.hidden=true;sheet.classList.remove("closing");}},150);
+ sheet.classList.add("closing");setTimeout(()=>{if(!S.open){sheet.hidden=true;sheet.classList.remove("closing");}},220);
 }
 let listMotionTimer=0;
-function listMotion(){
- const el=$("list");el.classList.remove("list-in");void el.offsetWidth;el.classList.add("list-in");
- clearTimeout(listMotionTimer);listMotionTimer=setTimeout(()=>el.classList.remove("list-in"),260);
+function listMotion(dir=0){
+ const el=$("list");if(!S.open)window.scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth"});el.classList.remove("list-in","list-date-in");void el.offsetWidth;
+ if(dir){el.style.setProperty("--date-slide",(dir>0?30:-30)+"px");el.classList.add("list-date-in");}
+ else el.classList.add("list-in");
+ clearTimeout(listMotionTimer);listMotionTimer=setTimeout(()=>el.classList.remove("list-in","list-date-in"),410);
+}
+let detailMotionTimer=0;
+function detailDateMotion(dir){
+ const drawer=$("dl");if(!drawer)return;drawer.classList.remove("detail-date-in");void drawer.offsetWidth;
+ drawer.style.setProperty("--detail-slide",(dir>0?34:-34)+"px");drawer.classList.add("detail-date-in");
+ clearTimeout(detailMotionTimer);detailMotionTimer=setTimeout(()=>drawer.classList.remove("detail-date-in"),370);
 }
 document.addEventListener("pointerup",e=>{
  const el=e.target.closest("button,.dl .acts a");if(!el)return;
@@ -1423,7 +1643,7 @@ document.addEventListener("pointerup",e=>{
 $("detail").addEventListener("click",e=>{if(e.target.id==="detail")closeDetail();});
 
 /* ---- 操作 ---- */
-$("days").addEventListener("click",e=>{if(e.target.closest(".cal-close")){setCalendar(false,true);return;}const b=e.target.closest("[data-k]");if(!b)return;S.day=+b.dataset.k;dayChips();setCalendar(false,true);render();listMotion();});
+$("days").addEventListener("click",e=>{if(e.target.closest(".cal-close")){setCalendar(false,true);return;}const b=e.target.closest("[data-k]");if(!b)return;const next=+b.dataset.k,dir=Math.sign(next-S.day);if(S.open&&dir)S.detailDirection=dir;S.day=next;dayChips();setCalendar(false,true);render();if(dir)listMotion(dir);});
 $("sorts").addEventListener("click",e=>{const b=e.target.closest("[data-s]");if(!b)return;S.sort=b.dataset.s;sortChips();render();listMotion();});
 $("list").addEventListener("click",e=>{const b=e.target.closest(".row");if(b)openDetail(b.dataset.id);});
 $("locBtn").addEventListener("click",locate);
