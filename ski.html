@@ -151,96 +151,146 @@ header{padding-bottom:8px;box-shadow:0 2px 12px #172b420c}
 .qual-row{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;margin-top:6px;font-size:10px;color:var(--mut)}
 @media(max-width:360px){.row{padding:8px 6px;gap:3px 5px}.row .metric{padding:4px}.row .metric b{font-size:13px}.row .metric:last-child b{font-size:11px}.opts{gap:5px}.bar .ttl{font-size:14px}.from span{max-width:80px}}
 
-/* KAWASAKI SEARCH / winter HUD. Original interface; no game assets. */
-:root{--bg:#101b2d;--card:#182b43;--fg:#edf6ff;--mut:#9bb3c7;--line:#33526d;--acc:#4bdff0;--warn:#ffac94;--sky:#5de6fa;--gold:#f0ce82}
-html{color-scheme:dark}
-body{background:radial-gradient(ellipse at 80% 0,#1a4058 0,transparent 48%),#0d1829}
-header{background:linear-gradient(145deg,#10243b,#122e46 65%,#153951);border-bottom:2px solid #55d4e8;box-shadow:0 2px 14px #46c3e529;position:sticky}
-.bar{min-height:38px;position:relative;padding:0 2px}
-.bar .ttl{font-size:18px;font-weight:900;letter-spacing:.025em;color:#f2fbff;text-shadow:0 0 8px #71e1ff55;position:relative;padding-left:12px}
-.bar .ttl:before{content:"";position:absolute;left:-1px;top:5px;width:5px;height:15px;background:linear-gradient(#a7f5ff,#27a7d5);transform:skew(-12deg);box-shadow:0 0 9px #57d6e4}
-.from span{color:#92c6df}#locBtn{font-size:12px}
-.btn{position:relative;min-height:32px;border-radius:7px;background:linear-gradient(180deg,#25455e,#1a344d);border:1px solid #466b86;color:#d7e8f7;box-shadow:0 2px 0 #101d30;transition:transform .12s,filter .12s,background .18s,border-color .18s}
-.btn.on{background:linear-gradient(165deg,#88f3fa,#2dc1e4 78%);border-color:#aaf6ff;color:#062d45;text-shadow:0 1px #e9ffff;box-shadow:0 2px 0 #18799d,0 0 10px #2cd2e849}
-.chips .btn{min-height:34px;padding:4px 11px;font-size:12px;font-weight:700}
-.btn .sat{color:#81dbff}.btn .hol{color:#ff9c9c}.btn.on .sat,.btn.on .hol{color:#184869}
-.opts{color:#b7d4e4;font-weight:600}
-.opts select{border:1px solid #426984;background:#1a324b;color:#f0f8ff;border-radius:5px}
-.opts input[type=checkbox]{accent-color:#57d8e7}
-.srch input{border:1px solid #527e99;border-radius:7px;background:#0e2238;color:#f0f8ff;box-shadow:inset 0 0 7px #4acef31a}
-.srch input::placeholder{color:#92adbf}
-.srch input:focus{background:#102943;border-color:#7deaf5;box-shadow:0 0 8px #61d4f43b}
-.mapbar{border-bottom:1px solid #355976;background:#132a43;color:#b8d8ea;letter-spacing:.03em;min-height:38px}
-.mapbar span{font-weight:700}.mapbar button{color:#83e6f3;transition:filter .14s,transform .14s}
-#map{height:clamp(125px,17dvh,190px);border-bottom:2px solid #3ba0bd;color:#172b42}
-#map[hidden]{display:none}#map:not([hidden]){animation:panelEnter .22s ease-out both}
-#status{background:#102337;color:#92c9df;font-size:11px;letter-spacing:.025em}
-#status.err{color:#ffc49e}
-#list{padding:10px 10px max(14px,env(safe-area-inset-bottom))}
-.row{position:relative;border:1px solid #426b8b;border-left:3px solid #60d4e7;border-radius:9px;background:linear-gradient(122deg,#203e58,#172b43 70%);box-shadow:0 4px 10px #02091667,inset 0 1px 0 #a8e4ff18;margin-bottom:11px;padding:10px 11px;grid-template-columns:26px minmax(0,1fr) auto;gap:5px 8px;align-items:start;overflow:hidden;transition:border-color .15s,filter .14s,transform .14s}
-.row:before{content:"";position:absolute;left:0;top:0;right:0;height:2px;background:linear-gradient(90deg,#8be6f0 0%,#4793ae 18%,transparent 75%);pointer-events:none}
-.row:after{content:"";position:absolute;right:0;bottom:0;width:22px;height:3px;background:#60d4e7;clip-path:polygon(18% 0,100% 0,100% 100%,0 100%);pointer-events:none}
-.row:active{background:linear-gradient(122deg,#284e65,#1d3855);transform:scale(.987);filter:brightness(1.10)}
-.row .rk{color:#d1e7f6;font-weight:800;font-size:14px;background:#284760;border:1px solid #598097;border-radius:5px;width:26px;height:27px;line-height:25px;box-shadow:inset 0 1px #aef4ff20}
-.row.top3{border-left-color:#e8c577}
-.row.top3 .rk{background:linear-gradient(155deg,#fff1b0,#cf9d4f);color:#3c2815;border-color:#fff0a6;font-size:14px;border-radius:5px;width:26px;height:27px;line-height:25px;box-shadow:0 0 7px #f4be5e49}
-.row .nm{color:#f0f8ff;font-size:15px;font-weight:800;line-height:1.32}
-.row .nm small{color:#9dbdd1;font-size:11px}
-.row .sc{position:relative;display:flex;gap:1px;align-items:baseline;border:1px solid #5987a0;border-radius:6px;padding:3px 6px;background:linear-gradient(160deg,#2b526b,#163047);font-size:21px;line-height:1.15;font-weight:800;font-variant-numeric:tabular-nums;color:#9ff7ff;box-shadow:inset 0 0 10px #84e5fe13;white-space:nowrap}
-.row .sc small{color:#bdd6e4}
-.row .ln{gap:7px;color:#b5cbdb}
+
+/* KAWASAKI SEARCH / original light alpine game interface */
+:root{--bg:#e8f3fb;--card:#fff;--fg:#233d55;--mut:#4b677f;--line:#c0d7e7;--acc:#167fbd;--warn:#b32c40;--accent:#34b7cc;--gold:#d7b561}
+html{color-scheme:light}
+body{background:linear-gradient(145deg,#f1fbff 0%,#e4f4fa 47%,#f7fbff 100%);font-weight:500}
+header{color:#173c64;background:linear-gradient(145deg,#fff 0%,#f7fdff 57%,#e0f5fc 100%);border-bottom:2px solid #78c9df;box-shadow:0 3px 0 #f7dfab,0 6px 14px #467b9e20;position:sticky;overflow:visible}
+header:before{content:"";position:absolute;right:0;top:0;width:127px;height:48px;background:linear-gradient(135deg,transparent 49%,#65c4e51c 50%,#65c4e51c 65%,transparent 66%);pointer-events:none}
+.bar{min-height:38px;gap:5px;position:relative}
+.bar .ttl{font-size:19px;font-weight:900;color:#176eaa;text-shadow:0 1px #fff;letter-spacing:-.065em;padding:1px 0 1px 15px;position:relative;white-space:nowrap}
+.bar .ttl:before{content:"";position:absolute;left:1px;top:50%;width:9px;height:9px;border-radius:2px;transform:translateY(-50%) rotate(45deg);background:linear-gradient(#81e9ff,#158bc7);border:1px solid #0c7ba8;box-shadow:0 0 0 2px #fff,0 0 0 3px #a2cfdf}
+.from span{font-size:11px;color:#506e82}
+.btn{overflow:hidden;position:relative;min-height:32px;padding:4px 10px;border:1px solid #9ec6db;border-radius:9px;color:#2b6187;font-weight:700;background:linear-gradient(180deg,#fff 0%,#fafdff 46%,#e6f3fa 100%);box-shadow:inset 0 1px 0 #fff,0 2px 0 #b3d0e2;transition:transform .12s,filter .12s,background .18s,border-color .18s}
+.btn.on{border:1px solid #257fb3;color:#fff;text-shadow:0 1px 1px #176185;background:linear-gradient(180deg,#a0edf6 0%,#56c3df 38%,#198fca 42%,#177ac2 100%);box-shadow:inset 0 0 0 1px #bcf8ff87,0 2px 0 #146b9f,0 0 6px #62d1e647}
+.btn.on:after{content:"";position:absolute;left:7%;right:7%;top:2px;height:30%;background:linear-gradient(#ffffff7a,#ffffff03);border-radius:6px;pointer-events:none}
+.chips{gap:6px;padding:6px 1px 3px}
+.chips .btn{min-height:34px;padding:4px 10px;font-size:12px;font-weight:700}
+.btn .sat{color:#197ac0}.btn .hol{color:#b02d43}.btn.on .sat,.btn.on .hol{color:#fff}
+.opts{color:#3f647e;font-weight:700;padding:4px 1px 0;font-size:12px;gap:6px}
+.opts select{background:#fff;color:#254f7a;border:1px solid #abc9dc;border-radius:7px;box-shadow:inset 0 1px 2px #b4d7e83d}
+.opts input[type=checkbox]{accent-color:#087eaf}
+.srch input{height:36px;border-radius:8px;border:1px solid #acd1e1;color:#234965;background:linear-gradient(#f8fdff,#fff);box-shadow:inset 1px 2px 3px #47698b14}
+.srch input::placeholder{color:#66889f}
+.srch input:focus{background:#fff;border-color:#3b9ece;box-shadow:0 0 0 2px #b6e6f0}
+.mapbar{min-height:37px;padding:3px 11px;background:linear-gradient(100deg,#e3f6fa,#f7fcff);border-bottom:1px solid #aed5e5;letter-spacing:.015em;font-size:12px;color:#205c80}
+.mapbar span{position:relative;font-weight:800;padding-left:10px}.mapbar span:before{position:absolute;content:"";left:0;top:5px;width:5px;height:5px;transform:rotate(45deg);background:#5caec6}
+.mapbar button{border:1px solid #aad2e3;border-radius:7px;padding:3px 10px;min-height:28px;box-shadow:0 1px 0 #c4e0eb;color:#226e9a;background:linear-gradient(#fff,#e7f5fc);font-size:11px;transition:filter .14s,transform .14s}
+#map{height:clamp(125px,17dvh,190px);border-bottom:2px solid #b4dcea;color:#172b42}
+#map[hidden]{display:none}
+#map:not([hidden]){animation:panelEnter .22s ease-out both}
+#status{background:#e3f0f7;color:#526e85;font-size:11px;letter-spacing:.02em}
+#status.err{color:#a52a3e}
+#list{padding:11px 9px max(15px,env(safe-area-inset-bottom))}
+.row{position:relative;border:1px solid #92c3db;border-radius:12px;background:linear-gradient(140deg,#fff 0%,#fbfeff 60%,#edf8ff);box-shadow:inset 0 1px #fff,0 3px 0 #c1deeb,0 5px 10px #5f8ca51b;margin-bottom:13px;padding:10px 11px;grid-template-columns:27px minmax(0,1fr) auto;gap:5px 8px;align-items:start;overflow:hidden;transition:border-color .15s,filter .14s,transform .14s}
+.row:before{content:"";position:absolute;width:86px;left:0;top:0;height:3px;background:linear-gradient(90deg,#70cae6,#cce9f3 70%,transparent);pointer-events:none;clip-path:polygon(0 0,100% 0,94% 100%,0 100%)}
+.row:after{content:"";position:absolute;right:0;bottom:0;width:36px;height:3px;background:linear-gradient(90deg,#b7dce8,#62b5d5);clip-path:polygon(14% 0,100% 0,100% 100%,0 100%);pointer-events:none}
+.row.top3{border-color:#c4b076}
+.row.top3:before,.row.top3:after{background:linear-gradient(90deg,#d1a859,#fff0bd)}
+.row:active{background:linear-gradient(145deg,#fff,#e2f3fa);transform:scale(.987);filter:saturate(1.1)}
+.row .rk{color:#2c7198;font-weight:900;font-size:14px;background:linear-gradient(#f5fdff,#d1eaf5);border:1px solid #a1cadd;border-radius:6px;width:27px;height:28px;line-height:26px;box-shadow:inset 0 1px #fff,0 2px 0 #b2d3e2;text-align:center}
+.row.top3 .rk{color:#805d20;background:linear-gradient(180deg,#fff7dc 0%,#f8e8ad 48%,#e7c16a 50%,#f5daa0 100%);border:1px solid #ccad53;border-radius:6px;width:27px;height:28px;line-height:26px;box-shadow:inset 0 1px #fff,0 2px 0 #d8c18d}
+.row .nm{color:#173c5e;font-size:15px;font-weight:900;line-height:1.35;letter-spacing:.005em}
+.row .nm small{color:#536e87;font-size:11px}
+.row .sc{color:#177cad;position:relative;white-space:nowrap;display:flex;gap:1px;align-items:baseline;border:1px solid #adcfe3;border-radius:7px;padding:3px 7px;background:linear-gradient(#f7fdff,#d8ecfa);box-shadow:inset 0 1px #fff,0 1px 0 #d4e7f0;font-size:20px;line-height:1.18;font-weight:900;font-variant-numeric:tabular-nums;text-shadow:0 1px #fff}
+.row .sc small{color:#54758c}
+.row .ln{gap:7px;color:#2f5069}
 .row .opline{min-height:20px;gap:5px}
-.opbadge{font-size:11px;border-radius:4px;border:1px solid #526c83;background:#2c435a;color:#b9cfdd;padding:2px 6px}
-.op-partial,.op-open{color:#a3ffce;background:#123f3c;border-color:#409b85}.op-planned{color:#fff0b2;background:#534724;border-color:#b19350}.op-closed{color:#ffc5bb;background:#59303a;border-color:#9e6170}
-.q{border-radius:4px;background:#223c56;color:#d7e9f9;border:1px solid #486b87;line-height:17px}
-.q-powder{background:linear-gradient(180deg,#50bdff,#236bba);border-color:#94d8ff;color:#f6fbff}
-.q-fresh{background:#144768;border-color:#4f98bd;color:#b9e5ff}
-.q-pack{background:#2c4559;border-color:#55788b;color:#dbe9f1}
-.q-ice{background:#472b4b;border-color:#ac76ae;color:#eed4fc}.q-zarame{background:#604925;border-color:#ac8b48;color:#ffe7b1}.q-wet{background:#614136;border-color:#9b7664;color:#ffdacd}.q-none{background:#293d4d;border-color:#486272;color:#9fb3c0}
+.opbadge{color:#567588;background:#edf3f7;border:1px solid #c8d8e2;font-size:11px;border-radius:6px;padding:2px 7px;font-weight:800;box-shadow:inset 0 1px #fff}
+.op-partial,.op-open{color:#23734b;background:linear-gradient(#f5fff1,#d9f0de);border-color:#add9b9}
+.op-planned{color:#926716;background:linear-gradient(#fffbed,#ffe9b6);border-color:#e6c480}
+.op-closed{color:#a63747;background:linear-gradient(#fff6f6,#f7d9dd);border-color:#e2adb5}
+.q{border-radius:6px;background:#edf4f8;color:#476d85;border:1px solid #c2d5e0;line-height:17px;box-shadow:inset 0 1px #ffffffb0}
+.q-powder{background:linear-gradient(180deg,#85d9ff,#389bd9 46%,#1976bc 49%,#348fce);color:white;border-color:#4a98c9;text-shadow:0 1px #154f85}
+.q-fresh{background:linear-gradient(#ebfbff,#bfe4fc);border-color:#a9d1e6;color:#185c99}
+.q-pack{background:#eaf1f4;border-color:#c6d9e2;color:#3d6277}
+.q-ice{background:#f3eafa;border-color:#dec4ed;color:#744995}
+.q-zarame{background:#fff1d1;border-color:#e6cf9d;color:#926617}
+.q-wet{background:#f8e8e2;border-color:#e6c3b4;color:#95573c}
+.q-none{background:#eef1f3;border-color:#d3dce0;color:#647b8a}
 .row .metrics{gap:5px;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.38fr)}
-.row .metric{position:relative;border:1px solid #3b6887;border-radius:5px;background:linear-gradient(170deg,#132b42,#163750);box-shadow:inset 0 1px #93dff11e;padding:6px 6px 5px;overflow:hidden}
-.row .metric:after{content:"";height:2px;position:absolute;bottom:0;left:0;right:0;background:linear-gradient(90deg,#4bdff0,transparent);opacity:.85}
-.row .metric:nth-child(2){border-color:#3a8585;background:linear-gradient(170deg,#14353f,#154751)}
-.row .metric:nth-child(2):after{background:linear-gradient(90deg,#73edc7,transparent)}
-.row .metric:nth-child(3){border-color:#8d7951;background:linear-gradient(170deg,#352d25,#483e2b)}
-.row .metric:nth-child(3):after{background:linear-gradient(90deg,#f5d088,transparent)}
-.row .metric small{color:#a5cbe1;font-size:10px;font-weight:700;letter-spacing:.02em}
-.row .metric b{font-size:21px;line-height:1.3;font-variant-numeric:tabular-nums;color:#b2fbff;white-space:normal;text-shadow:0 0 8px #5adfec42}
-.row .metric:nth-child(2) b{color:#a1f8d7}.row .metric:last-child b{color:#f5dfad;font-size:13px;line-height:1.6}
-.row .metric:nth-child(3) small{color:#cdbd93}
-.row .wxline{border-top:1px solid #4c6d852d;padding-top:5px;color:#bcd3e3;font-size:10px}
-.row .wxline .wxage{color:#86a9bd;font-size:9px}
-#detail{background:#060d19b8}
-.dl{position:relative;border:1px solid #3d829b;border-top:3px solid #68d8ef;border-radius:13px 13px 0 0;background:linear-gradient(155deg,#203d56,#142940 55%,#13263b);box-shadow:0 -10px 28px #021323a6;color:#e5f3fc}
-.dl h2{font-size:19px;color:#e8faff;text-shadow:0 0 9px #5ce2ff44}
-.close{border:1px solid #4e819c;color:#d1f5ff;background:linear-gradient(180deg,#285570,#1c344c);border-radius:7px;transition:transform .12s,filter .12s}
-.dl .acts a,.dl .acts button{border:1px solid #4d829a;box-shadow:0 2px 0 #102034;background:linear-gradient(#2c4f67,#1c354d);color:#d5f6ff;border-radius:6px;font-weight:700;transition:transform .12s,filter .12s}
-.opbox{background:#122a41;border:1px solid #3f6c85;border-radius:6px;padding:8px}
-.opbox a,.cleg a,.dl a{color:#8ae5fc}
-.dl h3{color:#a3eefa;border-left:4px solid #65d6e8;padding-left:8px;letter-spacing:.04em;background:linear-gradient(90deg,#2a506430,transparent);padding-top:3px;padding-bottom:3px}
-.snow-grid b{background:linear-gradient(145deg,#132c45,#21506a);border:1px solid #3c758e;color:#abf6ff;border-radius:5px;box-shadow:inset 0 1px #87dbff20}
-.snow-grid .point{color:#e8f5ff;border:0;box-shadow:none}
-.hr span,.wk div{color:#c9e0f2;background:#152d44;border:1px solid #345d77;border-radius:5px}
-.hr b{color:#e6faff}.hr i{color:#93dfff}.hr em{color:#9abed2}
-.wk div.best{background:#254d62}.wk div.sel{outline-color:#62dfef}.wk div b{color:#c0f6ff}
-.note,.wxage{color:#9bb5c8}
-#cmap{border-color:#4c758a;background:linear-gradient(175deg,#e9f4fc,#d2e1ef);color:#17324c}
-#cmap .cbtn{color:#17324c}#cmap .ccap{color:#17324c}
-#cmap .c3{color:#17324c}
-@media(min-width:560px){body{background:radial-gradient(ellipse at top,#284761,#0d1829)}main{background:#0e1c2d;box-shadow:0 0 0 1px #2e516b}header{border-left:1px solid #335d78;border-right:1px solid #335d78}}
+.row .metric{position:relative;border:1px solid #b4dbe9;border-radius:7px;background:linear-gradient(180deg,#edfbff 0%,#d8eef9 100%);box-shadow:inset 0 1px #fff,0 1px #e9f1f6;padding:5px 6px 6px;overflow:hidden}
+.row .metric:after{content:"";height:3px;position:absolute;bottom:0;left:0;right:0;background:linear-gradient(90deg,#70c4e5,#d2eef8);opacity:.9}
+.row .metric:nth-child(2){border-color:#b0ddd6;background:linear-gradient(180deg,#effffa,#d9f2ed)}
+.row .metric:nth-child(2):after{background:linear-gradient(90deg,#64bbae,#d5eee8)}
+.row .metric:nth-child(3){border-color:#e3d0a0;background:linear-gradient(180deg,#fffdf2,#f9edcd)}
+.row .metric:nth-child(3):after{background:linear-gradient(90deg,#d4b267,#f6ebc7)}
+.row .metric small{color:#426c8a;font-size:10px;letter-spacing:.01em;font-weight:800}
+.row .metric b{font-size:21px;line-height:1.3;color:#1f77b5;font-weight:900;font-variant-numeric:tabular-nums;text-shadow:0 1px #fff;white-space:normal}
+.row .metric:nth-child(2) b{color:#1b8578}
+.row .metric:nth-child(3) small{color:#806830}
+.row .metric:last-child b{color:#926a22;font-size:13px;line-height:1.6;font-weight:900}
+.row .wxline{border-top:1px solid #d1e4ef;padding-top:5px;color:#3f5e77;font-size:11px}
+.row .wxline .wxage{color:#627b91;font-size:9px}
+#detail{background:#18385266}
+.dl{position:relative;color:#23415c;border:1px solid #99c6de;border-top:3px solid #73c6e4;border-radius:15px 15px 0 0;background:linear-gradient(145deg,#fff,#f7fcff 70%,#e8f5fd);box-shadow:0 -4px 0 #e5cb88,0 -9px 22px #25496150}
+.dl h2{color:#174563;font-size:19px;font-weight:900;text-shadow:0 1px #fff}
+.close{color:#22719c;border:1px solid #a5c9dc;background:linear-gradient(#fff,#dceff8);border-radius:8px;box-shadow:0 2px 0 #bad6e3;transition:transform .12s,filter .12s}
+.dl .acts a,.dl .acts button{position:relative;overflow:hidden;border:1px solid #accfe2;box-shadow:inset 0 1px #fff,0 2px 0 #bcd8e7;color:#256c97;background:linear-gradient(#fff,#e1f2fc);font-size:12px;font-weight:800;border-radius:7px;transition:transform .12s,filter .12s}
+.opbox{background:linear-gradient(180deg,#fff,#f4fbff);border:1px solid #b4d7e7;border-radius:8px;padding:8px;box-shadow:0 1px #d4e6ee}
+.opbox a,.cleg a,.dl a{color:#146ea9}
+.dl h3{color:#226e9c;border-left:4px solid #53b6dd;padding-left:8px;letter-spacing:.025em;background:linear-gradient(90deg,#e1f3fc,#f8fcff);padding-top:3px;padding-bottom:3px;border-radius:3px}
+.snow-grid b{background:linear-gradient(#ecfbff,#dceefa);border:1px solid #acd8eb;color:#1b76b2;border-radius:7px;box-shadow:inset 0 1px #fff,0 1px 0 #dbe9f0;font-weight:900}
+.snow-grid .point{background:none;border:0;box-shadow:none;color:#2d5673}
+.hr span,.wk div{color:#365d75;background:linear-gradient(#fff,#eaf5fc);border:1px solid #c4e0ef;border-radius:6px}
+.hr b{color:#204a6a}.hr i{color:#196eb2}.hr em{color:#4d6e84}
+.wk div.best{background:#d8f2fa}.wk div.sel{outline-color:#55b9dc}.wk div b{color:#187aaa}
+.note,.wxage{color:#536e86}
+#cmap{border-color:#b4d3e2;background:linear-gradient(175deg,#e9f4fc,#d2e1ef);color:#17324c}
+#cmap .cbtn,#cmap .ccap{color:#17324c}
+@media(min-width:560px){body{background:radial-gradient(ellipse at top,#f8fcff,#d4e8f2)}main{background:var(--bg);box-shadow:0 0 0 1px #c2d9e6}header{border-left:1px solid #c5deeb;border-right:1px solid #c5deeb}}
 @media(max-width:360px){.row{padding:8px 6px;gap:3px 5px}.row .metric b{font-size:17px}.row .metric:last-child b{font-size:11px}.bar .ttl{font-size:15px}.chips .btn{padding:4px 8px}}
+
+/* Snowpack gauges: fill height is the actual model value, not a decoration.
+   Gauge saturation: snowfall 50cm, snow depth 200cm. */
+.gauge{position:relative;isolation:isolate;overflow:hidden}
+.gauge small,.gauge b,.gauge>span{position:relative;z-index:1}
+.gauge .snow-level{display:block;position:absolute;z-index:0;bottom:0;left:0;width:100%;height:var(--level);min-height:0;pointer-events:none;
+ background:linear-gradient(180deg,#faffffed 0px,#bce8f9ce 3px,#76c9e83d 100%);border-radius:4px 4px 0 0;
+ box-shadow:0 -1px #87cfe3ab;transition:height .25s ease-out}
+.gauge .snow-level[style*="--level:0%"]{visibility:hidden;box-shadow:none}
+.row .metric.gauge:nth-child(2) .snow-level{background:linear-gradient(180deg,#faffffed,#a1e3d8ce 3px,#64c4ac3f);box-shadow:0 -1px #8accc0ad}
+.row .metric.gauge:nth-child(3) .snow-level{background:linear-gradient(180deg,#fffdf5,#f1d995b3 3px,#e3ca8050);box-shadow:0 -1px #d9b45d99}
+.gauge .snow-level.upper{width:50%;left:0;border-radius:4px 0 0 0}.gauge .snow-level.lower{width:50%;left:50%;border-radius:0 4px 0 0;box-shadow:inset 1px 0 #cbb78270,0 -1px #d9b45d99}
+.row .metric.gauge:before,.detail-gauge:before{content:"";position:absolute;z-index:0;top:0;right:0;width:6px;height:100%;pointer-events:none;opacity:.45;background:repeating-linear-gradient(to bottom,transparent 0%,transparent calc(25% - 1px),#81adbd 25%)}
+.row .metric.gauge:after{opacity:.7}
+.detail-gauge .snow-level{background:linear-gradient(#fff,#92d6f1aa 4px,#92d6f164);box-shadow:0 -1px #86c5de}
+#list.list-in .snow-level{animation:fillSnow .22s ease-out both}
+@keyframes fillSnow{from{height:0}to{height:var(--level)}}
+/* Snow scene is visual only. Different resorts may have different weather. */
+.row.forecast-snow{background:radial-gradient(ellipse at 100% 10%,#d8f2ff70,transparent 65%),linear-gradient(140deg,#fff 0%,#fbfeff 60%,#edf8ff)}
+.snow-scene{position:absolute;width:100%;height:100%;inset:0;overflow:hidden;pointer-events:none;z-index:0;opacity:.8}
+.snow-scene i{position:absolute;inset:-35px -10px 0;background-repeat:repeat;background-size:96px 82px;will-change:transform;animation:snowFall 5.2s linear infinite;animation-play-state:paused}
+.snow-scene i:nth-child(1){background-image:radial-gradient(circle at 8px 16px,#6ac5e59c 0 1px,transparent 2px),radial-gradient(circle at 46px 34px,#89d8f29c 0 1.3px,transparent 2.2px),radial-gradient(circle at 76px 64px,#81c6e288 0 1px,transparent 2px);background-size:96px 82px}
+.snow-scene i:nth-child(2){background-image:radial-gradient(circle at 26px 9px,#fff 0 1.5px,transparent 2.8px),radial-gradient(circle at 66px 48px,#8cccdda0 0 1.2px,transparent 2.3px);animation-duration:6.8s;animation-delay:-2.2s;opacity:.65;background-size:120px 96px}
+.snow-scene i:nth-child(3){background-image:radial-gradient(circle at 20px 44px,#9bdae57c 0 1.8px,transparent 2.9px);animation-duration:8.4s;animation-delay:-4.1s;opacity:.6;background-size:82px 82px}
+.row.snow-visible .snow-scene i{animation-play-state:running}
+@keyframes snowFall{from{transform:translate3d(-6px,-40px,0)}to{transform:translate3d(8px,42px,0)}}
+.row>.rk,.row>.nm,.row>.sc,.row>.ln{position:relative;z-index:1}
+.row>.rk{grid-row:1/3}
+@media (prefers-reduced-motion:reduce){.snow-scene i{will-change:auto!important}}
+
+.row.forecast-sun{background:radial-gradient(ellipse at 100% 3%,#fff3c687,transparent 63%),linear-gradient(140deg,#fff,#fbfeff 60%,#eef8fc)}
+.row.forecast-rain{background:linear-gradient(145deg,#f6faff,#e5edf8)}
+.rain-scene{position:absolute;inset:0;overflow:hidden;pointer-events:none;opacity:.4;z-index:0}
+.rain-scene i{position:absolute;inset:-35px -10px -25px;background:repeating-linear-gradient(102deg,transparent 0 18px,#739ccc40 19px 20px,transparent 21px 37px);animation:rainFall 1.9s linear infinite;animation-play-state:paused;mask-image:repeating-linear-gradient(to bottom,black 0 8px,transparent 9px 30px)}
+.rain-scene i:nth-child(2){animation-duration:2.4s;animation-delay:-1s;opacity:.65}
+.row.snow-visible .rain-scene i{animation-play-state:running}
+@keyframes rainFall{from{transform:translate3d(-5px,-30px,0)}to{transform:translate3d(-20px,30px,0)}}
 /* Responsive motion, only on deliberate navigation (not background forecast refreshes). */
 @keyframes panelEnter{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
 @keyframes cardEnter{from{opacity:.2;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
 @keyframes sheetEnter{from{opacity:.5;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
 @keyframes sheetExit{from{opacity:1;transform:translateY(0)}to{opacity:0;transform:translateY(18px)}}
-@keyframes veilIn{from{background-color:#060d1900}to{background-color:#060d19b8}}
-@keyframes veilOut{from{background-color:#060d19b8}to{background-color:#060d1900}}
+@keyframes veilIn{from{background-color:#18385200}to{background-color:#18385266}}
+@keyframes veilOut{from{background-color:#18385266}to{background-color:#18385200}}
 @keyframes selectPulse{0%{filter:brightness(1.38);transform:scale(.96)}100%{filter:brightness(1);transform:scale(1)}}
-@keyframes tapFlash{0%{filter:brightness(1.22)}100%{filter:brightness(1)}}
+@keyframes tapFlash{0%{filter:brightness(1.2)}100%{filter:brightness(1)}}
+@keyframes glossSwipe{0%{left:-40%;opacity:0}20%{opacity:.85}100%{left:125%;opacity:0}}
 .btn:active,.mapbar button:active,.dl .acts a:active,.close:active{transform:scale(.95);filter:brightness(1.2)}
 .btn.on{animation:selectPulse .20s ease-out both}
-.tapFx{animation:tapFlash .20s ease-out both}
+.tapFx{animation:tapFlash .20s ease-out both}.btn.tapFx:before,.dl .acts a.tapFx:before{content:"";position:absolute;top:-20%;height:150%;width:24%;left:-40%;background:linear-gradient(90deg,transparent,#fff9,transparent);transform:skew(-18deg);pointer-events:none;animation:glossSwipe .27s ease-out both}
 #list.list-in .row{animation:cardEnter .20s ease-out both}
 #list.list-in .row:nth-child(2){animation-delay:15ms}#list.list-in .row:nth-child(3){animation-delay:30ms}#list.list-in .row:nth-child(4){animation-delay:45ms}
 #detail:not([hidden]){animation:veilIn .19s ease-out both}
@@ -283,9 +333,7 @@ const WX_CLOUD=(dy,col)=>`<path transform="translate(0 ${dy})" d="M6.5 19h11a4 4
 const WX_DROPS=n=>[[8,19],[12,21],[16,19]].slice(0,n).map(([x,y])=>`<path d="M${x} ${y}l-1.2 2.6a1.3 1.3 0 0 0 2.4 0z" fill="#1a73e8"/>`).join("");
 // 雨＝傘（霧雨は薄い色）、雪＝雪だるま
 const WX_UMB=c=>`<path d="M3 12.5a9 9 0 0 1 18 0a3 2.4 0 0 0-6 0a3 2.4 0 0 0-6 0a3 2.4 0 0 0-6 0z" fill="${c}"/><path d="M12 12.5v7a2 2 0 0 1-4 0" fill="none" stroke="#5f6368" stroke-width="1.8" stroke-linecap="round"/><path d="M12 3.5v-1.5" stroke="#5f6368" stroke-width="1.6" stroke-linecap="round"/>`;
-const WX_SNOWMAN='<circle cx="12" cy="16.6" r="5.6" fill="#e8f4fd" stroke="#4fc3f7" stroke-width="1.4"/><circle cx="12" cy="7.6" r="3.9" fill="#e8f4fd" stroke="#4fc3f7" stroke-width="1.4"/>'+
-  '<g fill="#3c4043"><circle cx="10.6" cy="7" r=".75"/><circle cx="13.4" cy="7" r=".75"/><circle cx="12" cy="15" r=".8"/><circle cx="12" cy="18" r=".8"/></g>'+
-  '<path d="M12 8.4l2.2.7-2.2.5z" fill="#f57c00"/><path d="M8.6 11.3h6.8" stroke="#ea4335" stroke-width="1.6" stroke-linecap="round"/>';
+const WX_SNOWMAN='<g fill="none" stroke="#298ec7" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9M9 5l3 3 3-3M9 19l3-3 3 3M4 11l4.2-1 .9-4.2M20 13l-4.2 1-.9 4.2M4 13l4.2 1 .9 4.2M20 11l-4.2-1-.9-4.2"/></g>';
 const WXI={sun:WX_SUN(12,12,4.6),part:WX_SUN(8.5,8,3.2)+WX_CLOUD(2),cloud:WX_CLOUD(0),
   fog:'<path d="M4 8h16M3 12h18M5 16h14" stroke="#9aa0a6" stroke-width="2.2" stroke-linecap="round"/>',
   driz:WX_UMB("#8ab4f8"),rain:WX_UMB("#1a73e8"),shower:WX_SUN(5.5,5,2.4)+WX_UMB("#1a73e8"),
@@ -591,17 +639,31 @@ function initMap(){
 let fitted="";
 function fitMap(){if(S.q||$("map").hidden)return;const k=S.from+"|"+S.lim;if(fitted===k||!S.cands.length)return;fitted=k;
   const b=L.latLngBounds([S.from,...S.cands.map(r=>r.c)]);map.fitBounds(b,{padding:[20,20]});}
+// Visual snow gauges use identical scales across resorts; amounts remain numeric.
+const snowFill=(value,max)=>Number.isFinite(value)?Math.min(100,Math.max(0,value/max*100)):0;
+function snowLevel(value,max,cls=""){return Number.isFinite(value)?`<i class="snow-level ${cls}" aria-hidden="true" style="--level:${snowFill(value,max)}%"></i>`:"";}
+function hasSnowForecast(e){return Number.isFinite(e.dayTotal)&&e.dayTotal>=0.5 || e.snowH>0;}
+function sceneType(e){return hasSnowForecast(e)?"snow":e.rain>0?"rain":e.sun>=4?"sun":"cloud";}
+function snowScene(e){const scene=sceneType(e);return scene==="snow"?'<span class="snow-scene" aria-hidden="true"><i></i><i></i><i></i></span>':scene==="rain"?'<span class="rain-scene" aria-hidden="true"><i></i><i></i></span>':"";}
 function rowHtml(e,i){
  const lbl=S.q?"total":S.sort;
  const sc=e.op.blocked?"—":lbl==="near"?fmtMin(e.tt.m):`${Math.round(e.total*10)/10}<small>点</small>`;
  const qs=e.qs[0],quality=qs.every(q=>q?.k===qs[0]?.k)?qChip(qs[0]):qs.map(qChip).join("");
  const depth=e.P.length>1?"上"+fmtCM(e.dep)+" / 下"+fmtCM(e.depB):fmtCM(e.depB);
- return `<div class="row${i<3&&!S.q&&!e.op.blocked?" top3":""}" data-id="${esc(e.r.id)}"><span class="rk">${i+1}</span>`+
+ return `<div class="row${i<3&&!S.q&&!e.op.blocked?" top3":""} forecast-${sceneType(e)}" data-id="${esc(e.r.id)}">${snowScene(e)}<span class="rk">${i+1}</span>`+
  `<span class="nm">${esc(e.r.name)}<small>${S.from?(e.tt.ok?"":"約")+fmtMin(e.tt.m):""}</small></span><span class="sc">${sc}</span>`+
  `<div class="ln"><div class="opline">${badge(e.op)}<span class="qs">${quality}</span></div>`+
- `<div class="metrics"><div class="metric"><small>日降雪</small><b>${fmtCM(e.dayTotal)}</b></div><div class="metric"><small>朝まで</small><b>${fmtCM(e.nw)}</b></div><div class="metric"><small>8時予想積雪</small><b>${depth}</b></div></div>`+
+ `<div class="metrics"><div class="metric gauge" title="日降雪ゲージ：50cmで満タン">${snowLevel(e.dayTotal,50)}<small>日降雪</small><b>${fmtCM(e.dayTotal)}</b></div><div class="metric gauge" title="朝までの24時間降雪：50cmで満タン">${snowLevel(e.nw,50)}<small>朝まで</small><b>${fmtCM(e.nw)}</b></div><div class="metric gauge" title="山頂・山麓積雪：200cmで満タン">${e.P.length>1?snowLevel(e.dep,200,"upper")+snowLevel(e.depB,200,"lower"):snowLevel(e.depB,200)}<small>8時予想積雪</small><b>${depth}</b></div></div>`+
  `<div class="wxline"><span>${wxIcon(e.code)}<b>${e.tmin}〜${e.tmax}°</b>${e.rain?' <span class="warn">雨</span>':""}</span>`+
  `<span class="${e.g>=15?"warn":""}">風${e.wm}m / 瞬${e.g}m</span>${e.road?`<span class="${e.road==="冷え込み"?"":"warn"}">${e.road}</span>`:""}<span class="wxage">${esc(e.age)}</span></div></div></div>`;
+}
+let snowObserver=null;
+function observeSnow(){
+ if(snowObserver)snowObserver.disconnect();
+ const cards=document.querySelectorAll("#list .forecast-snow,#list .forecast-rain");
+ if(!("IntersectionObserver" in window)){return;}
+ snowObserver=new IntersectionObserver(entries=>{entries.forEach(entry=>entry.target.classList.toggle("snow-visible",entry.isIntersecting));});
+ cards.forEach(card=>snowObserver.observe(card));
 }
 function drawMarks(items){
   mks.forEach(m=>m.remove());mks=[];
@@ -614,7 +676,7 @@ function renderSearch(){
   list.innerHTML=L2.map((r,i)=>{const e=evalDay(r,S.day);if(e)return rowHtml(e,i);
     return`<div class="row" data-id="${esc(r.id)}"><span class="rk">${i+1}</span><span class="nm">${esc(r.name)}<small>${S.from?"約"+fmtMin(r.est):""}</small></span><span class="sc"></span><span class="ln mut">${badge(opInfo(r,S.day))} 地図登録リフト${r.n}本・予報未取得</span></div>`;}).join("")||
     `<div class="mut" style="padding:8px 10px">「${esc(S.q)}」に合うスキー場がありません</div>`;
-  drawMarks(L2);
+  observeSnow();drawMarks(L2);
   if(S.open)drawDetail();
 }
 function render(){
@@ -627,7 +689,7 @@ function render(){
   S.ev=ev;
   list.innerHTML=ev.map((e,i)=>rowHtml(e,i)).join("")||
     (S.cands.length&&!Object.keys(S.W).length?"":`<div class="mut" style="padding:8px 10px">予報未取得</div>`);
-  drawMarks(ev.map(e=>e.r));
+  observeSnow();drawMarks(ev.map(e=>e.r));
   if(S.open)drawDetail();
 }
 function dayChips(){
@@ -894,9 +956,9 @@ function drawDetail(){
   if(e){
     h+=`<h3>積雪・降雪予報</h3><div class="wxage">${esc(e.age)}・JST</div>`+
       `<div class="snow-grid"><span></span><small>8時積雪</small><small>朝まで24h</small><small>日降雪</small>`+
-      e.P.map((p,j)=>`<b class="point">${p.nm}<br><small>${p.e}m</small></b><b>${fmtCM(e.snow[j].depth)}</b><b>${fmtCM(e.snow[j].morning)}</b><b>${fmtCM(e.snow[j].day)}</b>`).join("")+`</div>`+
+      e.P.map((p,j)=>`<b class="point">${p.nm}<br><small>${p.e}m</small></b><b class="gauge detail-gauge" title="積雪200cmで満タン">${snowLevel(e.snow[j].depth,200)}<span>${fmtCM(e.snow[j].depth)}</span></b><b class="gauge detail-gauge" title="降雪50cmで満タン">${snowLevel(e.snow[j].morning,50)}<span>${fmtCM(e.snow[j].morning)}</span></b><b class="gauge detail-gauge" title="降雪50cmで満タン">${snowLevel(e.snow[j].day,50)}<span>${fmtCM(e.snow[j].day)}</span></b>`).join("")+`</div>`+
       e.P.map((p,j)=>`<div class="qual-row"><strong>${p.nm} 雪質</strong>`+e.qs[j].map((q,i)=>`<span>${["朝","昼","午後"][i]} ${qChip(q)}</span>`).join("")+`</div>`).join("")+
-      `<div class="note">朝まで＝前日8時〜当日8時 / 日降雪＝0〜24時<br>人工雪・圧雪は未反映</div>`;
+      `<div class="note">朝まで＝前日8時〜当日8時 / 日降雪＝0〜24時<br>人工雪・圧雪は未反映 / ゲージ上限：降雪50cm・積雪200cm</div>`;
     const warn=[];
     if(e.rain)warn.push(`雨（${e.rain}時間）`);if(e.fog)warn.push("霧・視界不良");if(e.road==="雪道")warn.push("山麓：雪道・冬装備");else if(e.road==="凍結注意")warn.push("山麓：路面凍結注意");
     if(warn.length)h+=`<div class="warn" style="font-size:12px;margin-top:6px">`+warn.map(esc).join("<br>")+`</div>`;
