@@ -154,6 +154,16 @@ header{padding-bottom:8px;box-shadow:0 2px 12px #172b420c}
 .detail-day-nav .btn{height:44px;min-width:44px;padding:0;font-size:22px;line-height:1}
 .detail-day-nav .btn:disabled{opacity:.35;cursor:default}
 .detail-day-nav strong{text-align:center;color:var(--fg);font-size:16px;line-height:1.3}
+.row .depth-primary{background:#f2f6fc;border:1px solid #e3eaf4;border-radius:8px;padding:7px 9px;min-width:0}
+.row .depth-caption{display:flex;justify-content:space-between;gap:4px;flex-wrap:wrap;color:var(--fg);font-size:11px;font-weight:700}
+.row .depth-caption small{font-weight:400;color:var(--mut);font-size:10px}
+.row .depth-points{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin-top:4px}
+.row .depth-points.one{grid-template-columns:1fr}
+.row .depth-point{display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 7px;min-width:0;color:var(--mut);font-size:11px}
+.row .depth-point b{color:#174d85;font-size:22px;line-height:1.2;letter-spacing:-.03em;overflow-wrap:anywhere}
+.row .depth-point b.unknown{font-size:13px;letter-spacing:0}
+.row .depth-official,.row .snow-secondary{font-size:11px;line-height:1.4;color:var(--mut);overflow-wrap:anywhere}
+.row .depth-official b{font-size:13px;color:var(--fg)}
 /* Interaction motion only: no static layout changes. */
 #listWrap{overflow-x:clip}.dl{overflow-x:hidden}
 @media (prefers-reduced-motion: no-preference){
@@ -507,15 +517,25 @@ function initMap(){
 let fitted="";
 function fitMap(){if(S.q||$("map").hidden)return;const k=S.from+"|"+S.lim;if(fitted===k||!S.cands.length)return;fitted=k;
   const b=L.latLngBounds([S.from,...S.cands.map(r=>r.c)]);map.fitBounds(b,{padding:[20,20]});}
+function officialDepthLine(op){
+  const a=op.raw;if(!a||!Number.isFinite(a.observedSnowCm))return "";
+  const obsDate=Number.isFinite(Date.parse(a.observedAt))?stamp(Date.parse(a.observedAt)):"日時未取得";
+  return `<div class="depth-official">公式発表の積雪 <b>${fmtCM(a.observedSnowCm)}</b>（${esc(obsDate)}${a.observedPoint?"・"+esc(a.observedPoint):""}）</div>`;
+}
+function forecastDepthPanel(e){
+  const d=dayStart(e.k),label=`${d.getMonth()+1}/${d.getDate()} 朝8時の予想積雪`;
+  const points=e.P.map((p,j)=>{const v=e.snow[j]?.depth;return `<div class="depth-point"><span>${esc(p.nm)}</span><b${Number.isFinite(v)?"":' class="unknown"'}>${fmtCM(v)}</b></div>`;}).join("");
+  return `<div class="depth-primary"><div class="depth-caption"><span>${label}</span><small>自然雪モデル</small></div><div class="depth-points${e.P.length===1?" one":""}">${points}</div></div>`;
+}
 function rowHtml(e,i){
  const lbl=S.q?"total":S.sort;
  const sc=e.op.blocked?"—":lbl==="near"?fmtMin(e.tt.m):`${Math.round(e.total*10)/10}<small>点</small>`;
  const qs=e.qs[0],quality=qs.every(q=>q?.k===qs[0]?.k)?qChip(qs[0]):qs.map(qChip).join("");
- const depth=e.P.length>1?"上"+fmtCM(e.dep)+" / 下"+fmtCM(e.depB):fmtCM(e.depB);
  return `<div class="row${i<3&&!S.q&&!e.op.blocked?" top3":""}" data-id="${esc(e.r.id)}"><span class="rk">${i+1}</span>`+
  `<span class="nm">${esc(e.r.name)}<small>${S.from?(e.tt.ok?"":"約")+fmtMin(e.tt.m):""}</small></span><span class="sc">${sc}</span>`+
  `<div class="ln"><div class="opline">${badge(e.op)}<span class="qs">${quality}</span></div>`+
- `<div class="metrics"><div class="metric"><small>日降雪</small><b>${fmtCM(e.dayTotal)}</b></div><div class="metric"><small>朝まで</small><b>${fmtCM(e.nw)}</b></div><div class="metric"><small>8時予想積雪</small><b>${depth}</b></div></div>`+
+ forecastDepthPanel(e)+officialDepthLine(e.op)+
+ `<div class="snow-secondary">当日の降雪：${fmtCM(e.dayTotal)}${S.sort==="new"?" ／ 朝まで24h："+fmtCM(e.nw):""}</div>`+
  `<div class="wxline"><span>${wxIcon(e.code)}<b>${e.tmin}〜${e.tmax}°</b>${e.rain?' <span class="warn">雨</span>':""}</span>`+
  `<span class="${e.g>=15?"warn":""}">風${e.wm}m / 瞬${e.g}m</span>${e.road?`<span class="${e.road==="冷え込み"?"":"warn"}">${e.road}</span>`:""}<span class="wxage">${esc(e.age)}</span></div></div></div>`;
 }
