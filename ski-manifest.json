@@ -4,8 +4,8 @@
  "start_url": "ski.html",
  "scope": "./",
  "display": "standalone",
- "background_color": "#16394a",
- "theme_color": "#16394a",
+ "background_color": "#ffffff",
+ "theme_color": "#ffffff",
  "icons": [
   {
    "src": "ski-192.png",
