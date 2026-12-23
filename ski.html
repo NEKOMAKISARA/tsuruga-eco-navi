@@ -399,6 +399,96 @@ header{border-bottom:1px solid #a9cfe3;box-shadow:0 2px #e7d4a7,0 5px 10px #6099
 
 .bar .ttl{padding:0;margin:0;display:inline-flex;align-items:center;flex-shrink:0;height:32px}.bar .ttl:before{display:none}.alpine-wordmark{display:block;width:172px;height:30px;overflow:visible}.bar .from{min-width:0}@media(max-width:360px){.alpine-wordmark{width:147px;height:27px}}
 .ruler-level.near-top span{top:5px;bottom:auto}.ruler-level.near-top span:after{bottom:auto;top:-4px} .scene-date strong,#days .btn{font-family:KawasakiAlpine,var(--jp)}
+
+/* Modern illustrated menu / clean mobile-game home navigation. */
+:root{--jp:"Hiragino Sans","Noto Sans JP",system-ui,-apple-system,sans-serif;--fg:#173c60;--mut:#526d84;--acc:#147cd0;--line:#d7e8f5;--bg:#eef6fd}
+body{background:linear-gradient(130deg,#f8fbff,#e8f6fc 65%,#f0f7ff)}
+header{background:linear-gradient(130deg,#fff 0%,#f3fbff 75%,#e6f6ff);border-bottom:1px solid #c6e1ef;box-shadow:0 5px 15px #4377af10}
+header:before{display:none}
+.bar{min-height:43px}
+.bar .ttl{display:flex;align-items:center;gap:5px;color:#1769ad;letter-spacing:-.075em;height:34px;padding:0;margin:0;white-space:nowrap;text-shadow:none}
+.brand-emblem{width:27px;height:25px;flex:0 0 auto}
+.brand-name{font-size:19px;font-weight:900;transform:skewX(-7deg);letter-spacing:-.065em}
+.btn,.mapbar button,.dl .acts a,.dl .acts button,.dl .close{border:1px solid #d4e4f3!important;background:linear-gradient(180deg,#fff,#f0f7fd)!important;border-radius:13px!important;box-shadow:0 2px 4px #35668c10!important;filter:none!important;color:#28577a;padding:5px 10px;min-height:34px;transition:transform .12s,box-shadow .15s,background .15s}
+.btn.on{border-color:#278cda!important;background:linear-gradient(145deg,#51c4f1,#177bd0)!important;color:#fff!important;text-shadow:0 1px #1670b955;box-shadow:0 3px 8px #429cdd40!important}
+.btn.on:after{display:none}
+#days .btn{font-family:var(--jp);font-size:13px;font-weight:750;letter-spacing:-.015em}
+.srch input{border:1px solid #cddfec;border-radius:12px;background:#f1f7fc;box-shadow:none;min-height:38px}
+.srch input:focus{background:#fff;border-color:#69bce4}
+.opts{font-weight:650}
+.opts select{border-radius:8px;border-color:#d2e4f0;box-shadow:none}
+#sorts{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));overflow:visible;gap:5px;padding:8px 0 3px}
+#sorts[hidden]{display:none}
+#sorts .menu-tile{display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;padding:4px 1px 5px!important;border-radius:15px!important;border:1px solid transparent!important;min-width:0;min-height:64px;background:#fff!important;box-shadow:0 2px 7px #689bc41a!important;font-size:10px;line-height:1.05;color:#173f65}
+#sorts .menu-tile .menu-illustration{width:40px;height:40px;object-fit:contain;filter:drop-shadow(0 2px 2px #6d9dbc30);transition:transform .15s}
+#sorts .menu-tile span{font-size:11px;font-weight:800;white-space:nowrap;margin-top:3px}
+#sorts .menu-tile.on{color:#1667b0!important;background:linear-gradient(#e5f7ff,#d5ecff)!important;border-color:#5bb9ec!important;box-shadow:0 2px 8px #398acb29!important;text-shadow:none}
+#sorts .menu-tile.on:after{display:block;content:"";position:absolute;bottom:0;height:3px;background:#228fdf;border-radius:3px 3px 0 0;left:22%;right:22%}
+#sorts .menu-tile.on .menu-illustration{animation:iconSelect .24s ease-out both}
+#sorts .menu-tile:active .menu-illustration{transform:scale(.9)}
+@keyframes iconSelect{0%{transform:scale(.86)}60%{transform:scale(1.09)}100%{transform:scale(1)}}
+.mapbar{background:#f2f9ff;border-bottom:1px solid #d6e9f5;padding:3px 11px}
+.mapbar span:before{display:none}.mapbar span{padding-left:0;font-weight:750}
+.mapbar button{min-height:29px;border-radius:30px!important;font-size:11px;padding:4px 12px}
+#list{padding:10px 10px max(15px,env(safe-area-inset-bottom))}
+.row{background:#fff!important;border:0!important;border-radius:17px!important;box-shadow:0 3px 13px #598ab31b!important;filter:none!important;position:relative;margin-bottom:10px;padding:12px 10px 10px;grid-template-columns:23px minmax(0,1fr) auto;gap:5px 7px}
+.row:before,.row:after{display:none!important}
+.row:active{background:#eefaff!important}
+.row .rk,.row.top3 .rk{background:#dfedfb!important;color:#2378bb;border:0;box-shadow:none;border-radius:8px;width:23px;height:25px;line-height:24px;font-size:15px}
+.row.top3 .rk{background:#cfe7ff!important;color:#1c70bc}
+.row .nm{color:#183e65;font-size:15px;font-weight:800}
+.row .nm small{color:#617b91;font-size:11px}
+.row .sc{background:#e6f4ff;border:0;border-radius:9px;color:#1878bb;font-size:24px;padding:3px 6px;box-shadow:none;text-shadow:none}
+.row .sc small{font-family:var(--jp);font-weight:700;font-size:10px}
+.row .metric{background:#edf7fd;border:0;border-radius:10px;box-shadow:none;padding:6px 6px}
+.row .metric:nth-child(2){background:#e8f8f5;border:0}
+.row .metric:nth-child(3){background:#f2f5fc;border:0}
+.row .metric:nth-child(3) small{color:#516f8b}.row .metric:nth-child(3) b{color:#295d90;font-size:13px}
+.row .metric b{font-size:23px;letter-spacing:-.02em;line-height:1.05;color:#117cbf}
+.row .metric small{font-size:10px;color:#476f90;font-weight:700}
+.row .metric:after,.row .metric:before{display:none}
+.row .wxline{border-top:1px solid #e5eef4;padding-top:5px;color:#405e79}
+.opbadge{border:0;box-shadow:none;border-radius:6px;background:#e9eff5;color:#537085;padding:3px 7px}
+.op-open,.op-partial{color:#21804e;background:#e4f4e8}.op-planned{color:#946c20;background:#fff4db}.op-closed{color:#b4404f;background:#fce7e9}
+.q{border:0;box-shadow:none;border-radius:6px}
+.q-powder{background:#d7efff;color:#1a75b8;text-shadow:none}
+.q-fresh{background:#e3f5ff;color:#1a75b8}.q-pack{background:#eaf1f5;color:#426478}
+#detail{background:#183c665a}
+.dl{border:0;border-top:2px solid #8ed9f8;box-shadow:0 -4px 20px #306c9c38;border-radius:23px 23px 0 0;--rulerWidth:62px;padding-right:calc(var(--rulerWidth) + 10px);padding-left:12px}
+.landscape{border-radius:21px 21px 0 0;width:calc(100% + var(--rulerWidth) + 22px);left:-12px}
+.landscape:before{opacity:1;background-size:cover}
+#dA h2{background:#fafdfff2;box-shadow:none;border-radius:11px;padding:7px 8px;margin:0 0 4px;color:#123e6a;font-size:18px;line-height:1.35;min-height:41px}
+#dA>.mut{background:#ffffffb3}
+.scene-summary{background:linear-gradient(155deg,#ffffffbf,#ffffff28)!important;border:0;border-radius:17px;box-shadow:none!important;filter:none!important;min-height:194px;margin:8px 0 10px;padding:12px 8px 13px;backdrop-filter:none}
+.scene-summary:before{display:none}
+.scene-date strong{font-family:KawasakiAlpine,var(--jp);font-size:24px;font-weight:800;text-shadow:0 1px 2px #fff;color:#1b5994}
+.scene-date{margin-bottom:12px;grid-template-columns:36px 1fr 36px}
+.scene-date .btn{background:#ffffffba!important;color:#247bb6;border-radius:11px!important;box-shadow:0 1px 6px #7db5d425!important}
+.scene-depth-label{color:#17629a;font-size:13px;font-weight:850;text-shadow:0 1px #fff}
+.scene-depth-value{font-family:KawasakiAlpine,var(--jp);font-size:82px;font-weight:900;letter-spacing:-.065em;line-height:1;color:#1459a3;text-shadow:0 2px #fff,0 4px 18px #c6ebff;paint-order:stroke fill;-webkit-text-stroke:1.4px #f7fdff}
+.scene-depth-value small{font-size:23px;letter-spacing:0;color:#155a97;-webkit-text-stroke:0;text-shadow:0 1px #fff}
+.scene-point{margin-top:10px}
+.scene-point .btn{background:#ffffffd9!important;border-radius:30px!important;border:1px solid #b7d8eb!important;font-size:11px;color:#255c86}
+.scene-point .btn.on{background:#217fca!important;color:#fff!important;border:1px solid #247fc6!important;text-shadow:none}
+.ruler-tick.major b{font-size:19px;color:#155b90;min-width:32px;letter-spacing:-.04em;text-shadow:-1px -1px 0 #fff,1px -1px 0 #fff,-1px 1px 0 #fff,1px 1px 0 #fff,0 2px 5px #80accb}
+.ruler-tick:not(.major){padding-right:38px}
+.ruler-tick.major i{width:18px;height:2px;background:#338abe;box-shadow:0 0 2px #fff}
+.ruler-level span{background:linear-gradient(140deg,#63d6f2,#1686ce)!important;border-radius:8px;padding:5px 7px;font-size:18px;font-family:KawasakiAlpine,var(--jp);letter-spacing:-.06em;box-shadow:0 2px 5px #3a83b249}
+.ruler-level span:after{background:#1f91d6;border:0;bottom:-3px}
+.ruler-level{background:#1b99d4}
+.dl .opbox{border:0;background:#fffffff0;border-radius:12px;box-shadow:0 2px 8px #6d9db71c}
+.dl .acts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin:9px 0}
+.dl .acts a{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:2px;min-height:57px;padding:4px 1px!important;border:0!important;border-radius:13px!important;background:#ffffffe8!important;box-shadow:0 2px 8px #6d9db71c!important;color:#235a81;font-weight:750;font-size:10px;line-height:1.15;overflow-wrap:anywhere}
+.dl .acts img,.dl .acts .action-vector{width:31px;height:31px;object-fit:contain;filter:drop-shadow(0 1px 2px #7ba4be3d);flex:0 0 auto}
+.dl .acts span{font-size:10px}
+#dB,#dC{background:#ffffffe8!important;border:0!important;border-radius:16px!important;filter:none!important;box-shadow:0 4px 16px #6294b51a;padding:9px 9px 12px}
+.dl h3{font-weight:850;color:#164f7d;background:transparent;border-left:4px solid #44b5e9;border-radius:0;font-size:14px;letter-spacing:-.01em}
+.snow-grid b{border:0;background:#eaf6ff;box-shadow:none;border-radius:8px;font-size:17px;color:#207bb4}
+.snow-grid .point{background:none;font-family:var(--jp);font-size:11px;color:#385b77}
+.hr span,.wk div{background:#eff7fc;border:0;border-radius:8px;color:#305a7a}
+.hr b,.wk div b{font-family:KawasakiAlpine,var(--jp);font-size:13px}
+@media(max-width:360px){#sorts{gap:3px}#sorts .menu-tile{min-height:56px;border-radius:11px!important}#sorts .menu-tile .menu-illustration{width:34px;height:34px}#sorts .menu-tile span{font-size:10px}.brand-name{font-size:16px}.brand-emblem{width:24px}.dl{--rulerWidth:48px}.scene-depth-value{font-size:67px}.ruler-tick.major b{font-size:15px;min-width:25px}}
+
 /* Responsive motion, only on deliberate navigation (not background forecast refreshes). */
 @keyframes panelEnter{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
 @keyframes cardEnter{from{opacity:.2;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
@@ -422,7 +512,7 @@ header{border-bottom:1px solid #a9cfe3;box-shadow:0 2px #e7d4a7,0 5px 10px #6099
 </style></head><body>
 <header id="hdr">
   <div class="bar">
-    <b class="ttl" aria-label="カワサキサーチ"><svg class="alpine-wordmark" viewBox="0 0 275 42" role="img" aria-label="カワサキサーチ" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="wordBlue" x2="0" y2="1"><stop stop-color="#1f93c5"/><stop offset="1" stop-color="#1a5e9a"/></linearGradient><linearGradient id="logoIce" x2="1" y2="1"><stop stop-color="#e1fcff"/><stop offset=".5" stop-color="#73d8e9"/><stop offset="1" stop-color="#2e99cc"/></linearGradient></defs><path d="M16 4L29 20L16 36L3 20Z" fill="#d5e8f5" stroke="#77abc9" stroke-width="2"/><path d="M16 7L26 20L16 33L6 20Z" fill="url(#logoIce)" stroke="#fff" stroke-width="1.7"/><path d="M16 10V30M8 16L24 24M8 24L24 16" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/><g transform="translate(29 2) skewX(-5)"><path d="M4 12H28L26 29Q25 34 20 34L16 32 M16 4Q16 24 5 34" fill="none" stroke="#c0dceb" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(63 2) skewX(-5)"><path d="M5 10V21 M5 10H28Q27 27 14 35" fill="none" stroke="#c0dceb" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(97 2) skewX(-5)"><path d="M3 14H30 M10 4V23 M23 4V20Q23 29 15 35" fill="none" stroke="#c0dceb" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(131 2) skewX(-5)"><path d="M5 11L28 7 M3 20L30 16 M14 4L24 35" fill="none" stroke="#c0dceb" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(165 2) skewX(-5)"><path d="M3 14H30 M10 4V23 M23 4V20Q23 29 15 35" fill="none" stroke="#c0dceb" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(199 2) skewX(-5)"><path d="M4 19H28" fill="none" stroke="#c0dceb" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(233 2) skewX(-5)"><path d="M5 10Q18 9 27 4 M3 20H30 M19 9Q19 28 8 35" fill="none" stroke="#c0dceb" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(29 0) skewX(-5)"><path d="M4 12H28L26 29Q25 34 20 34L16 32 M16 4Q16 24 5 34" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(63 0) skewX(-5)"><path d="M5 10V21 M5 10H28Q27 27 14 35" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(97 0) skewX(-5)"><path d="M3 14H30 M10 4V23 M23 4V20Q23 29 15 35" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(131 0) skewX(-5)"><path d="M5 11L28 7 M3 20L30 16 M14 4L24 35" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(165 0) skewX(-5)"><path d="M3 14H30 M10 4V23 M23 4V20Q23 29 15 35" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(199 0) skewX(-5)"><path d="M4 19H28" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(233 0) skewX(-5)"><path d="M5 10Q18 9 27 4 M3 20H30 M19 9Q19 28 8 35" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(29 0) skewX(-5)"><path d="M4 12H28L26 29Q25 34 20 34L16 32 M16 4Q16 24 5 34" fill="none" stroke="#1b78b0" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(63 0) skewX(-5)"><path d="M5 10V21 M5 10H28Q27 27 14 35" fill="none" stroke="#1b78b0" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(97 0) skewX(-5)"><path d="M3 14H30 M10 4V23 M23 4V20Q23 29 15 35" fill="none" stroke="#1b78b0" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(131 0) skewX(-5)"><path d="M5 11L28 7 M3 20L30 16 M14 4L24 35" fill="none" stroke="#1b78b0" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(165 0) skewX(-5)"><path d="M3 14H30 M10 4V23 M23 4V20Q23 29 15 35" fill="none" stroke="#1b78b0" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(199 0) skewX(-5)"><path d="M4 19H28" fill="none" stroke="#1b78b0" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(233 0) skewX(-5)"><path d="M5 10Q18 9 27 4 M3 20H30 M19 9Q19 28 8 35" fill="none" stroke="#1b78b0" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></g></svg></b>
+    <b class="ttl" aria-label="カワサキサーチ"><svg viewBox="0 0 51 38" class="brand-emblem" aria-hidden="true"><path fill="#187dc0" d="M1 33 20 4l8 13 7-8 15 24H39L35 24l-7 9-9-16L11 33Z"/><path fill="#5ee1e5" d="m11 33 8-12 9 12h-7l-2-5-3 5ZM35 14l8 11-8-5-7 8 3-9Z"/><path fill="#fff" d="m17 9 3-5 8 13-6-4-4 3Z"/></svg><span class="brand-name">カワサキサーチ</span></b>
     <div class="from"><button class="btn" id="locBtn">現在地</button><span id="fromTx"></span></div>
   </div>
   <div class="chips" id="days"></div>
@@ -806,7 +896,9 @@ function dayChips(){
   box.innerHTML=h;
   const on=box.querySelector(".on");if(on)on.scrollIntoView({block:"nearest",inline:"nearest"});
 }
-function sortChips(){$("sorts").innerHTML=SORTS.map(([k,t])=>`<button class="btn${k===S.sort?" on":""}" data-s="${k}">${t}</button>`).join("");}
+const MENU_ART={total:"overall",snow:"quality",new:"fresh",depth:"depth",sky:"weather",wind:"wind",near:"distance"};
+function menuArt(key){return `<img class="menu-illustration" src="ski-assets/menu-${key}.webp" width="52" height="52" alt="" draggable="false">`;}
+function sortChips(){$("sorts").innerHTML=SORTS.map(([k,t])=>`<button class="btn menu-tile${k===S.sort?" on":""}" data-s="${k}" aria-pressed="${k===S.sort}">${menuArt(MENU_ART[k])}<span>${t}</span></button>`).join("");}
 
 /* ---- 詳細 ---- */
 // The selected resort's detail background is a snow-depth cross section.
@@ -1102,10 +1194,10 @@ function drawDetail(){
   const q=encodeURIComponent(r.name);
   h+=sceneSummary(e);
   h+=operationDetail(opInfo(r,S.day));
-  h+=`<div class="acts"><a href="https://www.google.com/search?q=${q}+%E5%96%B6%E6%A5%AD%E7%8A%B6%E6%B3%81+%E7%A9%8D%E9%9B%AA" target="_blank" rel="noopener">営業状況・積雪</a>`+
-    `<a href="https://www.google.com/search?q=${q}+%E3%83%A9%E3%82%A4%E3%83%96%E3%82%AB%E3%83%A1%E3%83%A9" target="_blank" rel="noopener">ライブカメラ</a>`+
-    `<a href="https://www.google.com/search?q=${q}+%E3%83%AA%E3%83%95%E3%83%88%E5%88%B8" target="_blank" rel="noopener">リフト券</a>`+
-    `<a href="https://www.google.com/maps/dir/?api=1&destination=${base[0]},${base[1]}" target="_blank" rel="noopener">経路</a><a href="#courseHead" class="jumpMap">コースマップ</a></div>`;
+  h+=`<div class="acts"><a href="https://www.google.com/search?q=${q}+%E5%96%B6%E6%A5%AD%E7%8A%B6%E6%B3%81+%E7%A9%8D%E9%9B%AA" target="_blank" rel="noopener">${menuArt("overall")}<span>営業情報</span></a>`+
+    `<a href="https://www.google.com/search?q=${q}+%E3%83%A9%E3%82%A4%E3%83%96%E3%82%AB%E3%83%A1%E3%83%A9" target="_blank" rel="noopener"><svg class="action-vector" viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="12" width="38" height="27" rx="8" fill="#e5f5fe" stroke="#438fc9" stroke-width="2.4"/><path d="M15 12l4-6h11l4 6Z" fill="#78c2eb" stroke="#438fc9" stroke-width="2"/><circle cx="24" cy="25" r="10" fill="#45a4d5" stroke="#276fae" stroke-width="2.5"/><circle cx="24" cy="25" r="6.5" fill="#c5f2ff"/><circle cx="27" cy="22" r="2" fill="#fff"/><circle cx="38" cy="17" r="2" fill="#f4a46d"/></svg><span>ライブカメラ</span></a>`+
+    `<a href="https://www.google.com/search?q=${q}+%E3%83%AA%E3%83%95%E3%83%88%E5%88%B8" target="_blank" rel="noopener"><svg class="action-vector" viewBox="0 0 48 48" aria-hidden="true"><path d="M6 14h36v7a5 5 0 0 0 0 10v7H6v-7a5 5 0 0 0 0-10Z" fill="#ffe6a5" stroke="#bb8a42" stroke-width="2.4" stroke-linejoin="round"/><path d="M29 15v22" stroke="#d2aa67" stroke-width="2" stroke-dasharray="3 3"/><path d="m11 30 9-12 9 12Z" fill="#63badb" stroke="#3a87b7" stroke-width="1.6"/><path d="m17 22 3-4 4 5-4-1Z" fill="#fff"/></svg><span>リフト券</span></a>`+
+    `<a href="https://www.google.com/maps/dir/?api=1&destination=${base[0]},${base[1]}" target="_blank" rel="noopener">${menuArt("distance")}<span>経路</span></a><a href="#courseHead" class="jumpMap">${menuArt("course")}<span>コースマップ</span></a></div>`;
   $("dA").innerHTML=h;h="";
   refreshScene(e);
   $("dA").querySelector(".scene-prev").onclick=()=>changeSceneDate(-1);

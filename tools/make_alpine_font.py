@@ -19,7 +19,7 @@ P={
 "9":[[(475,356),(180,356),(110,428),(110,580),(180,650),(405,650),(475,580),(475,134),(405,60),(178,60),(112,128)]],
 ".":[[(104,66),(114,66)]],
 }
-def point(x,y):return (round(x+.055*y),round(y))
+def point(x,y):return (round(x+.15*(y-300)),round(y))
 def contour(pen,pts):
  # Consistent winding for overlapping strokes; nonzero fill in TrueType.
  area=sum(pts[i][0]*pts[(i+1)%len(pts)][1]-pts[(i+1)%len(pts)][0]*pts[i][1] for i in range(len(pts)))
@@ -27,7 +27,7 @@ def contour(pen,pts):
  pen.moveTo(point(*pts[0]))
  for p in pts[1:]:pen.lineTo(point(*p))
  pen.closePath()
-def glyph(paths,r=52):
+def glyph(paths,r=73):
  pen=TTGlyphPen(None)
  for pts in paths:
   for x,y in pts:
@@ -40,13 +40,13 @@ def glyph(paths,r=52):
  return pen.glyph()
 order=[".notdef","space"]+["digit"+str(i) for i in range(10)]+["period"]
 g={".notdef":TTGlyphPen(None).glyph(),"space":TTGlyphPen(None).glyph()}
-for ch,paths in P.items():g["period" if ch=="." else "digit"+ch]=glyph(paths,43 if ch=="." else 51)
+for ch,paths in P.items():g["period" if ch=="." else "digit"+ch]=glyph(paths,43 if ch=="." else 73)
 fb=FontBuilder(1000,isTTF=True);fb.setupGlyphOrder(order);fb.setupCharacterMap({32:"space",46:"period",**{ord(str(i)):"digit"+str(i) for i in range(10)}})
 fb.setupGlyf(g)
 # tabular digits; narrow period
-fb.setupHorizontalMetrics({k:(300 if k in ["space","period"] else 610,0 if k in ["space",".notdef"] else g[k].xMin) for k in order})
+fb.setupHorizontalMetrics({k:(300 if k in ["space","period"] else 660,0 if k in ["space",".notdef"] else g[k].xMin) for k in order})
 fb.setupHorizontalHeader(ascent=800,descent=-150)
-fb.setupNameTable({"familyName":"Kawasaki Alpine Digits","styleName":"Bold","uniqueFontIdentifier":"KawasakiAlpineDigits-v1","fullName":"Kawasaki Alpine Digits Bold","psName":"KawasakiAlpineDigits-Bold","version":"Version 1.0"})
+fb.setupNameTable({"familyName":"Kawasaki Alpine Digits","styleName":"Heavy Italic","uniqueFontIdentifier":"KawasakiAlpineDigits-v2","fullName":"Kawasaki Alpine Digits Heavy Italic","psName":"KawasakiAlpineDigits-HeavyItalic","version":"Version 2.0"})
 fb.setupOS2(sTypoAscender=800,sTypoDescender=-150,usWinAscent=800,usWinDescent=150);fb.setupPost();fb.setupMaxp()
 fb.font.flavor="woff"
 out=Path(sys.argv[1]) if len(sys.argv)>1 else Path(__file__).resolve().parents[1]/"ski-assets"/"kawasaki-alpine-digits.woff"
