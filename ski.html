@@ -1,74 +1,149 @@
 <!doctype html><html lang="ja"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="theme-color" content="#ffffff"><meta name="apple-mobile-web-app-title" content="カワサキサーチ"><link rel="manifest" href="ski-manifest.json"><link rel="apple-touch-icon" href="ski-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#16394a"><meta name="apple-mobile-web-app-title" content="カワサキサーチ"><link rel="manifest" href="ski-manifest.json"><link rel="apple-touch-icon" href="ski-180.png">
 <title>カワサキサーチ</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&display=swap">
+<link rel="preload" href="ski-assets/barlow-condensed-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <style>
-:root{--bg:#f6f8fa;--card:#fff;--fg:#202124;--mut:#5f6368;--line:#e3e6ea;--acc:#1a73e8;--warn:#c5221f;--jp:"BIZ UDPGothic","Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif}
+/* 数字だけ道路標識風の細い書体（Barlow Condensed・OFL）。日本語は端末の書体 */
+@font-face{font-family:"Barlow Condensed";font-weight:600;font-display:swap;src:url(ski-assets/barlow-condensed-600.woff2) format("woff2")}
+:root{--night:#16394a;--night2:#24505f;--ink:#13262f;--mut:#566a74;--line:#dfe6ea;--sky:#b9d0dc;--snow:#fff;--pole:#dd4528;--fresh:#1467a0;--ok:#19734a;--warn:#b8331b;--soft:#f1f5f7;
+--jp:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Noto Sans CJK JP",sans-serif;--num:"Barlow Condensed",var(--jp)}
 *{box-sizing:border-box}
-html,body{margin:0;height:100%}
-body{background:var(--bg);color:var(--fg);font:14px/1.45 var(--jp);-webkit-text-size-adjust:100%}
+html{height:100%;background:#fff}html.lock{overflow:hidden}
+body{margin:0;min-height:100%;background:#fff;color:var(--ink);font:14px/1.5 var(--jp);-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
 button,select,input{font:inherit;color:inherit}
-header{position:sticky;top:0;z-index:1000;background:var(--card);border-bottom:1px solid var(--line);padding:max(6px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) 6px max(10px,env(safe-area-inset-left))}
-.bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.bar .ttl{font-size:16px;margin-right:4px}
-.bar a.back{color:var(--acc);text-decoration:none;font-size:13px}
-.from{display:flex;align-items:center;gap:6px;min-width:0;flex:1}
-.from span{color:var(--mut);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.btn{border:1px solid var(--line);background:#fff;border-radius:16px;padding:3px 10px;cursor:pointer;white-space:nowrap}
-.btn.on{background:#e8f0fe;border-color:#aecbfa;color:#174ea6;font-weight:700}
-.chips{display:flex;gap:5px;overflow-x:auto;padding:5px 0 1px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
-.chips .btn{flex:0 0 auto;font-size:13px}
-.chips[hidden]{display:none}
-.btn .hol{color:var(--warn)}.btn .sat{color:#1967d2}
-.opts{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:13px;color:var(--mut);padding-top:4px}
-.opts input[type=time],.opts select{border:1px solid var(--line);border-radius:6px;padding:1px 4px;background:#fff}
-.opts label{display:flex;align-items:center;gap:4px}
-.srch{padding-top:5px}.srch input{width:100%;border:1px solid var(--line);border-radius:16px;padding:4px 12px;background:#f1f3f4;font-size:16px;outline:none}.srch input:focus{background:#fff;border-color:#aecbfa}
-main{display:grid;grid-template-columns:1fr;gap:0}
-#map{height:34vh;min-height:200px;border-bottom:1px solid var(--line)}
-/* 縦画面のスマホ向け。広い画面でもスマホの幅で真ん中に出す */
-header,main{max-width:520px;margin:0 auto}
-@media (min-width:560px){body{background:#e8eaed}main{background:var(--bg);min-height:100dvh;box-shadow:0 0 0 1px var(--line)}header{border-left:1px solid var(--line);border-right:1px solid var(--line)}}
-#status{font-size:12px;color:var(--mut);padding:4px 10px}
-#status.err{color:var(--warn)}
-.row{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:2px 8px;align-items:center;background:var(--card);border-bottom:1px solid var(--line);padding:6px 10px;cursor:pointer}
-.row:active{background:#f1f3f4}
-.row .rk{font-weight:700;color:var(--mut);text-align:center;grid-row:1/3}
-.row.top3 .rk{color:#fff;background:var(--acc);border-radius:50%;width:22px;height:22px;line-height:22px;font-size:12px}
-.row .nm{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.row .nm small{font-weight:400;color:var(--mut);margin-left:6px}
-.row .sc{font-weight:700;font-size:16px;text-align:right}
-.row .sc small{font-size:10px;font-weight:400;color:var(--mut);margin-left:1px}
-.row .ln{grid-column:2/4;display:flex;flex-wrap:wrap;gap:3px 10px;align-items:center;font-size:12px;color:#3c4043}
-.row .ln b{font-size:13px}
-.opbadge{font-size:11px;font-weight:700;padding:1px 5px;border-radius:4px;background:#e8eaed;color:#5f6368}
-.op-open,.op-partial{background:#e6f4ea;color:#137333}.op-planned{background:#fef7e0;color:#955400}.op-closed{background:#fce8e6;color:#b3261e}
-.opbox{font-size:12px;border:1px solid var(--line);border-radius:8px;padding:7px;margin:7px 0;line-height:1.6}
-.wxage{font-size:10px;color:var(--mut)}
-.q{display:inline-block;border-radius:4px;padding:0 4px;font-size:11px;line-height:17px;background:#eceff1;color:#37474f;font-weight:700}
-.q-powder{background:#1a73e8;color:#fff}.q-fresh{background:#d2e3fc;color:#174ea6}.q-pack{background:#e8eaed}.q-ice{background:#fce8e6;color:#c5221f}
-.q-zarame{background:#fef7e0;color:#b06000}.q-wet{background:#f1e4dc;color:#7a4b2a}.q-none{background:#f1f3f4;color:#80868b}
-.qs{display:inline-flex;gap:2px}
-.warn{color:var(--warn);font-weight:700}
-.wxi{vertical-align:-3px}
-.mut{color:var(--mut)}
-/* 詳細 */
-#detail{position:fixed;z-index:2000;inset:0;background:rgba(0,0,0,.35);display:flex;align-items:flex-end;justify-content:center}
-#detail[hidden]{display:none}
-.dl{background:var(--card);width:min(720px,100%);max-height:92dvh;overflow-y:auto;border-radius:14px 14px 0 0;padding:12px 14px max(14px,env(safe-area-inset-bottom))}
-.dl{max-width:520px}
-.dl h2{margin:0;font-size:18px;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
-.dl h2 small{font-size:12px;font-weight:400;color:var(--mut)}
-.dl .acts{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
-.dl .acts a,.dl .acts button{border:1px solid var(--line);border-radius:18px;padding:5px 12px;text-decoration:none;color:var(--fg);background:#fff;font-size:13px;cursor:pointer}
-.dl .acts .go{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700}
-.dl h3{font-size:13px;margin:12px 0 4px;color:#174ea6}
+button{cursor:pointer;touch-action:manipulation}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid #f0a33a;outline-offset:2px}
+header,main,#mapv{max-width:520px;margin:0 auto}
+.n{font-family:var(--num);font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:0}
+.warn{color:var(--warn);font-weight:700}.mut{color:var(--mut)}
+.wxi{vertical-align:-4px}
+
+/* 上：条件と日付 */
+header{position:sticky;top:0;z-index:1000;background:var(--night);color:#fff;padding:max(8px,env(safe-area-inset-top)) 0 0}
+.bar{display:flex;align-items:center;gap:12px;padding:0 16px}
+.bar b{font-size:16px;white-space:nowrap}
+.bar input{flex:1;min-width:0;height:38px;border:0;border-radius:8px;padding:0 12px;background:var(--night2);color:#fff;font-size:16px;outline-offset:0;-webkit-appearance:none;appearance:none}
+.bar input::placeholder{color:#b4cad3;opacity:1}
+#cond[hidden]+.days{padding-top:10px}
+.cond{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 16px 2px;font-size:13px}
+.cond button,.cond label{min-height:40px;display:flex;align-items:center;gap:6px;border:0;background:none;padding:0;color:#fff;min-width:0}
+.cond button span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cond button::after,.cond label::after{content:"";flex:none;width:7px;height:7px;border:solid #b4cad3;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
+.cond label{flex:none}
+.cond select{border:0;background:none;color:#fff;-webkit-appearance:none;appearance:none;padding:8px 0;font-size:13px;text-align:right}.cond select option{color:#13262f}
+.days{display:flex;overflow-x:auto;scrollbar-width:none;padding:0 10px 10px;scroll-padding:0 60px}.days::-webkit-scrollbar{display:none}
+.day{flex:0 0 48px;border:0;background:none;color:#fff;border-radius:8px;padding:5px 0 4px;display:grid;justify-items:center;line-height:1.2;transition:background-color .2s,color .2s}
+.day small{font-size:11px}.day .n{font-size:21px}
+.day.sat small{color:#a5d4f5}.day.hol small{color:#ffb3a1}
+.day i{display:flex;align-items:flex-end;height:22px;margin-top:3px}
+.day i::before{content:"";width:14px;height:var(--h);min-height:1px;background:#8fb9cb;border-radius:2px 2px 0 0;transition:height .5s cubic-bezier(.2,.8,.2,1)}
+.day em{font:600 13px/1.2 var(--num);color:#d5e4ea;min-height:16px}
+.day.far{opacity:.72}
+.day.on{background:#fff;color:var(--ink);opacity:1}.day.on em{color:var(--fresh)}.day.on i::before{background:var(--fresh)}.day.on.sat small{color:var(--fresh)}.day.on.hol small{color:var(--warn)}
+
+/* 一覧 */
+main{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+#status{padding:8px 16px 0;font-size:12px;color:var(--mut)}#status:empty{display:none}#status.err{color:var(--warn)}
+#cap{padding:10px 16px 0;font-size:11px;line-height:1.55;color:var(--mut)}#cap:empty{display:none}
+.sec h2{font-size:15px;margin:0;padding:18px 16px 6px;display:flex;align-items:baseline;gap:8px}
+.sec h2 small{font-size:12px;font-weight:400;color:var(--mut)}
+.sec h2 button{all:unset;cursor:pointer;display:flex;align-items:baseline;gap:8px;width:100%}
+.sec h2 button:focus-visible{outline:3px solid #f0a33a}
+.sec h2 button::after{content:"";width:8px;height:8px;border:solid var(--mut);border-width:0 2px 2px 0;transform:translateY(-3px) rotate(45deg);margin-left:auto;transition:transform .2s}
+.sec h2 button[aria-expanded=true]::after{transform:rotate(225deg)}
+.row{display:grid;grid-template-columns:58px minmax(0,1fr);gap:0 14px;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:#fff;padding:14px 16px;align-items:stretch;position:relative}
+.row:active{background:var(--soft)}
+.row .nt{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.row .nm{font-size:16px;font-weight:700;line-height:1.35;overflow-wrap:anywhere}
+.row .tm{flex:none;font-size:12px;color:var(--mut)}
+.row .dp{display:flex;flex-wrap:wrap;gap:0 18px;margin:2px 0 1px;align-items:baseline}
+.row .dp span{font-size:12px;color:var(--mut);white-space:nowrap}
+.row .dp .n{font-size:32px;line-height:1.15;color:var(--ink);margin:0 2px 0 5px}.row .dp .fr .n{color:var(--fresh);font-size:24px}
+.row .ln{display:block;font-size:12px;line-height:1.6;color:var(--mut)}
+.row .ln>span{margin-right:10px;white-space:nowrap}
+.row.blk .nm,.row.blk .dp .n{color:var(--mut)}
+.row .why{display:block;grid-column:1/3;margin-top:10px;font-size:14px;line-height:1.65}
+.ob{color:var(--ink)}.ob .n{font-size:18px;margin:0 1px}
+.op{font-weight:700}.op-open,.op-partial{color:var(--ok)}.op-planned{color:#8a5400}.op-closed{color:var(--warn)}.op-unknown{color:var(--mut)}
+/* 積雪計：左の端が山頂、右の端が山麓の深さ。紅白のポールが目盛り */
+.gz{position:relative;display:block;overflow:hidden;border-radius:6px;background:var(--sky);min-height:78px}
+.gz::before{content:"";position:absolute;left:9px;top:0;bottom:0;width:6px;background:repeating-linear-gradient(to top,var(--pole) 0 10%,#fff 10% 20%)}
+.gz s{position:absolute;inset:0;background:linear-gradient(#fff,#e9f1f5);text-decoration:none}
+.gz.no{background:var(--soft)}.gz.no::before{opacity:.35}
+.more{display:block;width:calc(100% - 32px);margin:14px 16px;min-height:46px;border:1px solid #b9c7ce;border-radius:8px;background:#fff;font-weight:700}
+.empty{padding:40px 24px;text-align:center}.empty p{margin:0 0 16px}
+.btn{min-height:46px;border-radius:8px;border:1px solid #b9c7ce;background:#fff;padding:0 18px;font-weight:700}.btn.pri{background:var(--night);border-color:var(--night);color:#fff}
+.skel{height:107px;border-bottom:1px solid var(--line);background:linear-gradient(90deg,var(--soft) 58px,transparent 58px) 16px 14px/calc(100% - 32px) 78px no-repeat}
+
+/* 地図 */
+#mapv{position:fixed;left:0;right:0;top:var(--hh,190px);bottom:0;z-index:900;background:#e8eef1}
+#map{height:100%}
+.leaflet-container{font:12px var(--jp)}
+.pin{position:absolute;transform:translate(-50%,-50%);font:600 15px/22px var(--num);min-width:26px;padding:0 5px;text-align:center;border-radius:5px;background:#fff;color:var(--ink);border:1.5px solid var(--night);white-space:nowrap}
+.pin.t0{background:var(--night);color:#fff;border-color:#fff}
+.pin.dot{width:11px;height:11px;min-width:0;padding:0;border-radius:50%;background:#fff;border-color:#75909c}.pin.dot.t2{background:#a9b7be;border-color:#fff}
+.pin.me{background:var(--pole);color:#fff;border-color:#fff;font-family:var(--jp);font-size:11px}
+.view{position:fixed;z-index:1100;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);display:grid;grid-template-columns:1fr 1fr;background:var(--night);border-radius:12px;padding:4px;box-shadow:0 4px 16px #13262f40}
+.view button{position:relative;z-index:1;border:0;background:none;color:#d5e4ea;min-height:42px;width:84px;font-weight:700;transition:color .25s}
+.view button[aria-pressed=true]{color:var(--ink)}
+.view::before{content:"";position:absolute;left:4px;top:4px;bottom:4px;width:84px;border-radius:9px;background:#fff;transition:transform .35s cubic-bezier(.2,.85,.25,1)}
+.view.m::before{transform:translateX(84px)}
+
+/* 下から出る面（詳細・条件） */
+.back{position:fixed;inset:0;z-index:2000;background:#0c202acc;display:flex;align-items:flex-end;justify-content:center}
+.dl{background:#fff;width:100%;max-width:520px;max-height:calc(100dvh - max(20px,env(safe-area-inset-top)));overflow:hidden auto;overscroll-behavior:contain;border-radius:14px 14px 0 0;padding-bottom:max(20px,env(safe-area-inset-bottom))}
+#detail .dl{height:100dvh}
+.dtop{position:sticky;top:0;z-index:20;background:var(--night);color:#fff;touch-action:none}
+.dtop h2{margin:0;font-size:18px;line-height:1.35;padding:14px 8px 4px 16px;display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.close{flex:none;border:0;background:none;width:44px;height:44px;margin:-9px 0;font-size:18px;border-radius:8px}
+.dnav{display:grid;grid-template-columns:52px 1fr 52px;align-items:center;text-align:center;padding:0 0 6px}
+.dnav button{border:0;background:none;color:#fff;height:44px;font-size:26px;line-height:1}.dnav button:disabled{opacity:.3;cursor:default}
+.dnav strong{font-size:16px}
+.p{padding:0 16px}
+.big{position:relative;height:176px;overflow:hidden;background:var(--sky)}
+.big s{position:absolute;inset:0;background:linear-gradient(#fff,#e6eff3)}
+.big .pl{position:absolute;top:0;bottom:0;width:9px;background:repeating-linear-gradient(to top,var(--pole) 0 10%,#fff 10% 20%)}
+.big .pl.a{left:16px}.big .pl.b{right:16px}
+.big .v{position:absolute;top:12px;line-height:1.15;z-index:2;background:#ffffffd9;border-radius:8px;padding:6px 10px}.big .v.a{left:34px}.big .v.b{right:34px;text-align:right}
+.big .v small{display:block;font-size:12px}.big .v .n{font-size:46px;line-height:1}.big .v u{text-decoration:none;font-size:13px;margin-left:2px}
+.facts{display:grid;grid-template-columns:auto 1fr 1fr;gap:6px 14px;font-size:13px;margin:12px 0 0;align-items:baseline}
+.facts>span{color:var(--mut)}.facts b.n{font-size:20px;color:var(--fresh)}.facts .hd{font-size:12px}
+.q{font-weight:700;white-space:nowrap}.q-powder,.q-fresh{color:var(--fresh)}.q-pack{color:var(--ink)}.q-ice,.q-wet{color:var(--warn)}.q-zarame{color:#8a5400}.q-none{color:var(--mut)}
+.alert{margin:12px 0 0;padding:10px 12px;border-radius:8px;background:#fcece7;color:#8c2512;font-weight:700;font-size:13px}
+.dl h3{font-size:15px;margin:26px 0 8px;scroll-margin-top:120px}
+.dl h3 small{font-weight:400;font-size:12px;color:var(--mut);margin-left:6px}
+.ofc{border-left:4px solid var(--line);padding:0 0 0 12px;font-size:13px;line-height:1.7}.ofc.op-open,.ofc.op-partial{border-color:var(--ok)}.ofc.op-closed{border-color:var(--warn)}.ofc.op-planned{border-color:#d08a1c}
+.ofc,.ofc *{color:inherit}.ofc{color:var(--ink);font-weight:400}.ofc .op-open,.ofc .op-partial{color:var(--ok)}.ofc .op-closed{color:var(--warn)}.ofc .op-planned{color:#8a5400}.ofc .op-unknown{color:var(--mut)}
+.ofc a,.cleg a{color:var(--fresh);font-weight:700}
+.hr{display:flex;overflow-x:auto;margin:0 -16px;padding:0 12px 4px;scrollbar-width:none}.hr::-webkit-scrollbar{display:none}
+.hr span{flex:0 0 46px;display:flex;flex-direction:column;align-items:center;font-size:12px;line-height:1.5}
+.hr b{font:600 18px/1.35 var(--num)}.hr i{font:600 14px/1.3 var(--num);color:var(--fresh);min-height:18px}.hr small{color:var(--mut);font-size:11px}.hr em{font-style:normal;color:var(--mut)}.hr em.w,.hr i.w{color:var(--warn);font-weight:700}
+.wk{position:relative;display:grid;grid-template-columns:repeat(16,1fr);margin:0 -10px;height:178px}
+.wk svg.ar{position:absolute;left:0;top:44px;width:100%;height:92px;pointer-events:none}
+.wk button{position:relative;border:0;background:none;padding:2px 0 0;display:flex;flex-direction:column;align-items:center;border-radius:6px;font-size:11px;line-height:1.25}
+.wk button em{font:600 14px/18px var(--num);color:var(--fresh);height:18px}
+.wk button .dd{margin-top:auto;padding-bottom:4px}.wk button .dd .n{display:block;font-size:15px}
+.wk .hol .dd{color:var(--warn)}.wk .sat .dd{color:var(--fresh)}
+.wk button.on{background:#13262f14}.wk button.on .dd{font-weight:700}
+.wk button.far .wxi{opacity:.5}
+.best{margin-top:8px}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:20px}
+.acts a{display:flex;align-items:center;justify-content:center;min-height:46px;border:1px solid #b9c7ce;border-radius:8px;color:var(--ink);font-weight:700;font-size:13px;text-decoration:none}
+.acts a.pri{background:var(--night);border-color:var(--night);color:#fff}
+.note{font-size:11px;line-height:1.6;color:var(--mut);margin-top:8px}
+/* 条件 */
+#cs .dl{padding:18px 16px max(22px,env(safe-area-inset-bottom))}
+#cs h2{font-size:17px;margin:0;display:flex;justify-content:space-between}#cs h3{margin:18px 0 8px;font-size:13px}
+.seg{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.seg button{min-height:44px;border:1px solid #b9c7ce;border-radius:8px;background:#fff;padding:0;transition:background-color .2s,color .2s}.seg button[aria-pressed=true]{background:var(--night);border-color:var(--night);color:#fff;font-weight:700}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tg{display:flex;align-items:center;justify-content:space-between;min-height:48px;margin-top:14px}.tg input{width:22px;height:22px;accent-color:var(--night)}
 #cmap{position:relative;max-height:480px;overflow:auto;border-radius:10px;border:1px solid var(--line);margin-top:4px;background:linear-gradient(#e9f1f8,#fbfdff 70%);-webkit-overflow-scrolling:touch}
 #cmap svg{display:block}
 #cmap .cmsg{padding:40px 10px;text-align:center;color:var(--mut);font-size:13px}
@@ -88,108 +163,34 @@ header,main{max-width:520px;margin:0 auto}
 #cmap .fac span{background:rgba(255,255,255,.88);border-radius:4px;padding:0 4px;box-shadow:0 1px 2px rgba(0,0,0,.25)}
 #cmap .ccap{position:absolute;left:8px;bottom:8px;z-index:5;background:rgba(255,255,255,.92);border-radius:8px;padding:3px 10px;font-size:13px;font-weight:700;box-shadow:0 1px 3px rgba(0,0,0,.3)}
 #cmap .ccap:empty{display:none}
-.cleg{display:flex;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--mut);margin-top:4px;align-items:center}
+.cleg{display:flex;gap:6px 12px;flex-wrap:wrap;font-size:12px;color:var(--mut);margin-top:4px;align-items:center}
 .cleg i{display:inline-block;width:16px;height:4px;border-radius:2px;vertical-align:middle;margin-right:3px}
 .cleg i.lift{height:2px;background:#3c4043;border-radius:0}
-.tb{display:grid;gap:2px 4px;align-items:center;font-size:12px}
-.tb small{color:var(--mut);font-size:10px;text-align:center}
-.tb b{text-align:center}
-.hr{display:flex;gap:2px;overflow-x:auto;padding-bottom:3px}
-.hr span{flex:0 0 auto;min-width:38px;display:flex;flex-direction:column;align-items:center;font-size:10px;line-height:1.3;background:#f8f9fa;border-radius:6px;padding:2px 0}
-.hr b{font-size:12px}.hr i{font-style:normal;color:#1967d2;min-height:1.3em}.hr em{font-style:normal;color:var(--mut)}.hr em.w{color:var(--warn);font-weight:700}
-.wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
-.wk div{background:#f8f9fa;border-radius:8px;padding:3px 2px;text-align:center;font-size:11px;line-height:1.35}
-.wk div.sel{outline:2px solid var(--acc)}
-.wk div.best{background:#e8f0fe}
-.wk div.far{opacity:.6}
-.wk div.far2{opacity:.45}
-.wk div b{display:block;font-size:12px}
-.note{font-size:10px;color:var(--mut);margin-top:8px}
-.close{border:0;background:#f1f3f4;border-radius:50%;width:30px;height:30px;font-size:16px;cursor:pointer;flex:0 0 auto}
-.leaflet-container{font:12px var(--jp)}
-.pin{background:var(--acc);color:#fff;border:2px solid #fff;border-radius:50%;width:24px;height:24px;line-height:20px;text-align:center;font-weight:700;font-size:11px;box-shadow:0 1px 4px rgba(0,0,0,.4)}
-.pin.lo{background:#9aa0a6;width:12px;height:12px;line-height:8px;font-size:0}
-.pin.me{background:#188038}
+.cleg .btn{min-height:40px;font-size:12px}#cname{font-size:12px;min-height:1.4em}
 
-/* compact iPhone layout; safe-area remains applied above */
-:root{--card:#fff;--bg:#f3f6fa;--line:#e0e6ee;--acc:#1767b5;--fg:#172b42;--mut:#65768a}
-header{padding-bottom:8px;box-shadow:0 2px 12px #172b420c}
-.bar{gap:5px;flex-wrap:nowrap}.bar .ttl{font-size:16px;white-space:nowrap;letter-spacing:-.03em}
-.bar .from{justify-content:flex-end}.from span{font-size:11px}
-.btn{min-height:30px}.chips .btn{min-height:32px;padding:4px 10px}
-.opts{font-size:12px;gap:9px;justify-content:space-between;flex-wrap:nowrap}
-.opts label{min-height:28px}.opts select{min-height:28px}
-.srch input{height:38px;padding:6px 12px}
-.mapbar{display:flex;align-items:center;justify-content:space-between;padding:4px 12px;background:#fff;border-bottom:1px solid var(--line);font-size:11px;color:var(--mut)}
-.mapbar button{border:0;background:transparent;padding:6px;font-weight:700;color:var(--acc);font-size:12px;min-height:30px}
-#map{height:clamp(140px,20dvh,230px);min-height:0}
-#map[hidden]{display:none}
-#status{padding:5px 12px;font-size:11px}#status:empty{display:none}
-#list{padding:8px 8px max(12px,env(safe-area-inset-bottom))}
-.row{padding:10px 10px 8px;margin-bottom:7px;gap:4px 8px;border:1px solid var(--line);border-radius:12px;box-shadow:0 1px 3px #172b4208;grid-template-columns:22px minmax(0,1fr) auto;align-items:start}
-.row .rk{align-self:start;margin-top:2px}
-.row .nm{white-space:normal;overflow:visible;line-height:1.35;font-size:14px;word-break:break-word}
-.row .nm small{display:block;font-size:11px;margin:2px 0 0}
-.row .sc{color:#1b5c8b;font-size:18px;line-height:1.35}
-.row .ln{display:grid;grid-column:2/4;gap:6px;min-width:0}
-.row .opline,.row .wxline{display:flex;gap:4px 7px;align-items:center;flex-wrap:wrap}
-.row .opline .qs{gap:2px}
-.row .metrics{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.45fr);gap:5px}
-.row .metric{border-radius:7px;background:#f2f6fc;padding:5px 6px;min-width:0}
-.row .metric small{font-size:10px;color:var(--mut);display:block;line-height:1.35;white-space:normal}
-.row .metric b{font-size:15px;font-weight:700;color:#174d85;display:block;line-height:1.35;overflow-wrap:anywhere}
-.row .metric:last-child b{font-size:12px;padding-top:2px}
-.row .wxline{font-size:11px}.row .wxline b{font-size:12px}.row .wxline .wxage{margin-left:auto}
-.dl{padding:14px 14px max(14px,env(safe-area-inset-bottom));max-height:94dvh;border-radius:16px 16px 0 0}
-.dl .acts a,.dl .acts button{min-height:34px;padding:7px 12px;font-size:12px}
-.dl .close{width:38px;height:38px}
-.dl h3{font-size:14px;margin-top:14px}
-.snow-grid{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:5px;align-items:center}
-.snow-grid small{font-size:11px;text-align:center;color:var(--mut)}
-.snow-grid b{text-align:center;padding:7px 2px;border-radius:6px;background:#f0f5fc;color:#174d85;font-size:15px}
-.snow-grid .point{text-align:left;background:none;color:var(--fg);font-size:12px;line-height:1.4}
-.qual-row{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;margin-top:6px;font-size:10px;color:var(--mut)}
-@media(max-width:360px){.row{padding:8px 6px;gap:3px 5px}.row .metric{padding:4px}.row .metric b{font-size:13px}.row .metric:last-child b{font-size:11px}.opts{gap:5px}.bar .ttl{font-size:14px}.from span{max-width:80px}}
-.detail-day-nav{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:8px;align-items:center;margin:6px 0 4px}
-.detail-day-nav .btn{height:44px;min-width:44px;padding:0;font-size:22px;line-height:1}
-.detail-day-nav .btn:disabled{opacity:.35;cursor:default}
-.detail-day-nav strong{text-align:center;color:var(--fg);font-size:16px;line-height:1.3}
-.row .depth-primary{background:#f2f6fc;border:1px solid #e3eaf4;border-radius:8px;padding:7px 9px;min-width:0}
-.row .depth-caption{display:flex;justify-content:space-between;gap:4px;flex-wrap:wrap;color:var(--fg);font-size:11px;font-weight:700}
-.row .depth-caption small{font-weight:400;color:var(--mut);font-size:10px}
-.row .depth-points{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin-top:4px}
-.row .depth-points.one{grid-template-columns:1fr}
-.row .depth-point{display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 7px;min-width:0;color:var(--mut);font-size:11px}
-.row .depth-point b{color:#174d85;font-size:22px;line-height:1.2;letter-spacing:-.03em;overflow-wrap:anywhere}
-.row .depth-point b.unknown{font-size:13px;letter-spacing:0}
-.row .depth-official,.row .snow-secondary{font-size:11px;line-height:1.4;color:var(--mut);overflow-wrap:anywhere}
-.row .depth-official b{font-size:13px;color:var(--fg)}
-/* Interaction motion only: no static layout changes. */
-#listWrap{overflow-x:clip}.dl{overflow-x:hidden}
-@media (prefers-reduced-motion: no-preference){
-  .btn,.close,.dl .acts a,.dl .acts button,.mapbar button,.wk div[data-k],.row{transition:transform 180ms cubic-bezier(.2,.85,.3,1.2),background-color 180ms,border-color 180ms,box-shadow 180ms}
-  .btn:active,.close:active,.dl .acts a:active,.dl .acts button:active,.mapbar button:active,.wk div[data-k]:active{transform:scale(.93)}
-  .row:active{transform:scale(.985)}
-  .srch input{transition:background-color 180ms,border-color 180ms,box-shadow 180ms}
-  .srch input:focus{box-shadow:0 0 0 3px #1767b518}
-}
-@media (prefers-reduced-motion: reduce){*,*::before,*::after{scroll-behavior:auto!important}}
+@media (min-width:560px){html,body{background:#dde5e9}main{background:#fff;min-height:100dvh}}
+@media (max-width:359px){.row .dp{gap:0 9px;flex-wrap:wrap}.row .dp span{font-size:11px}.row .dp .n{font-size:28px}.big .v .n{font-size:38px}}
+@media (prefers-reduced-motion:no-preference){.row,.btn,.more,.acts a,.seg button,.day,.dnav button{transition:transform .18s cubic-bezier(.2,.85,.3,1.2),background-color .2s,color .2s}
+ .btn:active,.more:active,.acts a:active,.seg button:active,.day:active,.dnav button:not(:disabled):active{transform:scale(.94)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
 </style></head><body>
 <header id="hdr">
-  <div class="bar">
-    <b class="ttl">カワサキサーチ</b>
-    <div class="from"><button class="btn" id="locBtn">◎ 現在地</button><span id="fromTx"></span></div>
-  </div>
-  <div class="chips" id="days"></div>
-  <div class="opts">
-    <label>片道<select id="lim"><option value="1.5">1時間半</option><option value="2">2時間</option><option value="3">3時間</option><option value="4">4時間</option><option value="5">5時間</option><option value="6">6時間</option><option value="7">7時間</option><option value="8">8時間</option><option value="9">9時間</option></select>まで</label>
-    <label><input type="checkbox" id="small">小さいスキー場も</label>
-  </div>
-  <div class="srch"><input id="q" type="search" placeholder="スキー場をさがす" enterkeyhint="search" autocomplete="off"></div>
-  <div class="chips" id="sorts"></div>
+  <div class="bar"><b>カワサキサーチ</b><input id="q" type="search" placeholder="スキー場の名前" aria-label="スキー場の名前でさがす" enterkeyhint="search" autocomplete="off"></div>
+  <div class="cond" id="cond"><button id="condBtn" type="button" aria-haspopup="dialog"><span id="condTx"></span></button><label><select id="sort" aria-label="並べ替え"></select></label></div>
+  <div class="days" id="days"></div>
 </header>
-<main><div class="mapbar"><span>スキー場マップ</span><button id="mapToggle" type="button" aria-expanded="true">地図を隠す ▴</button></div><div id="map"></div><div id="listWrap"><div id="status"></div><div id="list"></div></div></main>
-<div id="detail" hidden><div class="dl" id="dl"></div></div>
+<main><div id="status" role="status"></div><div id="list"></div><div id="cap"></div></main>
+<div id="mapv" hidden><div id="map"></div></div>
+<div class="view" id="view"><button type="button" data-v="l" aria-pressed="true">一覧</button><button type="button" data-v="m" aria-pressed="false">地図</button></div>
+<div class="back" id="detail" hidden><div class="dl" id="dl" role="dialog" aria-modal="true" aria-labelledby="dName"></div></div>
+<div class="back" id="cs" hidden><div class="dl" role="dialog" aria-modal="true" aria-label="さがす条件">
+  <h2>さがす条件<button class="close" id="csX" type="button" aria-label="閉じる">✕</button></h2>
+  <h3>出発地<span class="mut" style="font-weight:400;margin-left:8px" id="fromTx"></span></h3>
+  <div class="two"><button class="btn" id="locBtn" type="button">現在地を使う</button><button class="btn" id="pickBtn" type="button">地図で決める</button></div>
+  <h3>片道の時間</h3><div class="seg" id="lim"></div>
+  <label class="tg">リフト2本以下の小さいスキー場も出す<input type="checkbox" id="small"></label>
+  <button class="btn pri" id="csOk" type="button" style="width:100%;margin-top:10px"></button>
+</div></div>
 <script>
 "use strict";
 const $=id=>document.getElementById(id);
@@ -272,14 +273,12 @@ function searchDb(q){
 }
 let qTimer=0;
 function onQuery(){
-  const q=$("q").value.trim();S.q=q;$("sorts").hidden=!!q;hh();
-  if(!q){S.qList=[];setStatus("");render();fitted="";fitMap();return;}
-  S.qList=searchDb(q);render();
-  setStatus(S.qList.length?`${S.qList.length}か所`:"");
-  if(S.qList.length&&!$("map").hidden){const b=L.latLngBounds(S.qList.map(r=>r.c));if(S.from&&S.qList.length<=3)b.extend(S.from);map.fitBounds(b,{padding:[30,30],maxZoom:11});}
+  const q=$("q").value.trim(),was=S.q;S.q=q;$("cond").hidden=!!q;hh();if(!!q!==!!was)scrollTo({top:0});
+  if(!q){S.qList=[];render();fitted="";fitMap();return;}
+  S.qList=searchDb(q);render();fitMap();
   clearTimeout(qTimer);
   qTimer=setTimeout(async()=>{const my=S.qList.slice(0,20);if(!my.length||S.q!==q)return;
-    try{await ensureElev(my);await ensureWx(my);}catch(e){setStatus("取得できませんでした（"+e.message+"）",true);}
+    try{await ensureElev(my);await ensureWx(my);}catch(e){setStatus("予報を取れませんでした（"+e.message+"）",true);}
     if(S.q===q)render();measureTT();},400);
 }
 
@@ -287,7 +286,7 @@ function onQuery(){
 const S={db:null,from:LS.get("skiFrom",null),fromName:LS.get("skiFromName",""),day:null,lim:LS.get("skiLim","3"),small:LS.get("skiSmall",false),sort:"total",cands:[],W:{},seq:0,ttBusy:false,open:null,q:"",qList:[],ttTried:new Set()};
 const ELEV={},TT=LS.get("skiTT",{});
 const NDAY=16; // 予報の日数（Open-Meteo の上限）
-const SORTS=[["total","総合"],["snow","雪質"],["new","新雪"],["depth","積雪"],["sky","天気"],["wind","風"],["near","近さ"]];
+const SORTS=[["total","おすすめ順"],["depth","積雪が多い順"],["new","この日の降雪が多い順"],["near","近い順"],["snow","雪質が良い順"],["sky","天気が良い順"],["wind","風が弱い順"]];
 // 予報日は日本時間。端末のタイムゾーンが日本以外でも同じ日付を使う。
 function dayStart(k){const n=new Date(Date.now()+9*3600e3);return new Date(n.getUTCFullYear(),n.getUTCMonth(),n.getUTCDate()+k);}
 function dayEpoch(k){const d=dayStart(k);return Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/1000-9*3600;}
@@ -328,15 +327,6 @@ function opInfo(r,k){
  }
  return {...unknown,raw:a,asOf};
 }
-function badge(op){return `<span class="opbadge op-${op.kind}">${esc(op.label)}</span>`;}
-function operationDetail(op){
- const a=op.raw;if(!a)return `<div class="opbox">${badge(op)}<br>公式情報未取得</div>`;
- const link=typeof a.source==="string"&&/^https:\/\//.test(a.source)?`<a href="${esc(a.source)}" target="_blank" rel="noopener">公式情報</a>`:"";
- const obsDate=Number.isFinite(Date.parse(a.observedAt))?stamp(Date.parse(a.observedAt)):op.asOf;
- const obsLink=typeof a.observedSource==="string"&&/^https:\/\//.test(a.observedSource)?` <a href="${esc(a.observedSource)}" target="_blank" rel="noopener">積雪の出典</a>`:"";
- const cm=Number.isFinite(a.observedSnowCm)?`<br>公式発表積雪：${fmtCM(a.observedSnowCm)}（${esc(obsDate)}${a.observedPoint?"・"+esc(a.observedPoint):""}）${obsLink}`:"";
- return `<div class="opbox">${badge(op)} <span class="mut">確認日：${esc(op.asOf||"不明")}</span>${cm}<br>${esc(a.note||"")}${link?" "+link:""}${op.kind==="unknown"?"<br>営業情報：更新待ち":""}</div>`;
-}
 function snowSum(p,from,to){ // snowfall は直前1時間。from の次の時刻から to を含める。
  const a=(from-p.time[0])/3600+1,b=(to-p.time[0])/3600;
  if(!Number.isInteger(a)||!Number.isInteger(b)||a<0||b>=p.snow.length||b<a)return null;
@@ -352,17 +342,19 @@ if(S.day==null)S.day=new Date(Date.now()+9*3600e3).getUTCHours()>=15?1:0;
 const estMin=d=>d*1.3/(d>60?75:45)*60+15; // 直線距離からのおおよその時間（道で測るまでの仮）
 
 /* ---- 出発地 ---- */
-function setFrom(p,name){S.from=p;S.fromName=name||"";LS.set("skiFrom",p);LS.set("skiFromName",S.fromName);showFrom();refresh();}
-function showFrom(){$("fromTx").textContent=S.from?(S.fromName||"指定した場所")+"から":"出発地を決めてください（地図の長押しでも）";if(fromMk)fromMk.setLatLng(S.from||[0,0]);else if(S.from&&map)fromMk=L.marker(S.from,{icon:L.divIcon({className:"",html:'<div class="pin me">発</div>',iconSize:[24,24],iconAnchor:[12,12]}),zIndexOffset:1000}).addTo(map);}
+function setFrom(p,name){clearPick();S.from=p;S.fromName=name||"";LS.set("skiFrom",p);LS.set("skiFromName",S.fromName);showFrom();refresh();}
+function showFrom(){const n=(S.fromName||"指定した場所").replace(/^現在地（(.+)）$/,"$1");
+  $("condTx").textContent=S.from?`${n}から${S.lim==="1.5"?"1時間半":S.lim+"時間"}以内`:"出発地を決める";$("fromTx").textContent=S.from?S.fromName||"指定した場所":"未設定";
+  if(!map||!S.from)return;if(fromMk)fromMk.setLatLng(S.from);else fromMk=L.marker(S.from,{icon:L.divIcon({className:"",html:'<div class="pin me">出発</div>',iconSize:[0,0]}),zIndexOffset:3000}).addTo(map);}
 async function placeName(p){
   try{const r=await fetch(`https://mreversegeocoder.gsi.go.jp/reverse-geocoder/LonLatToAddress?lat=${p[0]}&lon=${p[1]}`);const j=await r.json();
     return(j.results||{}).lv01Nm&&j.results.lv01Nm!=="－"?j.results.lv01Nm:"";}catch(e){return"";}
 }
-function locate(){
-  if(!navigator.geolocation){setStatus("位置が取れません",true);return;}
-  setStatus("現在地を確認中…");
+function locate(ask){if(ask)LS.set("skiFromFixed",false);
+  if(!navigator.geolocation){setStatus("この端末では現在地を使えません。地図で出発地を決めてください。",true);S.loading=false;render();return;}
+  if(ask||!S.from)setStatus("現在地を確認中…");
   navigator.geolocation.getCurrentPosition(async pos=>{const p=[pos.coords.latitude,pos.coords.longitude];setFrom(p,"現在地");const n=await placeName(p);if(n&&S.from===p){S.fromName="現在地（"+n+"）";LS.set("skiFromName",S.fromName);showFrom();}},
-    e=>{setStatus(S.from?"前回の出発地":"現在地未取得：地図長押し",!S.from);if(S.from)refresh();},{enableHighAccuracy:false,timeout:15000,maximumAge:300000});
+    e=>{if(ask||!S.from)setStatus("現在地を取れませんでした。"+(S.from?"前回の出発地のままです。":"地図で出発地を決めてください。"),true);S.loading=false;render();},{enableHighAccuracy:false,timeout:15000,maximumAge:300000});
 }
 function setStatus(t,err){const s=$("status");s.textContent=t||"";s.className=err?"err":"";}
 
@@ -469,8 +461,8 @@ function evalDay(r,k){
   const qs=P.map(p=>[9,12,15].map(h=>snowQ(p,ix(p,h))));
   const snow=P.map(p=>snowDay(p,t0)),ts=snow[0],bs=snow[snow.length-1];
   const nw=ts.morning,dayS=ts.skiing,dayTotal=ts.day,dep=ts.depth,depB=bs.depth;
-  let sun=0,rain=0,snowH=0,fog=0,g=0,wm=0,tmin=99,tmax=-99;
-  for(const h of H){const i=ix(top,h),ib=ix(base,h),c=top.code[i];if(c!=null&&c<=2)sun++;if(c===45||c===48)fog++;if((top.rain[i]||0)>=0.3||(base.rain[ib]||0)>=0.3)rain++;if((top.snow[i]||0)>=0.3)snowH++;
+  let sun=0,rain=0,rainTop=0,snowH=0,fog=0,g=0,wm=0,tmin=99,tmax=-99;
+  for(const h of H){const i=ix(top,h),ib=ix(base,h),c=top.code[i];if(c!=null&&c<=2)sun++;if(c===45||c===48)fog++;if((top.rain[i]||0)>=0.3)rainTop++;if((top.rain[i]||0)>=0.3||(base.rain[ib]||0)>=0.3)rain++;if((top.snow[i]||0)>=0.3)snowH++;
     g=Math.max(g,top.gust[i]||0);wm=Math.max(wm,top.wind[i]||0);if(Number.isFinite(top.temp[i])){tmin=Math.min(tmin,top.temp[i]);tmax=Math.max(tmax,top.temp[i]);}}
   const nH=H.length,code=top.code[ix(top,H[Math.floor(H.length/2)])];
   // 朝の道（山麓の8時）：その前の4時間に雪→雪道、0℃以下で前に雨や緩み→凍結
@@ -480,10 +472,15 @@ function evalDay(r,k){
     road=s>=1?"雪道":cold&&(wet||depB>0)?"凍結注意":cold?"冷え込み":"";}
   // 点数
   // 点数：積雪がいちばん重い（少ないと滑れない）。天気は雪が降るのが一番、次に晴れ。道の状態は点に入れない
-  const depths=[dep,depB].filter(Number.isFinite),dAvg=depths.length?depths.reduce((a,b)=>a+b,0)/depths.length:null;
-  const p={depth:dAvg===null?-3:depthPt(dAvg),snow:qa,new:Math.min(nw??0,40)*0.15,rain:-rain/nH*8,sky:(snowH/nH)*3+(sun/nH)*1.5-fog/nH,wind:g>=20?-6:g>=15?-2:0};
+  const depths=[dep,depB].filter(Number.isFinite),dMod=depths.length?depths.reduce((a,b)=>a+b,0)/depths.length:null,op=opInfo(r,k),dAvg=obsDepth(op.raw,top,dep)??dMod;
+  const p={depth:dAvg===null?-3:depthPt(dAvg),snow:qa,new:Math.min(nw??0,40)*0.15,rain:-rain/nH*8,sky:(snowH/nH)*3+(sun/nH)*1.5-fog/nH,wind:g>=20?-6:g>=15?-2:0,open:op.kind==="open"?3:Number.isInteger(op.raw?.openCourses)?Math.min(2,op.raw.openCourses*.4):0};
   const total=Object.values(p).reduce((a,b)=>a+b,0);
-  return{r,k,tt,H,qs,qa,nw,dayS,dayTotal,dep,depB,snow,op:opInfo(r,k),age:weatherAge(W),sun,rain,snowH,fog,nH,g:Math.round(g),wm:Math.round(wm),tmin:tmin===99?"—":Math.round(tmin),tmax:tmax===-99?"—":Math.round(tmax),code,road,p,total,P};
+  return{r,k,tt,H,qs,qa,nw,dayS,dayTotal,dep,depB,snow,op,age:weatherAge(W),sun,rain,rainTop,snowH,fog,nH,g:Math.round(g),wm:Math.round(wm),tmin:tmin===99?"—":Math.round(tmin),tmax:tmax===-99?"—":Math.round(tmax),code,road,p,total,P};
+}
+// 公式の積雪（3日以内）を、測った時刻から選んだ日の朝までの予報の増減ぶん動かす。順位にだけ使い、画面の数字には混ぜない
+function obsDepth(a,w,dep){
+  const t=Date.parse(a?.observedAt);if(!a||!Number.isFinite(a.observedSnowCm)||!Number.isFinite(t)||Date.now()-t>3*86400e3||!Number.isFinite(dep))return null;
+  const d=w.depth[Math.round((t/1000-w.time[0])/3600)];return Number.isFinite(d)?Math.max(0,a.observedSnowCm+dep-d*100):null;
 }
 // 積雪(cm)の点：0cm -10・30cm 0・60cm +4・100cm +7・150cm +9・200cm以上 +10
 function depthPt(d){const T=[[0,-10],[30,0],[60,4],[100,7],[150,9],[200,10]];if(d>=200)return 10;
@@ -499,120 +496,155 @@ function pickCands(){
 }
 async function refresh(){
   if(!S.db||!S.from){render();return;}
-  const seq=++S.seq;S.cands=pickCands();
-  if(!S.cands.length){render();setStatus("該当なし");return;}
-  setStatus(`${S.cands.length}か所の予報を取得中…`);render();
-  try{await ensureElev(S.cands);if(seq!==S.seq)return;await ensureWx(S.cands);if(seq!==S.seq)return;setStatus(S.cands.some(r=>S.W[r.id]&&Date.now()-S.W[r.id].t>SH_FRESH)?"予報更新待ち":"");}
-  catch(e){const old=S.cands.some(r=>S.W[r.id]);setStatus((S.wxBlock?e.message:"取得できませんでした（"+e.message+"）")+(old?"。前に取った予報を出しています":""),true);}
-  render();fitMap();measureTT();
+  const seq=++S.seq,up=()=>{setScale();dayChips();};S.cands=pickCands();S.loading=true;up();render();setStatus("");
+  if(!S.cands.length){S.loading=false;render();return;}
+  if(!S.cands.some(r=>S.W[r.id]))setStatus("予報を読み込み中…");
+  try{await ensureElev(S.cands);if(seq!==S.seq)return;await ensureWx(S.cands);if(seq!==S.seq)return;setStatus(S.cands.some(r=>S.W[r.id]&&Date.now()-S.W[r.id].t>SH_FRESH)?"新しい予報がまだ届いていないため、前回の予報を出しています。":"");}
+  catch(e){const old=S.cands.some(r=>S.W[r.id]);if(seq!==S.seq)return;setStatus("予報を取れませんでした（"+e.message+"）"+(old?"。前回の予報を出しています。":""),true);}
+  S.loading=false;const first=!S.shown;S.shown=true;up();render();if(first)showDay();fitMap();measureTT();
 }
 
 /* ---- 表示 ---- */
-let map=null,fromMk=null,mks=[];
+let map=null,fromMk=null,mks=[],picking=false;
 function initMap(){
+  if(map)return;
   map=L.map("map",{zoomControl:false,attributionControl:true}).setView(S.from||[36.5,138.6],S.from?7:6);
   L.tileLayer("https://cyberjapandata.gsi.go.jp/xyz/pale/{z}/{x}/{y}.png",{maxZoom:18,attribution:'<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank">国土地理院</a>'}).addTo(map);
-  map.on("contextmenu",async e=>{const p=[+e.latlng.lat.toFixed(5),+e.latlng.lng.toFixed(5)];setFrom(p,"指定した場所");const n=await placeName(p);if(n&&S.from===p){S.fromName=n;LS.set("skiFromName",n);showFrom();}});
+  const pick=async e=>{const p=[+e.latlng.lat.toFixed(5),+e.latlng.lng.toFixed(5)];picking=false;LS.set("skiFromFixed",true);setFrom(p,"指定した場所");const n=await placeName(p);if(n&&S.from===p){S.fromName=n;LS.set("skiFromName",n);showFrom();}};
+  map.on("contextmenu",pick);map.on("click",e=>{if(picking)pick(e);});
+  map.on("zoomend",drawMarks);showFrom();
 }
 let fitted="";
-function fitMap(){if(S.q||$("map").hidden)return;const k=S.from+"|"+S.lim;if(fitted===k||!S.cands.length)return;fitted=k;
-  const b=L.latLngBounds([S.from,...S.cands.map(r=>r.c)]);map.fitBounds(b,{padding:[20,20]});}
-function officialDepthLine(op){
-  const a=op.raw;if(!a||!Number.isFinite(a.observedSnowCm))return "";
-  const obsDate=Number.isFinite(Date.parse(a.observedAt))?stamp(Date.parse(a.observedAt)):"日時未取得";
-  return `<div class="depth-official">公式発表の積雪 <b>${fmtCM(a.observedSnowCm)}</b>（${esc(obsDate)}${a.observedPoint?"・"+esc(a.observedPoint):""}）</div>`;
-}
-function forecastDepthPanel(e){
-  const d=dayStart(e.k),label=`${d.getMonth()+1}/${d.getDate()} 朝8時の予想積雪`;
-  const points=e.P.map((p,j)=>{const v=e.snow[j]?.depth;return `<div class="depth-point"><span>${esc(p.nm)}</span><b${Number.isFinite(v)?"":' class="unknown"'}>${fmtCM(v)}</b></div>`;}).join("");
-  return `<div class="depth-primary"><div class="depth-caption"><span>${label}</span><small>自然雪モデル</small></div><div class="depth-points${e.P.length===1?" one":""}">${points}</div></div>`;
-}
-function rowHtml(e,i){
- const lbl=S.q?"total":S.sort;
- const sc=e.op.blocked?"—":lbl==="near"?fmtMin(e.tt.m):`${Math.round(e.total*10)/10}<small>点</small>`;
- const qs=e.qs[0],quality=qs.every(q=>q?.k===qs[0]?.k)?qChip(qs[0]):qs.map(qChip).join("");
- return `<div class="row${i<3&&!S.q&&!e.op.blocked?" top3":""}" data-id="${esc(e.r.id)}"><span class="rk">${i+1}</span>`+
- `<span class="nm">${esc(e.r.name)}<small>${S.from?(e.tt.ok?"":"約")+fmtMin(e.tt.m):""}</small></span><span class="sc">${sc}</span>`+
- `<div class="ln"><div class="opline">${badge(e.op)}<span class="qs">${quality}</span></div>`+
- forecastDepthPanel(e)+officialDepthLine(e.op)+
- `<div class="snow-secondary">当日の降雪：${fmtCM(e.dayTotal)}${S.sort==="new"?" ／ 朝まで24h："+fmtCM(e.nw):""}</div>`+
- `<div class="wxline"><span>${wxIcon(e.code)}<b>${e.tmin}〜${e.tmax}°</b>${e.rain?' <span class="warn">雨</span>':""}</span>`+
- `<span class="${e.g>=15?"warn":""}">風${e.wm}m / 瞬${e.g}m</span>${e.road?`<span class="${e.road==="冷え込み"?"":"warn"}">${e.road}</span>`:""}<span class="wxage">${esc(e.age)}</span></div></div></div>`;
-}
-function drawMarks(items){
-  mks.forEach(m=>m.remove());mks=[];
-  items.forEach((r,i)=>{const top=i<10;const m=L.marker(r.c,{icon:L.divIcon({className:"",html:`<div class="pin${top?"":" lo"}">${top?i+1:""}</div>`,iconSize:top?[24,24]:[12,12],iconAnchor:top?[12,12]:[6,6]}),zIndexOffset:top?500-i:0,title:r.name}).addTo(map);
-    m.on("click",()=>openDetail(r.id));mks.push(m);});
-}
-// 検索の結果：名前に入っている順（頭から合う方が先）、同じなら近い順。片道の時間・大きさでは絞らない
-function renderSearch(){
-  const list=$("list"),L2=S.qList;
-  list.innerHTML=L2.map((r,i)=>{const e=evalDay(r,S.day);if(e)return rowHtml(e,i);
-    return`<div class="row" data-id="${esc(r.id)}"><span class="rk">${i+1}</span><span class="nm">${esc(r.name)}<small>${S.from?"約"+fmtMin(r.est):""}</small></span><span class="sc"></span><span class="ln mut">${badge(opInfo(r,S.day))} 地図登録リフト${r.n}本・予報未取得</span></div>`;}).join("")||
-    `<div class="mut" style="padding:8px 10px">「${esc(S.q)}」に合うスキー場がありません</div>`;
-  drawMarks(L2);
-  if(S.open)drawDetail();
-}
-function render(){
-  if(S.q){renderSearch();return;}
-  const list=$("list");
-  if(!S.from){list.innerHTML="";mks.forEach(m=>m.remove());mks=[];return;}
-  const lim=+S.lim*60;
-  const ev=S.cands.map(r=>evalDay(r,S.day)).filter(e=>e&&e.tt.m<=lim);
-  ev.sort((a,b)=>Number(a.op.blocked)-Number(b.op.blocked)||SORTF[S.sort](a)-SORTF[S.sort](b));
-  S.ev=ev;
-  list.innerHTML=ev.map((e,i)=>rowHtml(e,i)).join("")||
-    (S.cands.length&&!Object.keys(S.W).length?"":`<div class="mut" style="padding:8px 10px">予報未取得</div>`);
-  drawMarks(ev.map(e=>e.r));
-  if(S.open)drawDetail();
-}
-function dayChips(){
-  const box=$("days");let h="";
-  for(let k=0;k<NDAY;k++){const d=dayStart(k),w="日月火水木金土"[d.getDay()],cls=isHol(d)||d.getDay()===0||yearEnd(d)?"hol":d.getDay()===6?"sat":"";
-    h+=`<button class="btn${k===S.day?" on":""}" data-k="${k}">${k===0?"今日":k===1?"明日":""} ${d.getMonth()+1}/${d.getDate()}<span class="${cls}">(${w})</span></button>`;}
-  box.innerHTML=h;
-  const on=box.querySelector(".on");if(on)on.scrollIntoView({block:"nearest",inline:"nearest"});
-}
-function sortChips(){$("sorts").innerHTML=SORTS.map(([k,t])=>`<button class="btn${k===S.sort?" on":""}" data-s="${k}">${t}</button>`).join("");}
+function fitMap(){if(!map||$("mapv").hidden)return;
+  if(S.q){if(S.qList.length){const b=L.latLngBounds(S.qList.map(r=>r.c));if(S.from&&S.qList.length<=3)b.extend(S.from);map.fitBounds(b,{padding:[40,40],maxZoom:11});}return;}
+  const k=S.from+"|"+S.lim;if(fitted===k||!S.cands.length)return;fitted=k;
+  map.fitBounds(L.latLngBounds([S.from,...S.cands.map(r=>r.c)]),{padding:[24,24]});}
+function setView(v){const m=v==="m";$("mapv").hidden=!m;$("view").classList.toggle("m",m);
+  for(const b of $("view").children)b.setAttribute("aria-pressed",String(b.dataset.v===v));
+  if(m){hh();initMap();map.invalidateSize();fitted="";fitMap();drawMarks();motion($("mapv"),[{opacity:0},{opacity:1}],{duration:220});}
+  else if(picking){picking=false;render();}}
 
-/* Motion is triggered by deliberate interactions, never background forecast refreshes. */
-const skiAnimations=new WeakMap();
-const skiMotionOK=()=>!window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-const skiEase="cubic-bezier(.18,.82,.25,1)";
-function skiMotion(el,frames,options={}){
-  if(!el)return null;
-  const last=skiAnimations.get(el);if(last)last.cancel();
-  if(!skiMotionOK()||typeof el.animate!=="function")return null;
-  const a=el.animate(frames,{duration:380,easing:skiEase,...options});
-  skiAnimations.set(el,a);return a;
+/* 動きは押した時だけ。裏で予報を取り直した時は動かさない */
+const motionOK=()=>!matchMedia("(prefers-reduced-motion: reduce)").matches,EASE="cubic-bezier(.2,.8,.2,1)";
+function motion(el,frames,o){if(!el||!motionOK()||!el.animate)return null;return el.animate(frames,{duration:380,easing:EASE,...o});}
+const tweens=new Set();let tweenOn=false;
+function tween(el,a,b){tweens.add({el,a,b,t:performance.now()});el.textContent=a;if(tweenOn)return;tweenOn=true;
+  requestAnimationFrame(function f(now){for(const w of tweens){const k=Math.min(1,Math.max(0,(now-w.t)/520)),z=1-(1-k)**3;w.el.textContent=Math.round(w.a+(w.b-w.a)*z);if(k>=1||!w.el.isConnected)tweens.delete(w);}
+    if(tweens.size)requestAnimationFrame(f);else tweenOn=false;});}
+// 中身を差し替える。anim の時は、数字（data-t）は前の値から数え、雪（data-g）は前の深さから積もる
+function patch(el,html,anim){
+  if(el._h===html)return;const N={},G={};
+  if(anim&&motionOK()){el.querySelectorAll("[data-t]").forEach(x=>N[x.dataset.t]=+x.dataset.v);el.querySelectorAll("[data-g]").forEach(x=>G[x.dataset.g]=x.style.clipPath);}
+  el._h=html;el.innerHTML=html;
+  for(const x of el.querySelectorAll("[data-t]")){const a=N[x.dataset.t],b=+x.dataset.v;if(Number.isFinite(a)&&a!==b)tween(x,a,b);}
+  for(const x of el.querySelectorAll("[data-g]")){const a=G[x.dataset.g];if(a&&a!==x.style.clipPath)motion(x,[{clipPath:a},{clipPath:x.style.clipPath}],{duration:620});}
 }
-function skiBounce(el){return skiMotion(el,[{transform:"scale(.94)"},{transform:"scale(1.065)",offset:.55},{transform:"scale(1)"}],{duration:280,easing:"cubic-bezier(.2,.8,.3,1)"})}
-function skiListMotion(dir=0){
-  const list=$("list"),rows=[...list.querySelectorAll(".row")].slice(0,9);
-  skiMotion(list,[{transform:dir?"translateX("+(dir*46)+"px)":"translateY(9px)",opacity:.4},{transform:"translate(0,0)",opacity:1}],{duration:390});
-  rows.forEach((row,i)=>skiMotion(row,[{transform:"translateY(14px)",opacity:.22},{transform:"translateY(0)",opacity:1}],{duration:300,delay:Math.min(i,7)*30,fill:"backwards"}));
+const numT=(k,v)=>Number.isFinite(v)?`<span class="n" data-t="${k}" data-v="${Math.round(v)}">${Math.round(v)}</span>cm`:"—";
+const clip=(a,b)=>{const y=v=>(100-Math.min(100,Math.max(0,Number.isFinite(v)?v:0)/S.scale*100)).toFixed(1)+"%";return`clip-path:polygon(0% ${y(a)},100% ${y(b)},100% 100%,0% 100%)`;};
+// ポールの長さ：圏内・2週間でいちばん深い所に合わせる。日を変えても目盛りは変わらない
+function setScale(){let m=0;for(const r of S.cands){const W=S.W[r.id];if(W)for(const p of W.pts)for(const v of p.depth)if(v>m)m=v;}m*=100;S.scale=[100,200,300,400,500].find(x=>x>=m*.9)||600;}
+
+const tierOf=op=>op.blocked?2:op.kind==="open"||op.kind==="partial"?0:1;
+const wdOf=d=>"日月火水木金土"[d.getDay()],dayCls=d=>isHol(d)||d.getDay()===0||yearEnd(d)?"hol":d.getDay()===6?"sat":"";
+const mdw=k=>{const d=dayStart(k);return`${d.getMonth()+1}/${d.getDate()}（${wdOf(d)}）`;};
+const roadWarn=e=>e.road&&e.road!=="冷え込み"?e.road:"";
+function officialSnow(a){if(!a||!Number.isFinite(a.observedSnowCm))return"";
+  const t=Date.parse(a.observedAt);return`<b class="ob">公式の積雪 <span class="n">${Math.round(a.observedSnowCm)}</span>cm</b>（${Number.isFinite(t)?stamp(t):"日時不明"}）`;}
+// いちばん上の1件だけ、選んだ理由を言葉で出す
+function whyText(e){
+  const a=e.op.raw||{},s=[];
+  if(a.note)s.push(a.note.replace(/。$/,"")+"。");
+  if(e.nw>=5)s.push(`朝までの24時間で${Math.round(e.nw)}cm積もる予報。`);
+  const q=e.qs[0][0];if(q&&q.k!=="none")s.push(`朝の山頂は${QSH[q.k]}の見込み。`);
+  return esc(s.join(""));
 }
-function skiSelectDay(k){
-  if(!Number.isInteger(k)||k<0||k>=NDAY||k===S.day)return;
-  const dir=k>S.day?1:-1;S.day=k;dayChips();render();
-  skiBounce($("days").querySelector(".on"));skiListMotion(dir);
-  if(S.open){
-    for(const [i,id] of ["dDate","dB","dC"].entries())skiMotion($(id),[{transform:"translateX("+(dir*38)+"px)",opacity:.3},{transform:"translateX(0)",opacity:1}],{duration:390,delay:i*24,fill:"backwards"});
-    $("dB").querySelectorAll(".snow-grid b:not(.point)").forEach((b,i)=>skiMotion(b,[{transform:"translateY(7px) scale(.96)",opacity:.2},{transform:"translateY(0) scale(1)",opacity:1}],{duration:300,delay:55+i*28,fill:"backwards"}));
+function rowHtml(r,e,why){
+  const op=e?e.op:opInfo(r,S.day),t=S.from?ttOf(r):null,of=officialSnow(op.raw);
+  const showOp=op.kind!=="unknown"||S.q;
+  let h=`<span class="gz${e&&Number.isFinite(e.dep)?"":" no"}"><s data-g="g" style="${clip(e?e.dep:0,e?e.depB:0)}"></s></span><span><span class="nt"><span class="nm">${esc(r.name)}</span><span class="tm">${t&&t.m!=null?(t.ok?"":"約")+fmtMin(t.m):""}</span></span>`;
+  if(e){
+    h+=`<span class="dp">`+(e.P.length>1?`<span>山頂${numT("a",e.dep)}</span><span>山麓${numT("b",e.depB)}</span>`:`<span>${esc(e.P[0].nm)}${numT("a",e.dep)}</span>`)+(e.nw>=1?`<span class="fr">新雪${numT("n",e.nw)}</span>`:"")+`</span>`;
+  }else h+=`<span class="ln">予報なし</span>`;
+  if(showOp||of)h+=`<span class="ln">${showOp?`<span class="op op-${op.kind}">${esc(op.label)}</span>`:""}${of?`<span>${of}</span>`:""}</span>`;
+  if(e)h+=`<span class="ln"><span>${wxIcon(e.code,18)} ${e.tmin}〜${e.tmax}℃</span>${e.rain?`<span class="warn">${e.rainTop?"雨":"山麓で雨"}</span>`:""}<span class="${e.g>=15?"warn":""}">瞬間風速${e.g}m</span>${roadWarn(e)?`<span class="warn">${roadWarn(e)}</span>`:""}</span>`;
+  h+=`</span>`;
+  if(why){const w=whyText(e);if(w)h+=`<span class="why">${w}</span>`;}
+  return h;
+}
+const ROWS=new Map();
+S.openSec={};S.lim2=20;S.scale=100;
+function buildSections(){
+  if(S.q)return[{key:"q",title:`「${S.q}」`,sub:`${S.qList.length}か所`,items:S.qList.map(r=>({r,e:evalDay(r,S.day)}))}];
+  const lim=+S.lim*60,ev=S.cands.map(r=>evalDay(r,S.day)).filter(e=>e&&e.tt.m<=lim).sort((a,b)=>SORTF[S.sort](a)-SORTF[S.sort](b));S.ev=ev;
+  const by=[0,1,2].map(t=>ev.filter(e=>tierOf(e.op)===t).map(e=>({r:e.r,e}))),out=[];
+  if(by[0].length)out.push({key:"0",title:S.day===0?"今日滑れる":"いま営業中",sub:`${by[0].length}か所・公式発表で確認`,items:by[0],why:S.sort==="total"});
+  if(by[1].length)out.push({key:"1",title:"営業は要確認",sub:`${by[1].length}か所・雪の予報だけで並べています`,items:by[1],cut:true});
+  if(by[2].length)out.push({key:"2",title:"この日は休場の見込み",sub:`${by[2].length}か所`,items:by[2],fold:true});
+  return out;
+}
+function render(anim){
+  const list=$("list"),off=S.q?false:!S.from;$("cap").textContent="";
+  if(off){ROWS.clear();list.innerHTML=`<div class="empty"><p>出発地を決めると、行ける範囲のスキー場が出ます。</p><button class="btn pri" type="button" data-act="loc">現在地を使う</button> <button class="btn" type="button" data-act="pick">地図で決める</button></div>`;drawMarks();return;}
+  const secs=buildSections();S.secs=secs;
+  if(!secs.length||(S.q&&!S.qList.length)){ROWS.clear();
+    list.innerHTML=S.q?`<div class="empty"><p>「${esc(S.q)}」に合うスキー場はありません。</p></div>`:S.loading?`<div class="skel"></div>`.repeat(6):`<div class="empty"><p>${S.cands.length?"この日の予報はまだありません。":"この時間で行けるスキー場はありません。"}</p><button class="btn" type="button" data-act="cond">条件を変える</button></div>`;
+    drawMarks();if(S.open)drawDetail(anim);return;}
+  const vh=innerHeight,old=new Map();
+  if(anim&&motionOK())for(const[id,el]of ROWS)if(el.isConnected)old.set(id,el.getBoundingClientRect().top);
+  const frag=document.createDocumentFragment(),used=new Set();
+  for(const s of secs){
+    const box=document.createElement("section");box.className="sec";const open=!s.fold||S.openSec[s.key];
+    const inner=`${esc(s.title)}<small>${esc(s.sub)}</small>`;
+    box.innerHTML=`<h2>${s.fold?`<button type="button" data-fold="${s.key}" aria-expanded="${!!open}">${inner}</button>`:inner}</h2>`;
+    if(open){const items=s.cut?s.items.slice(0,S.lim2):s.items;
+      items.forEach(({r,e},i)=>{let el=ROWS.get(r.id);if(!el){el=document.createElement("button");el.type="button";el.dataset.id=r.id;ROWS.set(r.id,el);}
+        el.className="row"+(e&&e.op.blocked?" blk":"");const o=old.get(r.id);patch(el,rowHtml(r,e,s.why&&i===0),anim&&o>-120&&o<vh);used.add(r.id);box.append(el);});
+      if(s.items.length>items.length){const b=document.createElement("button");b.className="more";b.type="button";b.dataset.act="more";b.textContent=`あと${s.items.length-items.length}か所を見る`;box.append(b);}}
+    frag.append(box);
   }
+  list.replaceChildren(frag);for(const id of[...ROWS.keys()])if(!used.has(id))ROWS.delete(id);
+  if(old.size||anim)for(const el of ROWS.values()){const n=el.getBoundingClientRect().top;if(n>vh||n<-160)continue;const o=old.get(el.dataset.id);
+    if(o==null)motion(el,[{opacity:0,transform:"translateY(16px)"},{opacity:1,transform:"none"}],{duration:320});
+    else if(Math.abs(o-n)>1){const dy=Math.max(-420,Math.min(420,o-n));motion(el,[{transform:`translateY(${dy}px)`},{transform:"none"}],{duration:460});}}
+  const w=S.cands.map(r=>S.W[r.id]).filter(Boolean).map(x=>x.t);
+  $("cap").innerHTML=`積雪は朝8時の予想。人工雪は入っていないので、公式の積雪より少なく出ることがあります。新雪は前日8時からの24時間分。ポールの紅白1つが${S.scale/10}cm。`+(w.length?`<br>予報の更新 ${stamp(Math.max(...w))}`:"");
+  drawMarks();if(S.open)drawDetail(anim);
 }
-let skiSheetGeneration=0;
-/* ---- 詳細 ---- */
-function openDetail(id){S.open=id;skiSheetGeneration++;$("detail").hidden=false;$("detail").style.pointerEvents="";
-  const r=S.cands.find(x=>x.id===id)||S.db.find(x=>x.id===id);
-  $("dl").innerHTML=`<div id="dA"></div><div id="dB"></div><h3 id="courseHead">コースマップ</h3><div id="cmap"></div><div class="cleg"><span><i style="background:${PC.g}"></i>初級</span><span><i style="background:${PC.r}"></i>中級</span><span><i style="background:${PC.b}"></i>上級</span><span><i style="background:${PC.f}"></i>非圧雪</span><span><i class="lift"></i>リフト</span><span><b style="display:inline-block;width:14px;height:14px;line-height:14px;text-align:center;border-radius:3px;background:#1a73e8;color:#fff;font-size:10px">P</b> 駐車場</span><span><b style="display:inline-block;width:14px;height:14px;border-radius:3px;background:#e8710a;vertical-align:-2px"></b> センターハウス</span><button class="btn" id="cBig">拡大</button>`+
-    `<a href="https://www.google.com/search?tbm=isch&q=${encodeURIComponent(r.name)}+%E3%82%B3%E3%83%BC%E3%82%B9%E3%83%9E%E3%83%83%E3%83%97" target="_blank" rel="noopener" style="margin-left:auto">公式のコースマップ</a></div><div id="cname"></div><div id="dC"></div>`;
-  S.cbig=false;$("cBig").onclick=()=>{if(S.c3){c3Full(true);return;}S.cbig=!S.cbig;$("cBig").textContent=S.cbig?"戻す":"拡大";drawCourse2D(r);};
-  $("dl").scrollTop=0;drawDetail();drawCourse(r);
-  skiMotion($("detail"),[{backgroundColor:"rgba(0,0,0,0)"},{backgroundColor:"rgba(0,0,0,.35)"}],{duration:300});
-  skiMotion($("dl"),[{transform:"translateY(100%)"},{transform:"translateY(0)"}],{duration:450,easing:"cubic-bezier(.19,1,.22,1)"});
-  $("dl").querySelectorAll("#dA,#dB,#courseHead").forEach((section,i)=>skiMotion(section,[{opacity:0,transform:"translateY(18px)"},{opacity:1,transform:"translateY(0)"}],{duration:320,delay:90+i*70,fill:"backwards"}));
+function drawMarks(){
+  if(!map||$("mapv").hidden)return;mks.forEach(m=>m.remove());mks=[];if(!S.secs||(!S.from&&!S.q))return;
+  const put=[],z=map.getZoom();   // 数字は重ならない所だけ。拡大すると増える
+  for(const s of S.secs)s.items.forEach(({r,e},i)=>{const t=e?tierOf(e.op):1,q=map.project(r.c,z),lab=(t<2||s.key==="q")&&e&&Number.isFinite(e.dep)&&!put.some(u=>Math.abs(u.x-q.x)<36&&Math.abs(u.y-q.y)<27);if(lab)put.push(q);
+    const m=L.marker(r.c,{icon:L.divIcon({className:"",html:`<div class="pin t${t}${lab?"":" dot"}">${lab?Math.round(e.dep):""}</div>`,iconSize:[0,0]}),zIndexOffset:lab?(t===0?1800:1400)-i:t===0?200:0,title:r.name,alt:r.name}).addTo(map);
+    m.on("click",()=>{if(!picking)openDetail(r.id);});mks.push(m);});
 }
+// 日付：棒と数字は、その日に圏内でよく降る10か所の平均の降雪量。どの日に行くかを先に選べる
+function dayChips(){
+  const box=$("days"),v=[];
+  for(let k=0;k<NDAY;k++){const a=S.cands.map(r=>{const W=S.W[r.id];return W&&W.pts.length?snowSum(W.pts[0],dayEpoch(k),dayEpoch(k)+86400):null;}).filter(Number.isFinite).sort((x,y)=>y-x).slice(0,10);v.push(a.length?a.reduce((x,y)=>x+y,0)/a.length:null);}
+  const mx=Math.max(20,...v.map(x=>x||0));
+  if(box.children.length!==NDAY)box.innerHTML=Array.from({length:NDAY},(_,k)=>`<button type="button" data-k="${k}"><small></small><span class="n"></span><i></i><em></em></button>`).join("");
+  [...box.children].forEach((b,k)=>{const d=dayStart(k),on=k===S.day;b.className="day "+dayCls(d)+(k>=7?" far":"")+(on?" on":"");b.setAttribute("aria-pressed",String(on));
+    b.setAttribute("aria-label",mdw(k)+(v[k]!=null?`、降雪${Math.round(v[k])}センチ`:""));
+    b.children[0].textContent=k===0?"今日":wdOf(d);b.children[1].textContent=d.getDate();b.children[2].style.setProperty("--h",v[k]==null?"0px":(v[k]/mx*22).toFixed(1)+"px");b.children[3].textContent=v[k]==null?"":v[k]>=.5?Math.round(v[k])+"cm":"0";});
+}
+function showDay(smooth){const b=$("days").children[S.day],x=$("days");if(b)x.scrollTo({left:b.offsetLeft-x.clientWidth/2+24,behavior:smooth&&motionOK()?"smooth":"auto"});}
+function selectDay(k){
+  if(!Number.isInteger(k)||k<0||k>=NDAY||k===S.day)return;
+  const dir=k>S.day?1:-1;S.day=k;dayChips();showDay(true);render(true);
+  if(S.open)motion($("dDate"),[{transform:`translateX(${dir*24}px)`,opacity:0},{transform:"none",opacity:1}],{duration:300});
+}
+
+/* ---- 下から出る面 ---- */
+const sheetGen={};
+function sheetOpen(id){const b=$(id);sheetGen[id]=(sheetGen[id]||0)+1;b.getAnimations&&b.getAnimations({subtree:true}).forEach(a=>a.cancel());b.hidden=false;b.style.pointerEvents="";document.documentElement.classList.add("lock");
+  motion(b,[{backgroundColor:"#0c202a00"},{backgroundColor:"#0c202acc"}],{duration:280});motion(b.firstElementChild,[{transform:"translateY(100%)"},{transform:"none"}],{duration:420,easing:"cubic-bezier(.19,1,.22,1)"});}
+function sheetClose(id,from,done){const b=$(id),g=sheetGen[id]=(sheetGen[id]||0)+1;if(b.hidden)return;b.style.pointerEvents="none";
+  const fin=()=>{if(g!==sheetGen[id])return;b.hidden=true;b.style.pointerEvents="";b.firstElementChild.style.transform="";b.getAnimations&&b.getAnimations({subtree:true}).forEach(a=>a.cancel());if($("detail").hidden&&$("cs").hidden)document.documentElement.classList.remove("lock");done&&done();};
+  motion(b,[{backgroundColor:"#0c202acc"},{backgroundColor:"#0c202a00"}],{duration:220,fill:"forwards"});
+  const a=motion(b.firstElementChild,[{transform:`translateY(${from||0}px)`},{transform:"translateY(100%)"}],{duration:260,easing:"cubic-bezier(.4,0,.7,.3)",fill:"forwards"});
+  if(a)a.onfinish=fin;else fin();}
+
+/* ---- コースマップ ---- */
 // コースマップ：ゲレンデマップ風（地図の絵は出さない）。山頂が上・ふもとが下になるよう回す。
 // データは OpenStreetMap のコース（初級 緑・中級 赤・上級 黒・非圧雪 橙）とリフト。tools/make_ski_course.py で作った ski_course/
 const PC={g:"#1e8e3e",r:"#d93025",b:"#202124",f:"#e8710a","":"#9aa0a6"};
@@ -845,80 +877,102 @@ async function draw3D(r,d,my){
   fb.onclick=()=>c3Full(true);
   resize();
 }
-function drawDetail(){
-  const r=S.cands.find(x=>x.id===S.open)||S.db.find(x=>x.id===S.open);if(!r)return;
-  const e=evalDay(r,S.day),dl=$("dl"),d=dayStart(S.day),wd="日月火水木金土"[d.getDay()];
-  const el=ELEV[r.id],base=el?el.base:[r.c[0],r.c[1]];
-  let h=`<h2><span>${esc(r.name)}</span><button class="close" id="dClose" aria-label="閉じる">✕</button></h2>`;
-  h+=`<div class="detail-day-nav" aria-label="予報日付"><button id="dPrev" class="btn" type="button" aria-label="前日"${S.day<=0?" disabled":""}>‹</button><strong id="dDate" aria-live="polite">${d.getMonth()+1}/${d.getDate()}（${wd}）</strong><button id="dNext" class="btn" type="button" aria-label="翌日"${S.day>=NDAY-1?" disabled":""}>›</button></div>`;
-  h+=`<div class="mut" style="font-size:12px">地図登録リフト${r.n}本${el?`・山麓${el.base[2]}m${el.top[2]-el.base[2]>=80?`／山頂${el.top[2]}m`:""}`:""}${e?`・${e.tt.ok?"":"約"}${fmtMin(e.tt.m)}${e.tt.km?`（${e.tt.km}km）`:""}`:""}</div>`;
-  const q=encodeURIComponent(r.name);
-  h+=operationDetail(opInfo(r,S.day));
-  h+=`<div class="acts"><a href="https://www.google.com/search?q=${q}+%E5%96%B6%E6%A5%AD%E7%8A%B6%E6%B3%81+%E7%A9%8D%E9%9B%AA" target="_blank" rel="noopener">営業状況・積雪</a>`+
-    `<a href="https://www.google.com/search?q=${q}+%E3%83%A9%E3%82%A4%E3%83%96%E3%82%AB%E3%83%A1%E3%83%A9" target="_blank" rel="noopener">ライブカメラ</a>`+
-    `<a href="https://www.google.com/search?q=${q}+%E3%83%AA%E3%83%95%E3%83%88%E5%88%B8" target="_blank" rel="noopener">リフト券</a>`+
-    `<a href="https://www.google.com/maps/dir/?api=1&destination=${base[0]},${base[1]}" target="_blank" rel="noopener">経路</a><a href="#courseHead" class="jumpMap">コースマップ</a></div>`;
-  $("dA").innerHTML=h;h="";
+
+/* ---- 詳細 ---- */
+let lastFocus=null;
+function openDetail(id){
+  const r=S.db.find(x=>x.id===id);if(!r)return;S.open=id;lastFocus=document.activeElement;
+  $("dl").innerHTML=`<div class="dtop" id="dTop"><h2><span id="dName">${esc(r.name)}</span><button class="close" id="dClose" type="button" aria-label="閉じる">✕</button></h2><div class="dnav"><button id="dPrev" type="button" aria-label="前日">‹</button><strong id="dDate" aria-live="polite"></strong><button id="dNext" type="button" aria-label="翌日">›</button></div></div>`+
+    `<div id="dB"></div><div class="p"><div id="dC"></div><h3 id="courseHead">コースマップ</h3><div id="cmap"></div><div class="cleg"><span><i style="background:${PC.g}"></i>初級</span><span><i style="background:${PC.r}"></i>中級</span><span><i style="background:${PC.b}"></i>上級</span><span><i style="background:${PC.f}"></i>非圧雪</span><span><i class="lift"></i>リフト</span><button class="btn" id="cBig" type="button">拡大</button><a href="https://www.google.com/search?tbm=isch&q=${encodeURIComponent(r.name+" コースマップ")}" target="_blank" rel="noopener">公式のコースマップをさがす</a></div><div id="cname"></div><div id="dA"></div></div>`;
+  S.cbig=false;$("cBig").onclick=()=>{if(S.c3){c3Full(true);return;}S.cbig=!S.cbig;$("cBig").textContent=S.cbig?"戻す":"拡大";drawCourse2D(r);};
+  $("dClose").onclick=()=>closeDetail();$("dPrev").onclick=()=>selectDay(S.day-1);$("dNext").onclick=()=>selectDay(S.day+1);
+  $("dl").scrollTop=0;drawDetail();sheetOpen("detail");$("dClose").focus({preventScroll:true});drawCourse(r);
+  if(!S.W[id]){ensureElev([r]).then(()=>ensureWx([r])).then(()=>{if(S.open===id)drawDetail();}).catch(()=>{});}
+}
+function closeDetail(from){if(!S.open)return;S.open=null;sheetClose("detail",from,()=>{c3Dispose();if(lastFocus&&lastFocus.isConnected)lastFocus.focus({preventScroll:true});});}
+function officialHtml(op){
+  const a=op.raw;if(!a)return`<div class="ofc op-unknown"><b class="op op-unknown">営業未確認</b><br>このスキー場の公式発表は、まだ取り込めていません。出かける前に下の「営業状況」で確認してください。</div>`;
+  const ok=u=>typeof u==="string"&&/^https:\/\//.test(u),of=officialSnow(a);
+  return`<div class="ofc op-${op.kind}"><b class="op op-${op.kind}">${esc(op.label)}</b> <span class="mut">${esc(fmtDate(op.asOf)||"日付不明")}時点</span>${a.note?`<br>${esc(a.note)}`:""}${of?`<br>${of}${a.observedPoint?`<span class="mut"> ${esc(a.observedPoint)}</span>`:""}`:""}${ok(a.source)?`<br><a href="${esc(a.source)}" target="_blank" rel="noopener">公式ページ</a>`:""}${ok(a.observedSource)&&a.observedSource!==a.source?`　<a href="${esc(a.observedSource)}" target="_blank" rel="noopener">積雪の出典</a>`:""}</div>`;
+}
+function drawDetail(anim){
+  const r=S.db.find(x=>x.id===S.open);if(!r)return;
+  const e=evalDay(r,S.day),el=ELEV[r.id],op=opInfo(r,S.day),base=el?el.base:r.c;
+  $("dDate").textContent=mdw(S.day);$("dPrev").disabled=S.day<=0;$("dNext").disabled=S.day>=NDAY-1;
+  let h="";
   if(e){
-    h+=`<h3>積雪・降雪予報</h3><div class="wxage">${esc(e.age)}・JST</div>`+
-      `<div class="snow-grid"><span></span><small>8時積雪</small><small>朝まで24h</small><small>日降雪</small>`+
-      e.P.map((p,j)=>`<b class="point">${p.nm}<br><small>${p.e}m</small></b><b>${fmtCM(e.snow[j].depth)}</b><b>${fmtCM(e.snow[j].morning)}</b><b>${fmtCM(e.snow[j].day)}</b>`).join("")+`</div>`+
-      e.P.map((p,j)=>`<div class="qual-row"><strong>${p.nm} 雪質</strong>`+e.qs[j].map((q,i)=>`<span>${["朝","昼","午後"][i]} ${qChip(q)}</span>`).join("")+`</div>`).join("")+
-      `<div class="note">朝まで＝前日8時〜当日8時 / 日降雪＝0〜24時<br>人工雪・圧雪は未反映</div>`;
-    const warn=[];
-    if(e.rain)warn.push(`雨（${e.rain}時間）`);if(e.fog)warn.push("霧・視界不良");if(e.road==="雪道")warn.push("山麓：雪道・冬装備");else if(e.road==="凍結注意")warn.push("山麓：路面凍結注意");
-    if(warn.length)h+=`<div class="warn" style="font-size:12px;margin-top:6px">`+warn.map(esc).join("<br>")+`</div>`;
-    // 時間ごと
-    const P=e.P,t0=dayEpoch(S.day),ix=(w,hr)=>Math.round((t0+hr*3600-w.time[0])/3600);
-    h+=`<h3>時間ごと（${P[0].nm}）</h3><div class="hr">`;for(let hr=6;hr<=18;hr++){const w=P[0],i=ix(w,hr);if(i<0||i>=w.time.length)continue;const sn=w.snow[i]||0,rn=w.rain[i]||0;
-      h+=`<span><small>${hr}時</small>${wxIcon(w.code[i],18)}<b>${Math.round(w.temp[i])}°</b><i>${sn>=0.5?Math.round(sn*10)/10+"cm":rn>=0.3?`<span class="warn">${Math.round(rn*10)/10}mm</span>`:""}</i><em class="${(w.gust[i]||0)>=15?"w":""}">${Math.round(w.wind[i]||0)}m</em></span>`;}
-    h+=`</div>`;
-  }else h+=`<div class="mut">予報未取得</div>`;
-  $("dB").innerHTML=h;h="";
-  // 1週間：日ごとの総合と雪
-  const wk=[];for(let k=0;k<NDAY;k++)wk.push(evalDay(r,k));
-  const best=wk.reduce((b,x,i)=>x&&!x.op.blocked&&(b<0||x.total>wk[b].total)?i:b,-1);
-  h+=`<h3>この先2週間</h3><div class="wk">`+wk.map((x,k)=>{const d=dayStart(k),w="日月火水木金土"[d.getDay()],cls=isHol(d)||d.getDay()===0||yearEnd(d)?"hol":d.getDay()===6?"sat":"";
-    if(!x)return`<div>${d.getMonth()+1}/${d.getDate()}<br>—</div>`;
-    return`<div class="${k===S.day?"sel":""}${k===best?" best":""}${k>=7?" far2":k>=4?" far":""}" data-k="${k}">${d.getMonth()+1}/${d.getDate()}<span class="${cls}">(${w})</span><br>${wxIcon(x.code,18)}<b>${Math.round(x.total)}点</b>${qChip(x.qs[0][0])}<br>日${fmtCM(x.dayTotal)}<br><span class="${x.g>=15?"warn":""}">瞬${x.g}m</span></div>`;}).join("")+`</div>`;
-  h+=`<div class="note">気象モデル予測・5日目以降は精度低下。所要時間は渋滞なし。営業・積雪実測は公式情報を確認。</div>`;
-  $("dC").innerHTML=h;
-  $("dClose").onclick=closeDetail;
-  $("dPrev").onclick=()=>skiSelectDay(S.day-1);
-  $("dNext").onclick=()=>skiSelectDay(S.day+1);
-  dl.querySelector(".jumpMap").onclick=e=>{e.preventDefault();$("courseHead").scrollIntoView({block:"start",behavior:skiMotionOK()?"smooth":"auto"});};
-  dl.querySelectorAll(".wk div[data-k]").forEach(b=>b.onclick=()=>skiSelectDay(+b.dataset.k));
+    const P=e.P,two=P.length>1,t0=dayEpoch(S.day),ix=(w,hr)=>Math.round((t0+hr*3600-w.time[0])/3600);
+    const v=(p,c,j)=>`<div class="v ${c}"><small>${esc(p.nm)} ${p.e}m</small>${Number.isFinite(e.snow[j].depth)?`<span class="n" data-t="${c}" data-v="${Math.round(e.snow[j].depth)}">${Math.round(e.snow[j].depth)}</span><u>cm</u>`:"—"}</div>`;
+    h+=`<div class="big" aria-label="朝8時の予想積雪"><i class="pl a"></i>${two?'<i class="pl b"></i>':""}<s data-g="g" style="${clip(e.dep,e.depB)}"></s>${v(P[0],"a",0)}${two?v(P[1],"b",1):""}</div><div class="p"><div class="note">朝8時の予想積雪（自然の雪だけの計算）。紅白1つが${S.scale/10}cm</div>`;
+    const w=[];if(e.rain)w.push(`${e.rainTop?"滑る時間に雨":"山麓は雨"}（${e.rain}時間）`);if(e.fog)w.push("霧で見えにくい時間あり");if(e.g>=15)w.push(`瞬間${e.g}mの風。リフトが止まるかも`);if(e.road==="雪道")w.push("朝の山麓は雪道");else if(e.road==="凍結注意")w.push("朝の山麓は路面凍結");
+    if(w.length)h+=`<div class="alert">${w.join("<br>")}</div>`;
+    const F=(t,f)=>`<span>${t}</span>`+P.map((p,j)=>`<div>${f(j)}</div>`).join("")+(two?"":"<div></div>");
+    h+=`<div class="facts"><span></span>${P.map(p=>`<span class="hd">${esc(p.nm)}</span>`).join("")}${two?"":"<span></span>"}`+
+      F("朝までの新雪",j=>`<b class="n">${Number.isFinite(e.snow[j].morning)?Math.round(e.snow[j].morning):"—"}</b> cm`)+F("この日の降雪",j=>`<b class="n">${Number.isFinite(e.snow[j].day)?Math.round(e.snow[j].day):"—"}</b> cm`)+
+      ["朝","昼","午後"].map((t,i)=>F("雪質 "+t,j=>qChip(e.qs[j][i]))).join("")+`</div>`;
+    h+=`<h3>営業と公式の積雪</h3>${officialHtml(op)}<h3>時間ごと<small>${esc(P[0].nm)}・気温／降雪／瞬間風速</small></h3><div class="hr">`;
+    for(let hr=6;hr<=18;hr++){const w=P[0],i=ix(w,hr);if(i<0||i>=w.time.length)continue;const sn=w.snow[i]||0,rn=w.rain[i]||0,gu=w.gust[i]||0;
+      h+=`<span><small>${hr}時</small>${wxIcon(w.code[i],22)}<b>${w.temp[i]==null?"—":Math.round(w.temp[i])+"°"}</b><i class="${rn>=.3?"w":""}">${rn>=.3?"雨"+Math.round(rn*10)/10:sn>=.3?Math.round(sn*10)/10+"cm":""}</i><em class="${gu>=15?"w":""}">${Math.round(gu)}m</em></span>`;}
+    h+=`</div></div>`;
+  }else h+=`<div class="p"><p class="mut" style="padding:20px 0 0">この日の予報はまだありません。</p>${officialHtml(op)}</div>`;
+  const hs=$("dB").querySelector(".hr"),sx=hs?hs.scrollLeft:0;patch($("dB"),h,anim);const hn=$("dB").querySelector(".hr");if(hn)hn.scrollLeft=sx;
+  // 2週間：面が山頂の積雪、数字がその日の降雪
+  const wk=Array.from({length:NDAY},(_,k)=>evalDay(r,k)),dep=wk.map(x=>x&&Number.isFinite(x.dep)?x.dep:null),known=dep.map((v,i)=>[i,v]).filter(x=>x[1]!=null);h="";
+  if(known.length>1){
+    const mx=Math.max(30,...known.map(x=>x[1]))*1.05,y=v=>(100-v/mx*100).toFixed(1),pt=known.map(([i,v])=>`${i+.5} ${y(v)}`),l=known.at(-1)[0]+.5,f=known[0][0]+.5;
+    const best=wk.reduce((b,x,i)=>x&&!x.op.blocked&&(b<0||x.total>wk[b].total)?i:b,-1);
+    h=`<h3>この先2週間<small>面は${esc(wk[known[0][0]].P[0].nm)}の積雪（最大${Math.round(Math.max(...known.map(x=>x[1])))}cm）、上の数字は日ごとの降雪cm</small></h3><div class="wk"><svg class="ar" viewBox="0 0 16 100" preserveAspectRatio="none" aria-hidden="true"><path d="M${f} 100L${pt.join("L")}L${l} 100Z" fill="#cfe0e9"/><path d="M${pt.join("L")}" fill="none" stroke="#5d8ba1" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>`+
+      wk.map((x,k)=>{const d=dayStart(k);return`<button type="button" data-k="${k}" class="${dayCls(d)}${k===S.day?" on":""}${k>=7?" far":""}" aria-label="${mdw(k)}${x?`、積雪${fmtCM(x.dep)}、降雪${fmtCM(x.dayTotal)}`:""}">${x?wxIcon(x.code,19):""}<em>${x&&x.dayTotal>=.5?Math.round(x.dayTotal):""}</em><span class="dd">${wdOf(d)}<span class="n">${d.getDate()}</span></span></button>`;}).join("")+`</div>`+
+      (best>=0&&best!==S.day?`<button class="btn best" type="button" data-k="${best}">条件がいちばん良さそうな ${mdw(best)} を見る</button>`:"")+`<div class="note">8日目からは外れやすいので目安です。</div>`;
+  }
+  patch($("dC"),h);
+  const q=t=>"https://www.google.com/search?q="+encodeURIComponent(r.name+" "+t),L=(u,t,c)=>`<a href="${u}" target="_blank" rel="noopener"${c?' class="pri"':""}>${t}</a>`,t=S.from?ttOf(r):null;
+  patch($("dA"),`<div class="acts">${L(`https://www.google.com/maps/dir/?api=1&destination=${base[0]},${base[1]}`,"経路",1)}${L(q("営業状況 積雪"),"営業状況")}${L(q("ライブカメラ"),"ライブカメラ")}${L(q("リフト券"),"リフト券")}</div><div class="note">${t&&t.m!=null?`片道${t.ok?"":"約"}${fmtMin(t.m)}${t.km?`・${t.km}km`:""}（渋滞なし）。`:""}地図に載っているリフト${r.n}本${el?`、山麓${el.base[2]}m${el.top[2]-el.base[2]>=80?`〜山頂${el.top[2]}m`:""}`:""}。${e?esc(e.age):""}</div>`);
 }
-function closeDetail(){
-  if(!S.open)return;
-  S.open=null;const generation=++skiSheetGeneration,back=$("detail"),sheet=$("dl");
-  const finish=()=>{if(generation!==skiSheetGeneration)return;back.hidden=true;back.style.pointerEvents="";c3Dispose();};
-  back.style.pointerEvents="none";
-  skiMotion(back,[{backgroundColor:"rgba(0,0,0,.35)"},{backgroundColor:"rgba(0,0,0,0)"}],{duration:220,fill:"forwards"});
-  const a=skiMotion(sheet,[{transform:"translateY(0)"},{transform:"translateY(100%)"}],{duration:270,easing:"cubic-bezier(.4,0,.7,.3)",fill:"forwards"});
-  if(a){a.onfinish=finish;a.oncancel=finish;}else finish();
-}
-$("detail").addEventListener("click",e=>{if(e.target.id==="detail")closeDetail();});
 
 /* ---- 操作 ---- */
-$("days").addEventListener("click",e=>{const b=e.target.closest("[data-k]");if(b) skiSelectDay(+b.dataset.k);});
-$("sorts").addEventListener("click",e=>{const b=e.target.closest("[data-s]");if(!b||S.sort===b.dataset.s)return;S.sort=b.dataset.s;sortChips();render();skiBounce($("sorts").querySelector(".on"));skiListMotion();});
-$("list").addEventListener("click",e=>{const b=e.target.closest(".row");if(b)openDetail(b.dataset.id);});
-$("locBtn").addEventListener("click",locate);
+$("dl").addEventListener("click",e=>{const b=e.target.closest("[data-k]");if(!b)return;const k=+b.dataset.k,j=b.classList.contains("best");selectDay(k);if(j)$("dl").scrollTo({top:0,behavior:motionOK()?"smooth":"auto"});});
+// 横に払うと前日・翌日、見出しを下に引くと閉じる
+{let s=null;const D=$("dl");
+ D.addEventListener("touchstart",e=>{s=null;if(e.touches.length!==1||e.target.closest("#cmap,.hr"))return;const t=e.touches[0];s={x:t.clientX,y:t.clientY,top:!!e.target.closest("#dTop"),d:0};},{passive:true});
+ D.addEventListener("touchmove",e=>{if(!s||!s.top)return;s.d=Math.max(0,e.touches[0].clientY-s.y);D.style.transform=s.d>6?`translateY(${s.d}px)`:"";},{passive:true});
+ const end=e=>{if(!s)return;const t=e.changedTouches[0],dx=t.clientX-s.x,dy=t.clientY-s.y,o=s;s=null;
+   if(o.top&&o.d>6){if(o.d>110&&e.type==="touchend"){closeDetail(o.d);return;}D.style.transform="";motion(D,[{transform:`translateY(${o.d}px)`},{transform:"none"}],{duration:260});return;}
+   if(e.type==="touchend"&&Math.abs(dx)>64&&Math.abs(dx)>Math.abs(dy)*2)selectDay(S.day+(dx<0?1:-1));};
+ D.addEventListener("touchend",end,{passive:true});D.addEventListener("touchcancel",end,{passive:true});}
+$("detail").addEventListener("click",e=>{if(e.target.id==="detail")closeDetail();});
+document.addEventListener("keydown",e=>{
+  if(e.key==="Tab"){const b=!$("cs").hidden?$("cs"):!$("detail").hidden?$("detail"):null;if(b){const f=[...b.querySelectorAll("button:not(:disabled),a[href],input")].filter(x=>x.offsetParent),a=document.activeElement;
+    if(f.length){if(e.shiftKey?a===f[0]:a===f.at(-1)){e.preventDefault();(e.shiftKey?f.at(-1):f[0]).focus();}else if(!b.contains(a)){e.preventDefault();f[0].focus();}}}return;}
+  if(e.key==="Escape"){if(!$("cs").hidden)sheetClose("cs");else if($("cmap")&&$("cmap").classList.contains("full"))c3Full(false);else closeDetail();}
+  else if(S.open&&(e.key==="ArrowLeft"||e.key==="ArrowRight"))selectDay(S.day+(e.key==="ArrowRight"?1:-1));});
+$("days").addEventListener("click",e=>{const b=e.target.closest("[data-k]");if(b)selectDay(+b.dataset.k);});
+function pickOnMap(){if(!$("cs").hidden)sheetClose("cs");setView("m");picking=true;setStatus("");S.pickMsg&&S.pickMsg.remove();
+  const m=S.pickMsg=document.createElement("div");m.textContent="出発地にする場所を押してください";m.style.cssText="position:absolute;z-index:1001;left:16px;right:16px;top:12px;background:#fff;border-radius:8px;padding:12px;text-align:center;font-weight:700;box-shadow:0 2px 10px #13262f33";$("mapv").append(m);
+  motion(m,[{opacity:0,transform:"translateY(-12px)"},{opacity:1,transform:"none"}],{duration:300});}
+const clearPick=()=>{if(S.pickMsg){S.pickMsg.remove();S.pickMsg=null;}picking=false;};
+$("list").addEventListener("click",e=>{
+  const f=e.target.closest("[data-fold]");if(f){S.openSec[f.dataset.fold]=!S.openSec[f.dataset.fold];render(true);return;}
+  const a=e.target.closest("[data-act]");if(a){const k=a.dataset.act;if(k==="more"){S.lim2+=40;render(true);}else if(k==="loc")locate(true);else if(k==="pick")pickOnMap();else openCond();return;}
+  const b=e.target.closest(".row");if(b)openDetail(b.dataset.id);});
+$("view").addEventListener("click",e=>{const b=e.target.closest("[data-v]");if(!b)return;clearPick();setView(b.dataset.v);});
 $("q").addEventListener("input",onQuery);
 $("q").addEventListener("keydown",e=>{if(e.key==="Enter")e.target.blur();});
-$("lim").addEventListener("change",e=>{S.lim=e.target.value;LS.set("skiLim",S.lim);refresh();});
-$("small").addEventListener("change",e=>{S.small=e.target.checked;LS.set("skiSmall",S.small);refresh();});
+$("sort").innerHTML=SORTS.map(([k,t])=>`<option value="${k}">${t}</option>`).join("");$("sort").value=S.sort;
+$("sort").addEventListener("change",e=>{S.sort=e.target.value;S.lim2=20;scrollTo({top:0});render(true);});
+// 条件
+const LIMS=["1.5","2","3","4","5","6","7","8","9"],limTx=v=>v==="1.5"?"1時間半":v+"時間";
+function condDraw(){$("lim").innerHTML=LIMS.map(v=>`<button type="button" data-l="${v}" aria-pressed="${v===String(S.lim)}">${limTx(v)}</button>`).join("");$("small").checked=!!S.small;const n=S.from&&S.db?pickCands().filter(r=>ttOf(r).m<=+S.lim*60).length:0;$("csOk").textContent=n?`${n}か所を見る`:"閉じる";}
+function openCond(){condDraw();sheetOpen("cs");$("csX").focus({preventScroll:true});}
+$("condBtn").onclick=openCond;$("csX").onclick=$("csOk").onclick=()=>sheetClose("cs");$("cs").addEventListener("click",e=>{if(e.target.id==="cs")sheetClose("cs");});
+$("lim").addEventListener("click",e=>{const b=e.target.closest("[data-l]");if(!b)return;S.lim=b.dataset.l;LS.set("skiLim",S.lim);showFrom();refresh();condDraw();});
+$("small").addEventListener("change",e=>{S.small=e.target.checked;LS.set("skiSmall",S.small);refresh();condDraw();});
+$("locBtn").onclick=()=>{locate(true);sheetClose("cs");};$("pickBtn").onclick=pickOnMap;
 const hh=()=>document.documentElement.style.setProperty("--hh",$("hdr").offsetHeight+"px");addEventListener("resize",()=>{hh();if(map)map.invalidateSize();});
 
-$("lim").value=S.lim;$("small").checked=!!S.small;
-dayChips();sortChips();hh();initMap();showFrom();
-function setMapVisible(v){$("map").hidden=!v;$("mapToggle").setAttribute("aria-expanded",String(v));$("mapToggle").textContent=v?"地図を隠す ▴":"地図を表示 ▾";LS.set("skiMapVisible",v);
- if(v){requestAnimationFrame(()=>{map.invalidateSize();fitted="";if(S.q&&S.qList.length){map.fitBounds(L.latLngBounds(S.qList.map(r=>r.c)),{padding:[30,30],maxZoom:11});}else fitMap();});}}
-setMapVisible(LS.get("skiMapVisible",true));
-$("mapToggle").onclick=()=>{setMapVisible($("map").hidden);if(!$("map").hidden)skiMotion($("map"),[{opacity:.2},{opacity:1}],{duration:360});};
-document.addEventListener("pointerup",e=>{const b=e.target.closest(".btn,.dl .acts button,.dl .acts a,.mapbar button,.wk div[data-k]");if(b&&!b.matches("#days [data-k],#sorts [data-s]"))skiBounce(b);},{passive:true});
-Promise.all([loadDb(),loadStatus()]).then(loadWxCache).then(()=>{if(S.from)refresh();locate();}).catch(e=>setStatus("スキー場の一覧が読めません（"+e.message+"）",true));
+S.loading=true;dayChips();hh();showFrom();render();
+Promise.all([loadDb(),loadStatus()]).then(loadWxCache).then(()=>{if(S.from)refresh();if(!LS.get("skiFromFixed",false)||!S.from)locate();}).catch(e=>{S.loading=false;setStatus("スキー場の一覧が読めません（"+e.message+"）",true);});
 setInterval(async()=>{if(!document.hidden&&S.from){await loadStatus();refresh();}},30*60e3);
-</script>
-</body></html>
+// 日付をまたいで開き直した時は、今日からの並びに直す
+let bootDay=dateKey(0);document.addEventListener("visibilitychange",()=>{if(document.hidden||dateKey(0)===bootDay)return;bootDay=dateKey(0);S.day=new Date(Date.now()+9*3600e3).getUTCHours()>=15?1:0;loadStatus().then(()=>S.from?refresh():render()).then(()=>showDay());});
+</script></body></html>
