@@ -242,42 +242,94 @@ header:before{content:"";position:absolute;right:0;top:0;width:127px;height:48px
 @media(min-width:560px){body{background:radial-gradient(ellipse at top,#f8fcff,#d4e8f2)}main{background:var(--bg);box-shadow:0 0 0 1px #c2d9e6}header{border-left:1px solid #c5deeb;border-right:1px solid #c5deeb}}
 @media(max-width:360px){.row{padding:8px 6px;gap:3px 5px}.row .metric b{font-size:17px}.row .metric:last-child b{font-size:11px}.bar .ttl{font-size:15px}.chips .btn{padding:4px 8px}}
 
-/* Snowpack gauges: fill height is the actual model value, not a decoration.
-   Gauge saturation: snowfall 50cm, snow depth 200cm. */
-.gauge{position:relative;isolation:isolate;overflow:hidden}
-.gauge small,.gauge b,.gauge>span{position:relative;z-index:1}
-.gauge .snow-level{display:block;position:absolute;z-index:0;bottom:0;left:0;width:100%;height:var(--level);min-height:0;pointer-events:none;
- background:linear-gradient(180deg,#faffffed 0px,#bce8f9ce 3px,#76c9e83d 100%);border-radius:4px 4px 0 0;
- box-shadow:0 -1px #87cfe3ab;transition:height .25s ease-out}
-.gauge .snow-level[style*="--level:0%"]{visibility:hidden;box-shadow:none}
-.row .metric.gauge:nth-child(2) .snow-level{background:linear-gradient(180deg,#faffffed,#a1e3d8ce 3px,#64c4ac3f);box-shadow:0 -1px #8accc0ad}
-.row .metric.gauge:nth-child(3) .snow-level{background:linear-gradient(180deg,#fffdf5,#f1d995b3 3px,#e3ca8050);box-shadow:0 -1px #d9b45d99}
-.gauge .snow-level.upper{width:50%;left:0;border-radius:4px 0 0 0}.gauge .snow-level.lower{width:50%;left:50%;border-radius:0 4px 0 0;box-shadow:inset 1px 0 #cbb78270,0 -1px #d9b45d99}
-.row .metric.gauge:before,.detail-gauge:before{content:"";position:absolute;z-index:0;top:0;right:0;width:6px;height:100%;pointer-events:none;opacity:.45;background:repeating-linear-gradient(to bottom,transparent 0%,transparent calc(25% - 1px),#81adbd 25%)}
-.row .metric.gauge:after{opacity:.7}
-.detail-gauge .snow-level{background:linear-gradient(#fff,#92d6f1aa 4px,#92d6f164);box-shadow:0 -1px #86c5de}
-#list.list-in .snow-level{animation:fillSnow .22s ease-out both}
-@keyframes fillSnow{from{height:0}to{height:var(--level)}}
-/* Snow scene is visual only. Different resorts may have different weather. */
-.row.forecast-snow{background:radial-gradient(ellipse at 100% 10%,#d8f2ff70,transparent 65%),linear-gradient(140deg,#fff 0%,#fbfeff 60%,#edf8ff)}
-.snow-scene{position:absolute;width:100%;height:100%;inset:0;overflow:hidden;pointer-events:none;z-index:0;opacity:.8}
-.snow-scene i{position:absolute;inset:-35px -10px 0;background-repeat:repeat;background-size:96px 82px;will-change:transform;animation:snowFall 5.2s linear infinite;animation-play-state:paused}
-.snow-scene i:nth-child(1){background-image:radial-gradient(circle at 8px 16px,#6ac5e59c 0 1px,transparent 2px),radial-gradient(circle at 46px 34px,#89d8f29c 0 1.3px,transparent 2.2px),radial-gradient(circle at 76px 64px,#81c6e288 0 1px,transparent 2px);background-size:96px 82px}
-.snow-scene i:nth-child(2){background-image:radial-gradient(circle at 26px 9px,#fff 0 1.5px,transparent 2.8px),radial-gradient(circle at 66px 48px,#8cccdda0 0 1.2px,transparent 2.3px);animation-duration:6.8s;animation-delay:-2.2s;opacity:.65;background-size:120px 96px}
-.snow-scene i:nth-child(3){background-image:radial-gradient(circle at 20px 44px,#9bdae57c 0 1.8px,transparent 2.9px);animation-duration:8.4s;animation-delay:-4.1s;opacity:.6;background-size:82px 82px}
-.row.snow-visible .snow-scene i{animation-play-state:running}
-@keyframes snowFall{from{transform:translate3d(-6px,-40px,0)}to{transform:translate3d(8px,42px,0)}}
-.row>.rk,.row>.nm,.row>.sc,.row>.ln{position:relative;z-index:1}
-.row>.rk{grid-row:1/3}
-@media (prefers-reduced-motion:reduce){.snow-scene i{will-change:auto!important}}
+/* Bright, readable status UI. The animated snow cross-section belongs to the detail sheet ONLY. */
+body{background:linear-gradient(150deg,#f3fbff,#e2f1fa)}
+header{border-bottom:1px solid #a9cfe3;box-shadow:0 2px #e7d4a7,0 5px 10px #6099b21b}
+.bar .ttl{color:#205686;font-size:19px;font-weight:900;text-shadow:none}
+.chips .btn{border-radius:16px;padding:5px 11px;font-size:13px;min-height:35px}
+.btn.on{background:linear-gradient(180deg,#8ce7f4 0%,#47b7dd 35%,#2690c9 40%,#2374ba 100%);border-color:#2588bd;box-shadow:inset 0 1px #e9fcffbf,0 2px #216ba7}
+.row{border-radius:14px;padding:11px 10px;margin-bottom:9px;border-color:#afd0e4;box-shadow:inset 0 1px #fff,0 3px #c3dce8}
+.row.top3{border-color:#d7c48e}
+.row .metrics{gap:4px}
+.row .metric{border:1px solid #d5e7ef;background:#edf7ff;box-shadow:none;border-radius:8px;padding:5px 7px 6px}
+.row .metric:after{display:none}
+.row .metric:nth-child(2){background:#eaf9f5;border-color:#cce6df}
+.row .metric:nth-child(3){background:#fff8e5;border-color:#ecdcb1}
+.row .metric b{font-size:22px;text-shadow:none;line-height:1.2}
+.row .metric:last-child b{font-size:13px}
+.row .nm{font-size:15px}
+.row .sc{border-radius:8px;border-color:#d2e6f0;background:#e9f5ff;font-size:20px}
+.row .wxline{font-size:11px;border-top:1px solid #dbeaf1}
+.dl{--rulerWidth:43px;--sheetHeight:94dvh;isolation:isolate;position:relative;padding:14px calc(var(--rulerWidth) + 10px) max(14px,env(safe-area-inset-bottom)) 11px;max-height:var(--sheetHeight);background:linear-gradient(#eaf7fc,#f7fcff);overflow-y:auto;border-top:3px solid #77c9eb;border-left:1px solid #b9d8ea;border-right:1px solid #b9d8ea;box-shadow:0 -4px #e3cca0,0 -10px 25px #32617c49}
+.detail-scene{position:sticky;top:14px;height:0;z-index:0;pointer-events:none;isolation:isolate}
+.landscape{position:absolute;top:-14px;left:-11px;width:calc(100% + var(--rulerWidth) + 21px);height:calc(var(--sheetHeight) - 6px);overflow:hidden;background:linear-gradient(180deg,#d6eefb,#f5fbff 62%,#e5f6ff);border-radius:12px 12px 0 0}
+.sky-glow{position:absolute;inset:0;background:radial-gradient(ellipse at 18% 8%,#fff9e5a0,transparent 45%);opacity:.5}
+.landscape .mountain-range{position:absolute;bottom:0;left:0;width:100%;height:75%;background:linear-gradient(135deg,#d0e9f8,#a5d1e8 40%,#fff 64%,#d0e7f7);clip-path:polygon(0 42%,22% 7%,40% 39%,58% 0,100% 42%,100% 100%,0 100%);opacity:.55}
+.landscape .far-hills{position:absolute;bottom:0;left:0;width:100%;height:46%;background:linear-gradient(135deg,#bbdfef,#e2f4fb);clip-path:polygon(0 15%,23% 38%,48% 10%,76% 37%,100% 11%,100% 100%,0 100%);opacity:.4}
+.measure-space{position:absolute;inset:20px 0 30px;z-index:1}
+.snow-cover{height:0;position:absolute;bottom:0;width:100%;background:linear-gradient(180deg,#fff 0%,#f4fcff 16%,#d6f0fb 58%,#c0e3f2 100%);border-top:2px solid #b6e4fa;transition:height .55s cubic-bezier(.17,.77,.22,1);box-shadow:0 -5px 22px #f9ffffc9}
+.snow-cover .snow-surface{position:absolute;height:13px;left:0;right:0;top:-11px;background:#fff;clip-path:polygon(0 75%,10% 56%,20% 72%,30% 40%,41% 68%,56% 48%,67% 68%,79% 52%,90% 72%,100% 48%,100% 100%,0 100%);opacity:.96}
+.detail-scene[data-has-depth="false"] .snow-cover{display:none}.detail-scene[data-has-depth="true"] .snow-cover[style*="height: 0%"]{box-shadow:none;border:none}.detail-scene[data-has-depth="true"] .snow-cover[style*="height: 0%"] .snow-surface{display:none}
+.snow-ruler{position:absolute;right:0;top:0;bottom:0;width:var(--rulerWidth);background:linear-gradient(90deg,#ffffff20,#ffffffe0);border-left:1px solid #91c0d9;box-shadow:-2px 0 7px #6cabc119}
+.snow-ruler .unit{position:absolute;right:8px;top:-10px;border-radius:8px;background:#fff;color:#366b91;border:1px solid #aacfe0;font-size:10px;padding:1px 5px;font-weight:800}
+.ruler-ticks{position:absolute;inset:0 0 0 0}
+.ruler-tick{position:absolute;width:100%;display:flex;gap:2px;align-items:center;transform:translateY(50%);font-size:10px;color:#325e7c;line-height:1;justify-content:flex-start;height:1px}
+.ruler-tick i{height:1px;width:9px;background:#84b4cb;display:block}
+.ruler-tick.major i{width:14px;height:2px;background:#4f8aab}
+.ruler-tick b{font-size:10px;color:#2b5a7b;text-shadow:0 1px #fff}
+.ruler-level{position:absolute;left:0;right:0;height:3px;background:#138bc1;transition:bottom .55s cubic-bezier(.17,.77,.22,1);z-index:3;box-shadow:0 1px #dff7ff}
+.ruler-level[hidden]{display:none}
+.ruler-level span{position:absolute;right:2px;bottom:5px;background:linear-gradient(#60cae9,#147bae);border:1px solid #fff;border-radius:5px;padding:3px 3px;white-space:nowrap;color:#fff;text-shadow:0 1px #28678a;font-size:10px;line-height:1.1;font-weight:900;box-shadow:0 2px 3px #639fb65a}
+.landscape .weather-particles{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:2}
+.landscape .weather-particles i{position:absolute;inset:-100px -20px -20px;opacity:0;animation-play-state:paused}
+.detail-scene[data-weather="snow"] .weather-particles i{opacity:.7;background:radial-gradient(circle at 14px 28px,#fff 0 2.1px,transparent 3.3px),radial-gradient(circle at 49px 7px,#fff 0 1.5px,transparent 2.6px),radial-gradient(circle at 81px 60px,#70bddb8c 0 1.5px,transparent 2.5px);background-size:110px 100px;animation:sceneSnow 6s linear infinite}
+.detail-scene[data-weather="snow"] .weather-particles i:nth-child(2){opacity:.5;background-size:140px 130px;animation-duration:8s;animation-delay:-3s;transform:scale(1.06)}
+.detail-scene[data-weather="snow"] .weather-particles i:nth-child(3){opacity:.5;background-size:80px 85px;animation-duration:4.2s;animation-delay:-1.5s}
+@keyframes sceneSnow{from{transform:translate3d(-7px,-32px,0)}to{transform:translate3d(13px,68px,0)}}
+.detail-scene[data-weather="rain"] .landscape{background:linear-gradient(#c6dbe9,#f2f7fa 68%,#e3f0f7)}
+.detail-scene[data-weather="rain"] .weather-particles i{opacity:.45;background:repeating-linear-gradient(102deg,transparent 0 22px,#76a5d080 23px 24px,transparent 25px 46px);mask-image:repeating-linear-gradient(to bottom,black 0 12px,transparent 13px 45px);animation:sceneRain 1.6s linear infinite}
+.detail-scene[data-weather="rain"] .weather-particles i:nth-child(2){animation-duration:2s;animation-delay:-.7s;opacity:.24}
+@keyframes sceneRain{from{transform:translate3d(0,-45px,0)}to{transform:translate3d(-18px,45px,0)}}
+.detail-scene[data-weather="sun"] .sky-glow{opacity:1;background:radial-gradient(circle at 18% 15%,#fffbd8 0%,#fff1a8 5%,#fff6ce8c 10%,transparent 31%);animation:sunGlow 5s ease-in-out infinite alternate}
+@keyframes sunGlow{from{opacity:.7}to{opacity:1}}
+.wx-clouds{position:absolute;inset:0;opacity:0;pointer-events:none}
+.wx-clouds i{position:absolute;width:160px;height:26px;left:-85px;top:19%;border-radius:45px;background:#ffffff8f;box-shadow:36px -12px #ffffff73,66px 4px #ffffff52;animation:cloudDrift 24s linear infinite}
+.wx-clouds i:nth-child(2){top:31%;left:-110px;animation-delay:-11s;animation-duration:32s}
+.detail-scene[data-weather="cloud"] .wx-clouds{opacity:.8}
+@keyframes cloudDrift{from{transform:translateX(-70px)}to{transform:translateX(570px)}}
+/* Foreground data remains legible even as snow reaches the top. */
+#dA,#dB,#dC,#courseHead,#cmap,#cname,.cleg{position:relative;z-index:1}
+.dl h2{font-size:18px;color:#163e63;line-height:1.35;min-height:42px}
+.dl h2 span{word-break:break-word}
+.dl h2 .close{width:35px;height:35px;flex-shrink:0;background:linear-gradient(#fff,#e5f2fa);border-radius:10px}
+#dA>.mut{color:#3b607b;background:#ffffff8c;padding:2px 4px;border-radius:4px}
+.scene-summary{padding:8px 10px 10px;margin:9px 0 10px;position:relative;min-height:157px;color:#214868;background:linear-gradient(150deg,#ffffffee,#e7f6fecc);border:1px solid #b8d6e9;border-radius:12px;box-shadow:inset 0 1px #fff,0 3px #c6dfeb70,0 7px 18px #9bb7c524;text-align:center;backdrop-filter:blur(2px)}
+.scene-summary:before{content:"";position:absolute;height:3px;border-radius:3px;top:0;left:12px;right:12px;background:linear-gradient(90deg,transparent,#ddbd71,transparent)}
+.scene-date{display:grid;grid-template-columns:36px 1fr 36px;align-items:center;gap:4px;margin-bottom:8px}
+.scene-date .btn{font-size:25px;line-height:1.05;padding:1px 8px;color:#2479a2;min-height:31px;border-radius:8px}
+.scene-date .btn:disabled{opacity:.35}
+.scene-date strong{font-size:17px;color:#215985;letter-spacing:.025em}
+.scene-depth-label{display:flex;align-items:center;justify-content:center;gap:8px;color:#4b6d85;font-size:11px;font-weight:800}
+.scene-weather{color:#176f9b;display:inline-flex;align-items:center;gap:3px}
+.scene-depth-value{color:#187eb9;font-size:51px;font-weight:900;line-height:1.13;font-variant-numeric:tabular-nums;letter-spacing:-.055em;text-shadow:0 2px #fff,0 3px 2px #80b4d625}
+.scene-depth-value small{font-size:19px;font-weight:800;letter-spacing:0}
+.scene-point{display:flex;justify-content:center;gap:6px;margin-top:4px}
+.scene-point .btn{font-size:11px;border-radius:11px;min-height:29px;padding:4px 10px}
+.scene-point span{font-size:12px;color:#3b6482}
+.dl .opbox{background:#fffffff0}
+.dl .acts{gap:5px;margin:7px 0}
+.dl .acts a{min-height:32px;padding:6px 10px;border-radius:9px;font-size:11px}
+#dB,#dC{background:#ffffffde;border:1px solid #bfd9e9;border-radius:12px;margin-top:9px;padding:6px 8px 9px;box-shadow:0 2px #d0e3ee78}
+.dl h3{font-size:13px;background:none;border-left:3px solid #64b7db;margin:8px 0;padding:2px 0 2px 6px}
+.snow-grid{grid-template-columns:.85fr 1fr 1fr 1fr;gap:4px}
+.snow-grid b{font-size:14px;padding:7px 1px;border:1px solid #c7e0ec;background:#ecf8ff;color:#1b71ac;border-radius:7px;box-shadow:none}
+.snow-grid .point{border:0;background:none;color:#335b75;font-size:11px}
+.snow-grid small{font-size:10px}
+.note{font-size:10px}
+.wk{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:360px){.dl{--rulerWidth:38px;padding-left:8px;padding-right:calc(var(--rulerWidth) + 7px)}.landscape{left:-8px;width:calc(100% + var(--rulerWidth) + 15px)}.scene-depth-value{font-size:44px}.scene-date strong{font-size:15px}.snow-grid b{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.weather-particles i,.wx-clouds i,.sky-glow{animation:none!important}.snow-cover,.ruler-level{transition:none!important}}
 
-.row.forecast-sun{background:radial-gradient(ellipse at 100% 3%,#fff3c687,transparent 63%),linear-gradient(140deg,#fff,#fbfeff 60%,#eef8fc)}
-.row.forecast-rain{background:linear-gradient(145deg,#f6faff,#e5edf8)}
-.rain-scene{position:absolute;inset:0;overflow:hidden;pointer-events:none;opacity:.4;z-index:0}
-.rain-scene i{position:absolute;inset:-35px -10px -25px;background:repeating-linear-gradient(102deg,transparent 0 18px,#739ccc40 19px 20px,transparent 21px 37px);animation:rainFall 1.9s linear infinite;animation-play-state:paused;mask-image:repeating-linear-gradient(to bottom,black 0 8px,transparent 9px 30px)}
-.rain-scene i:nth-child(2){animation-duration:2.4s;animation-delay:-1s;opacity:.65}
-.row.snow-visible .rain-scene i{animation-play-state:running}
-@keyframes rainFall{from{transform:translate3d(-5px,-30px,0)}to{transform:translate3d(-20px,30px,0)}}
 /* Responsive motion, only on deliberate navigation (not background forecast refreshes). */
 @keyframes panelEnter{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
 @keyframes cardEnter{from{opacity:.2;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
@@ -639,31 +691,17 @@ function initMap(){
 let fitted="";
 function fitMap(){if(S.q||$("map").hidden)return;const k=S.from+"|"+S.lim;if(fitted===k||!S.cands.length)return;fitted=k;
   const b=L.latLngBounds([S.from,...S.cands.map(r=>r.c)]);map.fitBounds(b,{padding:[20,20]});}
-// Visual snow gauges use identical scales across resorts; amounts remain numeric.
-const snowFill=(value,max)=>Number.isFinite(value)?Math.min(100,Math.max(0,value/max*100)):0;
-function snowLevel(value,max,cls=""){return Number.isFinite(value)?`<i class="snow-level ${cls}" aria-hidden="true" style="--level:${snowFill(value,max)}%"></i>`:"";}
-function hasSnowForecast(e){return Number.isFinite(e.dayTotal)&&e.dayTotal>=0.5 || e.snowH>0;}
-function sceneType(e){return hasSnowForecast(e)?"snow":e.rain>0?"rain":e.sun>=4?"sun":"cloud";}
-function snowScene(e){const scene=sceneType(e);return scene==="snow"?'<span class="snow-scene" aria-hidden="true"><i></i><i></i><i></i></span>':scene==="rain"?'<span class="rain-scene" aria-hidden="true"><i></i><i></i></span>':"";}
 function rowHtml(e,i){
  const lbl=S.q?"total":S.sort;
  const sc=e.op.blocked?"—":lbl==="near"?fmtMin(e.tt.m):`${Math.round(e.total*10)/10}<small>点</small>`;
  const qs=e.qs[0],quality=qs.every(q=>q?.k===qs[0]?.k)?qChip(qs[0]):qs.map(qChip).join("");
  const depth=e.P.length>1?"上"+fmtCM(e.dep)+" / 下"+fmtCM(e.depB):fmtCM(e.depB);
- return `<div class="row${i<3&&!S.q&&!e.op.blocked?" top3":""} forecast-${sceneType(e)}" data-id="${esc(e.r.id)}">${snowScene(e)}<span class="rk">${i+1}</span>`+
+ return `<div class="row${i<3&&!S.q&&!e.op.blocked?" top3":""}" data-id="${esc(e.r.id)}"><span class="rk">${i+1}</span>`+
  `<span class="nm">${esc(e.r.name)}<small>${S.from?(e.tt.ok?"":"約")+fmtMin(e.tt.m):""}</small></span><span class="sc">${sc}</span>`+
  `<div class="ln"><div class="opline">${badge(e.op)}<span class="qs">${quality}</span></div>`+
- `<div class="metrics"><div class="metric gauge" title="日降雪ゲージ：50cmで満タン">${snowLevel(e.dayTotal,50)}<small>日降雪</small><b>${fmtCM(e.dayTotal)}</b></div><div class="metric gauge" title="朝までの24時間降雪：50cmで満タン">${snowLevel(e.nw,50)}<small>朝まで</small><b>${fmtCM(e.nw)}</b></div><div class="metric gauge" title="山頂・山麓積雪：200cmで満タン">${e.P.length>1?snowLevel(e.dep,200,"upper")+snowLevel(e.depB,200,"lower"):snowLevel(e.depB,200)}<small>8時予想積雪</small><b>${depth}</b></div></div>`+
+ `<div class="metrics"><div class="metric"><small>日降雪</small><b>${fmtCM(e.dayTotal)}</b></div><div class="metric"><small>朝まで</small><b>${fmtCM(e.nw)}</b></div><div class="metric"><small>8時予想積雪</small><b>${depth}</b></div></div>`+
  `<div class="wxline"><span>${wxIcon(e.code)}<b>${e.tmin}〜${e.tmax}°</b>${e.rain?' <span class="warn">雨</span>':""}</span>`+
  `<span class="${e.g>=15?"warn":""}">風${e.wm}m / 瞬${e.g}m</span>${e.road?`<span class="${e.road==="冷え込み"?"":"warn"}">${e.road}</span>`:""}<span class="wxage">${esc(e.age)}</span></div></div></div>`;
-}
-let snowObserver=null;
-function observeSnow(){
- if(snowObserver)snowObserver.disconnect();
- const cards=document.querySelectorAll("#list .forecast-snow,#list .forecast-rain");
- if(!("IntersectionObserver" in window)){return;}
- snowObserver=new IntersectionObserver(entries=>{entries.forEach(entry=>entry.target.classList.toggle("snow-visible",entry.isIntersecting));});
- cards.forEach(card=>snowObserver.observe(card));
 }
 function drawMarks(items){
   mks.forEach(m=>m.remove());mks=[];
@@ -676,7 +714,7 @@ function renderSearch(){
   list.innerHTML=L2.map((r,i)=>{const e=evalDay(r,S.day);if(e)return rowHtml(e,i);
     return`<div class="row" data-id="${esc(r.id)}"><span class="rk">${i+1}</span><span class="nm">${esc(r.name)}<small>${S.from?"約"+fmtMin(r.est):""}</small></span><span class="sc"></span><span class="ln mut">${badge(opInfo(r,S.day))} 地図登録リフト${r.n}本・予報未取得</span></div>`;}).join("")||
     `<div class="mut" style="padding:8px 10px">「${esc(S.q)}」に合うスキー場がありません</div>`;
-  observeSnow();drawMarks(L2);
+  drawMarks(L2);
   if(S.open)drawDetail();
 }
 function render(){
@@ -689,7 +727,7 @@ function render(){
   S.ev=ev;
   list.innerHTML=ev.map((e,i)=>rowHtml(e,i)).join("")||
     (S.cands.length&&!Object.keys(S.W).length?"":`<div class="mut" style="padding:8px 10px">予報未取得</div>`);
-  observeSnow();drawMarks(ev.map(e=>e.r));
+  drawMarks(ev.map(e=>e.r));
   if(S.open)drawDetail();
 }
 function dayChips(){
@@ -702,9 +740,55 @@ function dayChips(){
 function sortChips(){$("sorts").innerHTML=SORTS.map(([k,t])=>`<button class="btn${k===S.sort?" on":""}" data-s="${k}">${t}</button>`).join("");}
 
 /* ---- 詳細 ---- */
-function openDetail(id){S.open=id;$("detail").classList.remove("closing");$("detail").hidden=false;
+// The selected resort's detail background is a snow-depth cross section.
+const snowBackdropHTML=`<div id="detailScene" class="detail-scene" aria-hidden="true"><div class="landscape">
+  <div class="sky-glow"></div><div class="mountain-range"></div><div class="far-hills"></div>
+  <div class="wx-clouds"><i></i><i></i></div>
+  <div class="weather-particles"><i></i><i></i><i></i></div>
+  <div class="measure-space"><div id="snowCover" class="snow-cover"><div class="snow-surface"></div></div>
+  <div class="snow-ruler" id="snowRuler"><div id="rulerTicks" class="ruler-ticks"></div><div id="rulerLevel" class="ruler-level"><span></span></div></div></div>
+</div></div>`;
+function sceneWeather(e){
+ if(!e)return "unknown";
+ const wx=WXC(e.code);
+ if(e.snowH>0||wx?.[0]==="snow")return "snow";
+ if(e.rain>0||["rain","driz","shower","thun"].includes(wx?.[0]))return "rain";
+ if(e.sun>=4||wx?.[0]==="sun")return "sun";
+ return "cloud";
+}
+function scenePoint(e){return e?.P.length>1&&S.scenePoint!=="base"?0:(e?.P.length||1)-1;}
+function sceneData(e){
+ const j=scenePoint(e),p=e?.P[j],depth=e?.snow[j]?.depth;
+ const valid=Number.isFinite(depth)&&depth>=0;
+ const maxDepth=Math.max(200,...(e?.snow||[]).map(x=>Number.isFinite(x.depth)?Math.ceil(x.depth/100)*100:0));
+ return {j,p,depth:valid?depth:null,maxDepth,weather:sceneWeather(e)};
+}
+function refreshScene(e){
+ const scene=$("detailScene");if(!scene)return;
+ const d=sceneData(e),level=d.depth===null?0:Math.max(0,Math.min(100,100*d.depth/d.maxDepth));
+ scene.dataset.weather=d.weather;scene.dataset.hasDepth=String(d.depth!==null);
+ const ticks=$("rulerTicks");
+ if(ticks.dataset.max!==String(d.maxDepth)){
+   ticks.dataset.max=String(d.maxDepth);
+   ticks.innerHTML=Array.from({length:21},(_,i)=>`<div class="ruler-tick${i%5===0?" major":""}" style="bottom:${i*5}%"><i></i>${i%5===0?`<b>${Math.round(i*d.maxDepth/20)}</b>`:""}</div>`).join("");
+ }
+ const cover=$("snowCover"),marker=$("rulerLevel");cover.style.height=level+"%";marker.style.bottom=level+"%";
+ marker.hidden=d.depth===null;marker.querySelector("span").textContent=d.depth===null?"":Math.round(d.depth)+" cm";
+}
+function sceneSummary(e){
+ const d=sceneData(e),wxName={snow:"雪",rain:"雨",sun:"晴れ",cloud:"曇り",unknown:"天気未取得"}[d.weather];
+ return `<div class="scene-summary"><div class="scene-date"><button class="btn scene-prev" aria-label="前の日" ${S.day===0?"disabled":""}>‹</button><strong>${fmtDate(dateKey(S.day))} (${"日月火水木金土"[dayStart(S.day).getDay()]})</strong><button class="btn scene-next" aria-label="次の日" ${S.day===NDAY-1?"disabled":""}>›</button></div>
+  <div class="scene-depth-label">8時 予想積雪 <span class="scene-weather">${e?wxIcon(e.code,18):""}${wxName}</span></div>
+  <div class="scene-depth-value">${d.depth===null?"未取得":`${Math.round(d.depth)}<small> cm</small>`}</div>
+  <div class="scene-point">${e?.P.length>1?`<button data-scene-point="top" class="btn${d.j===0?" on":""}">山頂 ${e.P[0].e}m</button><button data-scene-point="base" class="btn${d.j!==0?" on":""}">山麓 ${e.P.at(-1).e}m</button>`:`<span>${d.p?esc(d.p.nm)+" "+d.p.e+"m":""}</span>`}</div>
+ </div>`;
+}
+function changeSceneDate(step){
+ S.day=Math.max(0,Math.min(NDAY-1,S.day+step));dayChips();render();listMotion();
+}
+function openDetail(id){S.scenePoint="top";S.open=id;$("detail").classList.remove("closing");$("detail").hidden=false;
   const r=S.cands.find(x=>x.id===id)||S.db.find(x=>x.id===id);
-  $("dl").innerHTML=`<div id="dA"></div><div id="dB"></div><h3 id="courseHead">コースマップ</h3><div id="cmap"></div><div class="cleg"><span><i style="background:${PC.g}"></i>初級</span><span><i style="background:${PC.r}"></i>中級</span><span><i style="background:${PC.b}"></i>上級</span><span><i style="background:${PC.f}"></i>非圧雪</span><span><i class="lift"></i>リフト</span><span><b style="display:inline-block;width:14px;height:14px;line-height:14px;text-align:center;border-radius:3px;background:#1a73e8;color:#fff;font-size:10px">P</b> 駐車場</span><span><b style="display:inline-block;width:14px;height:14px;border-radius:3px;background:#e8710a;vertical-align:-2px"></b> センターハウス</span><button class="btn" id="cBig">拡大</button>`+
+  $("dl").innerHTML=snowBackdropHTML+`<div id="dA"></div><div id="dB"></div><h3 id="courseHead">コースマップ</h3><div id="cmap"></div><div class="cleg"><span><i style="background:${PC.g}"></i>初級</span><span><i style="background:${PC.r}"></i>中級</span><span><i style="background:${PC.b}"></i>上級</span><span><i style="background:${PC.f}"></i>非圧雪</span><span><i class="lift"></i>リフト</span><span><b style="display:inline-block;width:14px;height:14px;line-height:14px;text-align:center;border-radius:3px;background:#1a73e8;color:#fff;font-size:10px">P</b> 駐車場</span><span><b style="display:inline-block;width:14px;height:14px;border-radius:3px;background:#e8710a;vertical-align:-2px"></b> センターハウス</span><button class="btn" id="cBig">拡大</button>`+
     `<a href="https://www.google.com/search?tbm=isch&q=${encodeURIComponent(r.name)}+%E3%82%B3%E3%83%BC%E3%82%B9%E3%83%9E%E3%83%83%E3%83%97" target="_blank" rel="noopener" style="margin-left:auto">公式のコースマップ</a></div><div id="cname"></div><div id="dC"></div>`;
   S.cbig=false;$("cBig").onclick=()=>{if(S.c3){c3Full(true);return;}S.cbig=!S.cbig;$("cBig").textContent=S.cbig?"戻す":"拡大";drawCourse2D(r);};
   $("dl").scrollTop=0;drawDetail();drawCourse(r);}
@@ -947,18 +1031,24 @@ function drawDetail(){
   let h=`<h2><span>${esc(r.name)}</span><button class="close" id="dClose" aria-label="閉じる">✕</button></h2>`;
   h+=`<div class="mut" style="font-size:12px">${d.getMonth()+1}/${d.getDate()}(${wd})・地図登録リフト${r.n}本${el?`・山麓${el.base[2]}m${el.top[2]-el.base[2]>=80?`／山頂${el.top[2]}m`:""}`:""}${e?`・${e.tt.ok?"":"約"}${fmtMin(e.tt.m)}${e.tt.km?`（${e.tt.km}km）`:""}`:""}</div>`;
   const q=encodeURIComponent(r.name);
+  h+=sceneSummary(e);
   h+=operationDetail(opInfo(r,S.day));
   h+=`<div class="acts"><a href="https://www.google.com/search?q=${q}+%E5%96%B6%E6%A5%AD%E7%8A%B6%E6%B3%81+%E7%A9%8D%E9%9B%AA" target="_blank" rel="noopener">営業状況・積雪</a>`+
     `<a href="https://www.google.com/search?q=${q}+%E3%83%A9%E3%82%A4%E3%83%96%E3%82%AB%E3%83%A1%E3%83%A9" target="_blank" rel="noopener">ライブカメラ</a>`+
     `<a href="https://www.google.com/search?q=${q}+%E3%83%AA%E3%83%95%E3%83%88%E5%88%B8" target="_blank" rel="noopener">リフト券</a>`+
     `<a href="https://www.google.com/maps/dir/?api=1&destination=${base[0]},${base[1]}" target="_blank" rel="noopener">経路</a><a href="#courseHead" class="jumpMap">コースマップ</a></div>`;
   $("dA").innerHTML=h;h="";
+  refreshScene(e);
+  $("dA").querySelector(".scene-prev").onclick=()=>changeSceneDate(-1);
+  $("dA").querySelector(".scene-next").onclick=()=>changeSceneDate(1);
+  $("dA").querySelectorAll("[data-scene-point]").forEach(b=>b.onclick=()=>{S.scenePoint=b.dataset.scenePoint;drawDetail();});
+
   if(e){
     h+=`<h3>積雪・降雪予報</h3><div class="wxage">${esc(e.age)}・JST</div>`+
       `<div class="snow-grid"><span></span><small>8時積雪</small><small>朝まで24h</small><small>日降雪</small>`+
-      e.P.map((p,j)=>`<b class="point">${p.nm}<br><small>${p.e}m</small></b><b class="gauge detail-gauge" title="積雪200cmで満タン">${snowLevel(e.snow[j].depth,200)}<span>${fmtCM(e.snow[j].depth)}</span></b><b class="gauge detail-gauge" title="降雪50cmで満タン">${snowLevel(e.snow[j].morning,50)}<span>${fmtCM(e.snow[j].morning)}</span></b><b class="gauge detail-gauge" title="降雪50cmで満タン">${snowLevel(e.snow[j].day,50)}<span>${fmtCM(e.snow[j].day)}</span></b>`).join("")+`</div>`+
+      e.P.map((p,j)=>`<b class="point">${p.nm}<br><small>${p.e}m</small></b><b>${fmtCM(e.snow[j].depth)}</b><b>${fmtCM(e.snow[j].morning)}</b><b>${fmtCM(e.snow[j].day)}</b>`).join("")+`</div>`+
       e.P.map((p,j)=>`<div class="qual-row"><strong>${p.nm} 雪質</strong>`+e.qs[j].map((q,i)=>`<span>${["朝","昼","午後"][i]} ${qChip(q)}</span>`).join("")+`</div>`).join("")+
-      `<div class="note">朝まで＝前日8時〜当日8時 / 日降雪＝0〜24時<br>人工雪・圧雪は未反映 / ゲージ上限：降雪50cm・積雪200cm</div>`;
+      `<div class="note">朝まで＝前日8時〜当日8時 / 日降雪＝0〜24時<br>人工雪・圧雪は未反映</div>`;
     const warn=[];
     if(e.rain)warn.push(`雨（${e.rain}時間）`);if(e.fog)warn.push("霧・視界不良");if(e.road==="雪道")warn.push("山麓：雪道・冬装備");else if(e.road==="凍結注意")warn.push("山麓：路面凍結注意");
     if(warn.length)h+=`<div class="warn" style="font-size:12px;margin-top:6px">`+warn.map(esc).join("<br>")+`</div>`;
