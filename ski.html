@@ -150,11 +150,109 @@ header{padding-bottom:8px;box-shadow:0 2px 12px #172b420c}
 .snow-grid .point{text-align:left;background:none;color:var(--fg);font-size:12px;line-height:1.4}
 .qual-row{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;margin-top:6px;font-size:10px;color:var(--mut)}
 @media(max-width:360px){.row{padding:8px 6px;gap:3px 5px}.row .metric{padding:4px}.row .metric b{font-size:13px}.row .metric:last-child b{font-size:11px}.opts{gap:5px}.bar .ttl{font-size:14px}.from span{max-width:80px}}
+
+/* KAWASAKI SEARCH / winter HUD. Original interface; no game assets. */
+:root{--bg:#101b2d;--card:#182b43;--fg:#edf6ff;--mut:#9bb3c7;--line:#33526d;--acc:#4bdff0;--warn:#ffac94;--sky:#5de6fa;--gold:#f0ce82}
+html{color-scheme:dark}
+body{background:radial-gradient(ellipse at 80% 0,#1a4058 0,transparent 48%),#0d1829}
+header{background:linear-gradient(145deg,#10243b,#122e46 65%,#153951);border-bottom:2px solid #55d4e8;box-shadow:0 2px 14px #46c3e529;position:sticky}
+.bar{min-height:38px;position:relative;padding:0 2px}
+.bar .ttl{font-size:18px;font-weight:900;letter-spacing:.025em;color:#f2fbff;text-shadow:0 0 8px #71e1ff55;position:relative;padding-left:12px}
+.bar .ttl:before{content:"";position:absolute;left:-1px;top:5px;width:5px;height:15px;background:linear-gradient(#a7f5ff,#27a7d5);transform:skew(-12deg);box-shadow:0 0 9px #57d6e4}
+.from span{color:#92c6df}#locBtn{font-size:12px}
+.btn{position:relative;min-height:32px;border-radius:7px;background:linear-gradient(180deg,#25455e,#1a344d);border:1px solid #466b86;color:#d7e8f7;box-shadow:0 2px 0 #101d30;transition:transform .12s,filter .12s,background .18s,border-color .18s}
+.btn.on{background:linear-gradient(165deg,#88f3fa,#2dc1e4 78%);border-color:#aaf6ff;color:#062d45;text-shadow:0 1px #e9ffff;box-shadow:0 2px 0 #18799d,0 0 10px #2cd2e849}
+.chips .btn{min-height:34px;padding:4px 11px;font-size:12px;font-weight:700}
+.btn .sat{color:#81dbff}.btn .hol{color:#ff9c9c}.btn.on .sat,.btn.on .hol{color:#184869}
+.opts{color:#b7d4e4;font-weight:600}
+.opts select{border:1px solid #426984;background:#1a324b;color:#f0f8ff;border-radius:5px}
+.opts input[type=checkbox]{accent-color:#57d8e7}
+.srch input{border:1px solid #527e99;border-radius:7px;background:#0e2238;color:#f0f8ff;box-shadow:inset 0 0 7px #4acef31a}
+.srch input::placeholder{color:#92adbf}
+.srch input:focus{background:#102943;border-color:#7deaf5;box-shadow:0 0 8px #61d4f43b}
+.mapbar{border-bottom:1px solid #355976;background:#132a43;color:#b8d8ea;letter-spacing:.03em;min-height:38px}
+.mapbar span{font-weight:700}.mapbar button{color:#83e6f3;transition:filter .14s,transform .14s}
+#map{height:clamp(125px,17dvh,190px);border-bottom:2px solid #3ba0bd;color:#172b42}
+#map[hidden]{display:none}#map:not([hidden]){animation:panelEnter .22s ease-out both}
+#status{background:#102337;color:#92c9df;font-size:11px;letter-spacing:.025em}
+#status.err{color:#ffc49e}
+#list{padding:10px 10px max(14px,env(safe-area-inset-bottom))}
+.row{position:relative;border:1px solid #426b8b;border-left:3px solid #60d4e7;border-radius:9px;background:linear-gradient(122deg,#203e58,#172b43 70%);box-shadow:0 4px 10px #02091667,inset 0 1px 0 #a8e4ff18;margin-bottom:11px;padding:10px 11px;grid-template-columns:26px minmax(0,1fr) auto;gap:5px 8px;align-items:start;overflow:hidden;transition:border-color .15s,filter .14s,transform .14s}
+.row:before{content:"";position:absolute;left:0;top:0;right:0;height:2px;background:linear-gradient(90deg,#8be6f0 0%,#4793ae 18%,transparent 75%);pointer-events:none}
+.row:after{content:"";position:absolute;right:0;bottom:0;width:22px;height:3px;background:#60d4e7;clip-path:polygon(18% 0,100% 0,100% 100%,0 100%);pointer-events:none}
+.row:active{background:linear-gradient(122deg,#284e65,#1d3855);transform:scale(.987);filter:brightness(1.10)}
+.row .rk{color:#d1e7f6;font-weight:800;font-size:14px;background:#284760;border:1px solid #598097;border-radius:5px;width:26px;height:27px;line-height:25px;box-shadow:inset 0 1px #aef4ff20}
+.row.top3{border-left-color:#e8c577}
+.row.top3 .rk{background:linear-gradient(155deg,#fff1b0,#cf9d4f);color:#3c2815;border-color:#fff0a6;font-size:14px;border-radius:5px;width:26px;height:27px;line-height:25px;box-shadow:0 0 7px #f4be5e49}
+.row .nm{color:#f0f8ff;font-size:15px;font-weight:800;line-height:1.32}
+.row .nm small{color:#9dbdd1;font-size:11px}
+.row .sc{position:relative;display:flex;gap:1px;align-items:baseline;border:1px solid #5987a0;border-radius:6px;padding:3px 6px;background:linear-gradient(160deg,#2b526b,#163047);font-size:21px;line-height:1.15;font-weight:800;font-variant-numeric:tabular-nums;color:#9ff7ff;box-shadow:inset 0 0 10px #84e5fe13;white-space:nowrap}
+.row .sc small{color:#bdd6e4}
+.row .ln{gap:7px;color:#b5cbdb}
+.row .opline{min-height:20px;gap:5px}
+.opbadge{font-size:11px;border-radius:4px;border:1px solid #526c83;background:#2c435a;color:#b9cfdd;padding:2px 6px}
+.op-partial,.op-open{color:#a3ffce;background:#123f3c;border-color:#409b85}.op-planned{color:#fff0b2;background:#534724;border-color:#b19350}.op-closed{color:#ffc5bb;background:#59303a;border-color:#9e6170}
+.q{border-radius:4px;background:#223c56;color:#d7e9f9;border:1px solid #486b87;line-height:17px}
+.q-powder{background:linear-gradient(180deg,#50bdff,#236bba);border-color:#94d8ff;color:#f6fbff}
+.q-fresh{background:#144768;border-color:#4f98bd;color:#b9e5ff}
+.q-pack{background:#2c4559;border-color:#55788b;color:#dbe9f1}
+.q-ice{background:#472b4b;border-color:#ac76ae;color:#eed4fc}.q-zarame{background:#604925;border-color:#ac8b48;color:#ffe7b1}.q-wet{background:#614136;border-color:#9b7664;color:#ffdacd}.q-none{background:#293d4d;border-color:#486272;color:#9fb3c0}
+.row .metrics{gap:5px;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.38fr)}
+.row .metric{position:relative;border:1px solid #3b6887;border-radius:5px;background:linear-gradient(170deg,#132b42,#163750);box-shadow:inset 0 1px #93dff11e;padding:6px 6px 5px;overflow:hidden}
+.row .metric:after{content:"";height:2px;position:absolute;bottom:0;left:0;right:0;background:linear-gradient(90deg,#4bdff0,transparent);opacity:.85}
+.row .metric:nth-child(2){border-color:#3a8585;background:linear-gradient(170deg,#14353f,#154751)}
+.row .metric:nth-child(2):after{background:linear-gradient(90deg,#73edc7,transparent)}
+.row .metric:nth-child(3){border-color:#8d7951;background:linear-gradient(170deg,#352d25,#483e2b)}
+.row .metric:nth-child(3):after{background:linear-gradient(90deg,#f5d088,transparent)}
+.row .metric small{color:#a5cbe1;font-size:10px;font-weight:700;letter-spacing:.02em}
+.row .metric b{font-size:21px;line-height:1.3;font-variant-numeric:tabular-nums;color:#b2fbff;white-space:normal;text-shadow:0 0 8px #5adfec42}
+.row .metric:nth-child(2) b{color:#a1f8d7}.row .metric:last-child b{color:#f5dfad;font-size:13px;line-height:1.6}
+.row .metric:nth-child(3) small{color:#cdbd93}
+.row .wxline{border-top:1px solid #4c6d852d;padding-top:5px;color:#bcd3e3;font-size:10px}
+.row .wxline .wxage{color:#86a9bd;font-size:9px}
+#detail{background:#060d19b8}
+.dl{position:relative;border:1px solid #3d829b;border-top:3px solid #68d8ef;border-radius:13px 13px 0 0;background:linear-gradient(155deg,#203d56,#142940 55%,#13263b);box-shadow:0 -10px 28px #021323a6;color:#e5f3fc}
+.dl h2{font-size:19px;color:#e8faff;text-shadow:0 0 9px #5ce2ff44}
+.close{border:1px solid #4e819c;color:#d1f5ff;background:linear-gradient(180deg,#285570,#1c344c);border-radius:7px;transition:transform .12s,filter .12s}
+.dl .acts a,.dl .acts button{border:1px solid #4d829a;box-shadow:0 2px 0 #102034;background:linear-gradient(#2c4f67,#1c354d);color:#d5f6ff;border-radius:6px;font-weight:700;transition:transform .12s,filter .12s}
+.opbox{background:#122a41;border:1px solid #3f6c85;border-radius:6px;padding:8px}
+.opbox a,.cleg a,.dl a{color:#8ae5fc}
+.dl h3{color:#a3eefa;border-left:4px solid #65d6e8;padding-left:8px;letter-spacing:.04em;background:linear-gradient(90deg,#2a506430,transparent);padding-top:3px;padding-bottom:3px}
+.snow-grid b{background:linear-gradient(145deg,#132c45,#21506a);border:1px solid #3c758e;color:#abf6ff;border-radius:5px;box-shadow:inset 0 1px #87dbff20}
+.snow-grid .point{color:#e8f5ff;border:0;box-shadow:none}
+.hr span,.wk div{color:#c9e0f2;background:#152d44;border:1px solid #345d77;border-radius:5px}
+.hr b{color:#e6faff}.hr i{color:#93dfff}.hr em{color:#9abed2}
+.wk div.best{background:#254d62}.wk div.sel{outline-color:#62dfef}.wk div b{color:#c0f6ff}
+.note,.wxage{color:#9bb5c8}
+#cmap{border-color:#4c758a;background:linear-gradient(175deg,#e9f4fc,#d2e1ef);color:#17324c}
+#cmap .cbtn{color:#17324c}#cmap .ccap{color:#17324c}
+#cmap .c3{color:#17324c}
+@media(min-width:560px){body{background:radial-gradient(ellipse at top,#284761,#0d1829)}main{background:#0e1c2d;box-shadow:0 0 0 1px #2e516b}header{border-left:1px solid #335d78;border-right:1px solid #335d78}}
+@media(max-width:360px){.row{padding:8px 6px;gap:3px 5px}.row .metric b{font-size:17px}.row .metric:last-child b{font-size:11px}.bar .ttl{font-size:15px}.chips .btn{padding:4px 8px}}
+/* Responsive motion, only on deliberate navigation (not background forecast refreshes). */
+@keyframes panelEnter{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@keyframes cardEnter{from{opacity:.2;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+@keyframes sheetEnter{from{opacity:.5;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+@keyframes sheetExit{from{opacity:1;transform:translateY(0)}to{opacity:0;transform:translateY(18px)}}
+@keyframes veilIn{from{background-color:#060d1900}to{background-color:#060d19b8}}
+@keyframes veilOut{from{background-color:#060d19b8}to{background-color:#060d1900}}
+@keyframes selectPulse{0%{filter:brightness(1.38);transform:scale(.96)}100%{filter:brightness(1);transform:scale(1)}}
+@keyframes tapFlash{0%{filter:brightness(1.22)}100%{filter:brightness(1)}}
+.btn:active,.mapbar button:active,.dl .acts a:active,.close:active{transform:scale(.95);filter:brightness(1.2)}
+.btn.on{animation:selectPulse .20s ease-out both}
+.tapFx{animation:tapFlash .20s ease-out both}
+#list.list-in .row{animation:cardEnter .20s ease-out both}
+#list.list-in .row:nth-child(2){animation-delay:15ms}#list.list-in .row:nth-child(3){animation-delay:30ms}#list.list-in .row:nth-child(4){animation-delay:45ms}
+#detail:not([hidden]){animation:veilIn .19s ease-out both}
+#detail:not([hidden]) .dl{animation:sheetEnter .22s cubic-bezier(.18,.85,.3,1) both}
+#detail.closing{animation:veilOut .14s ease-in both;pointer-events:none}
+#detail.closing .dl{animation:sheetExit .14s ease-in both}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style></head><body>
 <header id="hdr">
   <div class="bar">
     <b class="ttl">カワサキサーチ</b>
-    <div class="from"><button class="btn" id="locBtn">◎ 現在地</button><span id="fromTx"></span></div>
+    <div class="from"><button class="btn" id="locBtn">現在地</button><span id="fromTx"></span></div>
   </div>
   <div class="chips" id="days"></div>
   <div class="opts">
@@ -164,7 +262,7 @@ header{padding-bottom:8px;box-shadow:0 2px 12px #172b420c}
   <div class="srch"><input id="q" type="search" placeholder="スキー場をさがす" enterkeyhint="search" autocomplete="off"></div>
   <div class="chips" id="sorts"></div>
 </header>
-<main><div class="mapbar"><span>スキー場マップ</span><button id="mapToggle" type="button" aria-expanded="true">地図を隠す ▴</button></div><div id="map"></div><div id="listWrap"><div id="status"></div><div id="list"></div></div></main>
+<main><div class="mapbar"><span>スキー場マップ</span><button id="mapToggle" type="button" aria-expanded="true">地図を隠す</button></div><div id="map"></div><div id="listWrap"><div id="status"></div><div id="list"></div></div></main>
 <div id="detail" hidden><div class="dl" id="dl"></div></div>
 <script>
 "use strict";
@@ -542,7 +640,7 @@ function dayChips(){
 function sortChips(){$("sorts").innerHTML=SORTS.map(([k,t])=>`<button class="btn${k===S.sort?" on":""}" data-s="${k}">${t}</button>`).join("");}
 
 /* ---- 詳細 ---- */
-function openDetail(id){S.open=id;$("detail").hidden=false;
+function openDetail(id){S.open=id;$("detail").classList.remove("closing");$("detail").hidden=false;
   const r=S.cands.find(x=>x.id===id)||S.db.find(x=>x.id===id);
   $("dl").innerHTML=`<div id="dA"></div><div id="dB"></div><h3 id="courseHead">コースマップ</h3><div id="cmap"></div><div class="cleg"><span><i style="background:${PC.g}"></i>初級</span><span><i style="background:${PC.r}"></i>中級</span><span><i style="background:${PC.b}"></i>上級</span><span><i style="background:${PC.f}"></i>非圧雪</span><span><i class="lift"></i>リフト</span><span><b style="display:inline-block;width:14px;height:14px;line-height:14px;text-align:center;border-radius:3px;background:#1a73e8;color:#fff;font-size:10px">P</b> 駐車場</span><span><b style="display:inline-block;width:14px;height:14px;border-radius:3px;background:#e8710a;vertical-align:-2px"></b> センターハウス</span><button class="btn" id="cBig">拡大</button>`+
     `<a href="https://www.google.com/search?tbm=isch&q=${encodeURIComponent(r.name)}+%E3%82%B3%E3%83%BC%E3%82%B9%E3%83%9E%E3%83%83%E3%83%97" target="_blank" rel="noopener" style="margin-left:auto">公式のコースマップ</a></div><div id="cname"></div><div id="dC"></div>`;
@@ -819,17 +917,31 @@ function drawDetail(){
   $("dC").innerHTML=h;
   $("dClose").onclick=closeDetail;
   dl.querySelector(".jumpMap").onclick=e=>{e.preventDefault();$("courseHead").scrollIntoView({block:"start"});};
-  dl.querySelectorAll(".wk div[data-k]").forEach(b=>b.onclick=()=>{S.day=+b.dataset.k;dayChips();render();});
+  dl.querySelectorAll(".wk div[data-k]").forEach(b=>b.onclick=()=>{S.day=+b.dataset.k;dayChips();render();listMotion();});
 }
-function closeDetail(){S.open=null;$("detail").hidden=true;c3Dispose();}
+function closeDetail(){
+ S.open=null;c3Dispose();const sheet=$("detail");
+ if(matchMedia("(prefers-reduced-motion: reduce)").matches){sheet.hidden=true;return;}
+ sheet.classList.add("closing");setTimeout(()=>{if(!S.open){sheet.hidden=true;sheet.classList.remove("closing");}},150);
+}
+let listMotionTimer=0;
+function listMotion(){
+ const el=$("list");el.classList.remove("list-in");void el.offsetWidth;el.classList.add("list-in");
+ clearTimeout(listMotionTimer);listMotionTimer=setTimeout(()=>el.classList.remove("list-in"),260);
+}
+document.addEventListener("pointerup",e=>{
+ const el=e.target.closest("button,.dl .acts a");if(!el)return;
+ el.classList.remove("tapFx");void el.offsetWidth;el.classList.add("tapFx");
+ setTimeout(()=>el.classList.remove("tapFx"),210);
+},{passive:true});
 $("detail").addEventListener("click",e=>{if(e.target.id==="detail")closeDetail();});
 
 /* ---- 操作 ---- */
-$("days").addEventListener("click",e=>{const b=e.target.closest("[data-k]");if(!b)return;S.day=+b.dataset.k;dayChips();render();});
-$("sorts").addEventListener("click",e=>{const b=e.target.closest("[data-s]");if(!b)return;S.sort=b.dataset.s;sortChips();render();});
+$("days").addEventListener("click",e=>{const b=e.target.closest("[data-k]");if(!b)return;S.day=+b.dataset.k;dayChips();render();listMotion();});
+$("sorts").addEventListener("click",e=>{const b=e.target.closest("[data-s]");if(!b)return;S.sort=b.dataset.s;sortChips();render();listMotion();});
 $("list").addEventListener("click",e=>{const b=e.target.closest(".row");if(b)openDetail(b.dataset.id);});
 $("locBtn").addEventListener("click",locate);
-$("q").addEventListener("input",onQuery);
+$("q").addEventListener("input",()=>{onQuery();listMotion();});
 $("q").addEventListener("keydown",e=>{if(e.key==="Enter")e.target.blur();});
 $("lim").addEventListener("change",e=>{S.lim=e.target.value;LS.set("skiLim",S.lim);refresh();});
 $("small").addEventListener("change",e=>{S.small=e.target.checked;LS.set("skiSmall",S.small);refresh();});
@@ -837,7 +949,7 @@ const hh=()=>document.documentElement.style.setProperty("--hh",$("hdr").offsetHe
 
 $("lim").value=S.lim;$("small").checked=!!S.small;
 dayChips();sortChips();hh();initMap();showFrom();
-function setMapVisible(v){$("map").hidden=!v;$("mapToggle").setAttribute("aria-expanded",String(v));$("mapToggle").textContent=v?"地図を隠す ▴":"地図を表示 ▾";LS.set("skiMapVisible",v);
+function setMapVisible(v){$("map").hidden=!v;$("mapToggle").setAttribute("aria-expanded",String(v));$("mapToggle").textContent=v?"地図を隠す":"地図を表示";LS.set("skiMapVisible",v);
  if(v){requestAnimationFrame(()=>{map.invalidateSize();fitted="";if(S.q&&S.qList.length){map.fitBounds(L.latLngBounds(S.qList.map(r=>r.c)),{padding:[30,30],maxZoom:11});}else fitMap();});}}
 setMapVisible(LS.get("skiMapVisible",true));
 $("mapToggle").onclick=()=>setMapVisible($("map").hidden);
