@@ -47,6 +47,10 @@ header,main{max-width:520px;margin:0 auto}
 .row .sc small{font-size:10px;font-weight:400;color:var(--mut);margin-left:1px}
 .row .ln{grid-column:2/4;display:flex;flex-wrap:wrap;gap:3px 10px;align-items:center;font-size:12px;color:#3c4043}
 .row .ln b{font-size:13px}
+.opbadge{font-size:11px;font-weight:700;padding:1px 5px;border-radius:4px;background:#e8eaed;color:#5f6368}
+.op-open,.op-partial{background:#e6f4ea;color:#137333}.op-planned{background:#fef7e0;color:#955400}.op-closed{background:#fce8e6;color:#b3261e}
+.opbox{font-size:12px;border:1px solid var(--line);border-radius:8px;padding:7px;margin:7px 0;line-height:1.6}
+.wxage{font-size:10px;color:var(--mut)}
 .q{display:inline-block;border-radius:4px;padding:0 4px;font-size:11px;line-height:17px;background:#eceff1;color:#37474f;font-weight:700}
 .q-powder{background:#1a73e8;color:#fff}.q-fresh{background:#d2e3fc;color:#174ea6}.q-pack{background:#e8eaed}.q-ice{background:#fce8e6;color:#c5221f}
 .q-zarame{background:#fef7e0;color:#b06000}.q-wet{background:#f1e4dc;color:#7a4b2a}.q-none{background:#f1f3f4;color:#80868b}
@@ -106,6 +110,46 @@ header,main{max-width:520px;margin:0 auto}
 .pin{background:var(--acc);color:#fff;border:2px solid #fff;border-radius:50%;width:24px;height:24px;line-height:20px;text-align:center;font-weight:700;font-size:11px;box-shadow:0 1px 4px rgba(0,0,0,.4)}
 .pin.lo{background:#9aa0a6;width:12px;height:12px;line-height:8px;font-size:0}
 .pin.me{background:#188038}
+
+/* compact iPhone layout; safe-area remains applied above */
+:root{--card:#fff;--bg:#f3f6fa;--line:#e0e6ee;--acc:#1767b5;--fg:#172b42;--mut:#65768a}
+header{padding-bottom:8px;box-shadow:0 2px 12px #172b420c}
+.bar{gap:5px;flex-wrap:nowrap}.bar .ttl{font-size:16px;white-space:nowrap;letter-spacing:-.03em}
+.bar .from{justify-content:flex-end}.from span{font-size:11px}
+.btn{min-height:30px}.chips .btn{min-height:32px;padding:4px 10px}
+.opts{font-size:12px;gap:9px;justify-content:space-between;flex-wrap:nowrap}
+.opts label{min-height:28px}.opts select{min-height:28px}
+.srch input{height:38px;padding:6px 12px}
+.mapbar{display:flex;align-items:center;justify-content:space-between;padding:4px 12px;background:#fff;border-bottom:1px solid var(--line);font-size:11px;color:var(--mut)}
+.mapbar button{border:0;background:transparent;padding:6px;font-weight:700;color:var(--acc);font-size:12px;min-height:30px}
+#map{height:clamp(140px,20dvh,230px);min-height:0}
+#map[hidden]{display:none}
+#status{padding:5px 12px;font-size:11px}#status:empty{display:none}
+#list{padding:8px 8px max(12px,env(safe-area-inset-bottom))}
+.row{padding:10px 10px 8px;margin-bottom:7px;gap:4px 8px;border:1px solid var(--line);border-radius:12px;box-shadow:0 1px 3px #172b4208;grid-template-columns:22px minmax(0,1fr) auto;align-items:start}
+.row .rk{align-self:start;margin-top:2px}
+.row .nm{white-space:normal;overflow:visible;line-height:1.35;font-size:14px;word-break:break-word}
+.row .nm small{display:block;font-size:11px;margin:2px 0 0}
+.row .sc{color:#1b5c8b;font-size:18px;line-height:1.35}
+.row .ln{display:grid;grid-column:2/4;gap:6px;min-width:0}
+.row .opline,.row .wxline{display:flex;gap:4px 7px;align-items:center;flex-wrap:wrap}
+.row .opline .qs{gap:2px}
+.row .metrics{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.45fr);gap:5px}
+.row .metric{border-radius:7px;background:#f2f6fc;padding:5px 6px;min-width:0}
+.row .metric small{font-size:10px;color:var(--mut);display:block;line-height:1.35;white-space:normal}
+.row .metric b{font-size:15px;font-weight:700;color:#174d85;display:block;line-height:1.35;overflow-wrap:anywhere}
+.row .metric:last-child b{font-size:12px;padding-top:2px}
+.row .wxline{font-size:11px}.row .wxline b{font-size:12px}.row .wxline .wxage{margin-left:auto}
+.dl{padding:14px 14px max(14px,env(safe-area-inset-bottom));max-height:94dvh;border-radius:16px 16px 0 0}
+.dl .acts a,.dl .acts button{min-height:34px;padding:7px 12px;font-size:12px}
+.dl .close{width:38px;height:38px}
+.dl h3{font-size:14px;margin-top:14px}
+.snow-grid{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:5px;align-items:center}
+.snow-grid small{font-size:11px;text-align:center;color:var(--mut)}
+.snow-grid b{text-align:center;padding:7px 2px;border-radius:6px;background:#f0f5fc;color:#174d85;font-size:15px}
+.snow-grid .point{text-align:left;background:none;color:var(--fg);font-size:12px;line-height:1.4}
+.qual-row{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;margin-top:6px;font-size:10px;color:var(--mut)}
+@media(max-width:360px){.row{padding:8px 6px;gap:3px 5px}.row .metric{padding:4px}.row .metric b{font-size:13px}.row .metric:last-child b{font-size:11px}.opts{gap:5px}.bar .ttl{font-size:14px}.from span{max-width:80px}}
 </style></head><body>
 <header id="hdr">
   <div class="bar">
@@ -120,7 +164,7 @@ header,main{max-width:520px;margin:0 auto}
   <div class="srch"><input id="q" type="search" placeholder="スキー場をさがす" enterkeyhint="search" autocomplete="off"></div>
   <div class="chips" id="sorts"></div>
 </header>
-<main><div id="map"></div><div id="listWrap"><div id="status"></div><div id="list"></div></div></main>
+<main><div class="mapbar"><span>スキー場マップ</span><button id="mapToggle" type="button" aria-expanded="true">地図を隠す ▴</button></div><div id="map"></div><div id="listWrap"><div id="status"></div><div id="list"></div></div></main>
 <div id="detail" hidden><div class="dl" id="dl"></div></div>
 <script>
 "use strict";
@@ -155,14 +199,14 @@ const wxIcon=(c,sz=16)=>{const k=WXC(c);return k?`<svg class="wxi" width="${sz}"
 const QPT={powder:6,fresh:4,pack:2.5,zarame:1.5,ice:0,wet:-2,none:0};
 const QSH={powder:"パウダー",fresh:"新雪",pack:"圧雪",zarame:"ザラメ",ice:"アイスバーン",wet:"シャバ雪",none:"雪不足"};
 function snowQ(w,i){
-  if(i<0)return null;
+  if(i<0||!Number.isFinite(w.snow[i]))return null;
   const T=w.temp,S=w.snow,R=w.rain,t=T[i];if(t==null)return null;
   const sum=(a,b)=>{let x=0;for(let k=Math.max(0,a);k<=b;k++)x+=S[k]||0;return x;};
-  const new24=sum(i-24,i),now3=sum(i-2,i);
+  const new24=sum(i-23,i),now3=sum(i-2,i);
   let melt=false;for(let k=Math.max(0,i-48);k<i;k++)if((R[k]||0)>=0.3||T[k]>1.5)melt=true;
   let last=-1;for(let k=i;k>=Math.max(0,i-48);k--)if((S[k]||0)>=0.3){last=k;break;}
   let warm=false;if(last>=0)for(let k=last;k<=i;k++)if(T[k]>-0.5||(R[k]||0)>=0.2)warm=true;
-  if((w.depth[i]||0)<0.05&&new24<3)return{k:"none"};
+  if(w.depth[i]!=null&&w.depth[i]<0.05&&new24<3)return{k:"none"};
   if((R[i]||0)>=0.3)return{k:"wet"};
   if(now3>=1&&t<0)return{k:new24>=10?"powder":"fresh"};
   if(new24>=10&&!warm)return{k:"powder"};
@@ -198,7 +242,7 @@ const yearEnd=d=>(d.getMonth()===11&&d.getDate()>=29)||(d.getMonth()===0&&d.getD
 const norm=t=>String(t).normalize("NFKC").toLowerCase().replace(/[ぁ-ゖ]/g,c=>String.fromCharCode(c.charCodeAt(0)+0x60)).replace(/[\s・･.,、。'’\-‐]/g,"");
 function searchDb(q){
   const ws=q.split(/[\s　]+/).map(norm).filter(Boolean);if(!ws.length||!S.db)return[];
-  const hit=S.db.filter(r=>ws.every(w=>r.key.includes(w)||r.yk.includes(w)));
+  const hit=S.db.filter(r=>ws.every(w=>r.key.includes(w)||r.yk.includes(w)||(r.name==="峰の原高原スキー場"&&norm("REWILD NINJA SNOW HIGHLAND ニンジャスノーハイランド").includes(w))));
   hit.forEach(r=>{r.est=S.from?estMin(distKm(S.from,r.c)):0;r.qm=r.key.startsWith(ws[0])||r.yk.startsWith(ws[0])?0:1;});
   return hit.sort((a,b)=>a.qm-b.qm||a.est-b.est||a.name.localeCompare(b.name,"ja")).slice(0,40);
 }
@@ -208,7 +252,7 @@ function onQuery(){
   if(!q){S.qList=[];setStatus("");render();fitted="";fitMap();return;}
   S.qList=searchDb(q);render();
   setStatus(S.qList.length?`${S.qList.length}か所`:"");
-  if(S.qList.length){const b=L.latLngBounds(S.qList.map(r=>r.c));if(S.from&&S.qList.length<=3)b.extend(S.from);map.fitBounds(b,{padding:[30,30],maxZoom:11});}
+  if(S.qList.length&&!$("map").hidden){const b=L.latLngBounds(S.qList.map(r=>r.c));if(S.from&&S.qList.length<=3)b.extend(S.from);map.fitBounds(b,{padding:[30,30],maxZoom:11});}
   clearTimeout(qTimer);
   qTimer=setTimeout(async()=>{const my=S.qList.slice(0,20);if(!my.length||S.q!==q)return;
     try{await ensureElev(my);await ensureWx(my);}catch(e){setStatus("取得できませんでした（"+e.message+"）",true);}
@@ -220,9 +264,67 @@ const S={db:null,from:LS.get("skiFrom",null),fromName:LS.get("skiFromName",""),d
 const ELEV={},TT=LS.get("skiTT",{});
 const NDAY=16; // 予報の日数（Open-Meteo の上限）
 const SORTS=[["total","総合"],["snow","雪質"],["new","新雪"],["depth","積雪"],["sky","天気"],["wind","風"],["near","近さ"]];
-function dayStart(k){const n=new Date();return addD(new Date(n.getFullYear(),n.getMonth(),n.getDate()),k);}
+// 予報日は日本時間。端末のタイムゾーンが日本以外でも同じ日付を使う。
+function dayStart(k){const n=new Date(Date.now()+9*3600e3);return new Date(n.getUTCFullYear(),n.getUTCMonth(),n.getUTCDate()+k);}
+function dayEpoch(k){const d=dayStart(k);return Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/1000-9*3600;}
+function dateKey(k){const d=dayStart(k);return [d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-");}
+const fmtDate=s=>s?String(s).slice(5).replace("-","/"):"";
+const fmtCM=v=>Number.isFinite(v)?Math.round(v)+"cm":"未取得";
+function stamp(t){return new Intl.DateTimeFormat("ja-JP",{timeZone:"Asia/Tokyo",month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).format(t);}
+const statusData={asOf:null,resorts:{}};
+async function loadStatus(){
+ const urls=["ski-status.json","https://raw.githubusercontent.com/NEKOMAKISARA/tsuruga-eco-navi/status-data/ski-status.json"];
+ for(const url of urls)try{
+   const r=await fetch(url,{cache:"no-cache",signal:AbortSignal.timeout?AbortSignal.timeout(5000):undefined});if(!r.ok)continue;const j=await r.json();
+   if(!j||!j.resorts||typeof j.resorts!=="object")continue;
+   for(const [name,entry] of Object.entries(j.resorts)){
+     const old=statusData.resorts[name],d=entry.statusAt||entry.asOf||j.asOf,prev=old&&(old.statusAt||old.asOf||statusData.asOf);
+     if(!old||Date.parse(d)>=Date.parse(prev))statusData.resorts[name]={...entry,asOf:entry.asOf||j.asOf};
+   }
+   if(!statusData.asOf||j.asOf>statusData.asOf)statusData.asOf=j.asOf;
+ }catch(e){}
+}
+function opInfo(r,k){
+ const a=statusData.resorts[r.name],sel=dateKey(k),today=dateKey(0);
+ const unknown={kind:"unknown",label:"営業未確認",blocked:false};
+ if(!a)return unknown;
+ const asOf=a.asOf||statusData.asOf;
+ const age=(Date.parse(today)-Date.parse(asOf))/86400000;
+ if(!Number.isFinite(age)||age<0)return {...unknown,raw:a,asOf};
+ const blockedThrough=a.closedThrough&&sel<=a.closedThrough&&(!a.closedFrom||sel>=a.closedFrom);
+ if(age<=7&&(blockedThrough||a.plannedOpen&&sel<a.plannedOpen&&(!a.closedFrom||sel>=a.closedFrom)))
+   return {kind:"closed",label:"休場"+(a.plannedOpen?"・"+fmtDate(a.plannedOpen)+"予定":""),blocked:true,raw:a,asOf};
+ if(age<=7&&a.plannedOpen&&sel>=a.plannedOpen&&a.status==="planned")
+   return {kind:"planned",label:fmtDate(a.plannedOpen)+(today>a.plannedOpen?"予定日経過":"開業予定"),blocked:false,raw:a,asOf};
+ if(age>2)return {...unknown,raw:a,asOf};
+ if(a.status==="closed")return {kind:"closed",label:k===0?"休場中":"休場中・当日未確認",blocked:true,raw:a,asOf};
+ if(a.status==="partial"||a.status==="open"){
+   const n=Number.isInteger(a.openCourses)?` ${a.openCourses}${Number.isInteger(a.totalCourses)?"/"+a.totalCourses:""}コース`:"";
+   return {kind:a.status,label:(k===0?"":"現在")+(a.status==="partial"?"一部滑走可":"営業中")+n,blocked:false,raw:a,asOf};
+ }
+ return {...unknown,raw:a,asOf};
+}
+function badge(op){return `<span class="opbadge op-${op.kind}">${esc(op.label)}</span>`;}
+function operationDetail(op){
+ const a=op.raw;if(!a)return `<div class="opbox">${badge(op)}<br>公式情報未取得</div>`;
+ const link=typeof a.source==="string"&&/^https:\/\//.test(a.source)?`<a href="${esc(a.source)}" target="_blank" rel="noopener">公式情報</a>`:"";
+ const obsDate=Number.isFinite(Date.parse(a.observedAt))?stamp(Date.parse(a.observedAt)):op.asOf;
+ const obsLink=typeof a.observedSource==="string"&&/^https:\/\//.test(a.observedSource)?` <a href="${esc(a.observedSource)}" target="_blank" rel="noopener">積雪の出典</a>`:"";
+ const cm=Number.isFinite(a.observedSnowCm)?`<br>公式発表積雪：${fmtCM(a.observedSnowCm)}（${esc(obsDate)}${a.observedPoint?"・"+esc(a.observedPoint):""}）${obsLink}`:"";
+ return `<div class="opbox">${badge(op)} <span class="mut">確認日：${esc(op.asOf||"不明")}</span>${cm}<br>${esc(a.note||"")}${link?" "+link:""}${op.kind==="unknown"?"<br>営業情報：更新待ち":""}</div>`;
+}
+function snowSum(p,from,to){ // snowfall は直前1時間。from の次の時刻から to を含める。
+ const a=(from-p.time[0])/3600+1,b=(to-p.time[0])/3600;
+ if(!Number.isInteger(a)||!Number.isInteger(b)||a<0||b>=p.snow.length||b<a)return null;
+ let sum=0;for(let i=a;i<=b;i++){if(!Number.isFinite(p.snow[i]))return null;sum+=p.snow[i];}return sum;
+}
+function snowDay(p,t){const i=(t+8*3600-p.time[0])/3600;return {
+ day:snowSum(p,t,t+24*3600),morning:snowSum(p,t-16*3600,t+8*3600),
+ depth:Number.isFinite(p.depth[i])?p.depth[i]*100:null,
+ skiing:snowSum(p,t+8*3600,t+16*3600)};}
+function weatherAge(w){return w?((Date.now()-w.t>SH_FRESH?"更新待ち・":"予報・")+"更新 "+stamp(w.t)):"予報未取得";}
 // 何日後か：夕方（15時）より後なら明日を最初に選ぶ
-if(S.day==null)S.day=new Date().getHours()>=15?1:0;
+if(S.day==null)S.day=new Date(Date.now()+9*3600e3).getUTCHours()>=15?1:0;
 const estMin=d=>d*1.3/(d>60?75:45)*60+15; // 直線距離からのおおよその時間（道で測るまでの仮）
 
 /* ---- 出発地 ---- */
@@ -236,7 +338,7 @@ function locate(){
   if(!navigator.geolocation){setStatus("位置が取れません",true);return;}
   setStatus("現在地を確認中…");
   navigator.geolocation.getCurrentPosition(async pos=>{const p=[pos.coords.latitude,pos.coords.longitude];setFrom(p,"現在地");const n=await placeName(p);if(n&&S.from===p){S.fromName="現在地（"+n+"）";LS.set("skiFromName",S.fromName);showFrom();}},
-    e=>{setStatus(S.from?"現在地が取れないので、前回の出発地を使います":"現在地が取れません。地図を長押しして出発地を決めてください",!S.from);if(S.from)refresh();},{enableHighAccuracy:false,timeout:15000,maximumAge:300000});
+    e=>{setStatus(S.from?"前回の出発地":"現在地未取得：地図長押し",!S.from);if(S.from)refresh();},{enableHighAccuracy:false,timeout:15000,maximumAge:300000});
 }
 function setStatus(t,err){const s=$("status");s.textContent=t||"";s.className=err?"err":"";}
 
@@ -265,25 +367,37 @@ async function ensureElev(list){
 const WXDB={db:null,async open(){if(this.db)return this.db;this.db=await new Promise((ok,ng)=>{const q=indexedDB.open("kawasakiWx",1);q.onupgradeneeded=()=>q.result.createObjectStore("w");q.onsuccess=()=>ok(q.result);q.onerror=()=>ng(q.error);});return this.db;},
   async all(){try{const db=await this.open();return await new Promise(ok=>{const o={},c=db.transaction("w").objectStore("w").openCursor();c.onsuccess=()=>{const x=c.result;if(x){o[x.key]=x.value;x.continue();}else ok(o);};c.onerror=()=>ok({});});}catch(e){return{};}},
   async put(k,v){try{const db=await this.open();db.transaction("w","readwrite").objectStore("w").put(v,k);}catch(e){}}};
-async function loadWxCache(){const o=await WXDB.all(),lim=Date.now()-36*3600e3;for(const k in o)if(o[k]&&o[k].t>lim&&!S.W[k])S.W[k]=o[k];}
-const WX_FRESH=90*60e3;
-// まとめて取った予報（GitHub Actions が3時間ごとに作る wx.json、tools/fetch_wx.py）。まずこれを読み、古い・無い時だけ直接取る
-const WX_SHARED="https://raw.githubusercontent.com/NEKOMAKISARA/tsuruga-eco-navi/wx-data/wx.json",SH_FRESH=4.5*3600e3;
+async function loadWxCache(){const o=await WXDB.all(),lim=Date.now()-36*3600e3;
+ for(const k in o)if(k!=="__shared__"&&o[k]&&o[k].t>lim&&!S.W[k])S.W[k]=o[k];
+ if(o.__shared__)applyShared(o.__shared__);
+}
+
+// まとめて取った予報（GitHub Actions が6時間ごとに作る wx.json、tools/fetch_wx.py）。古くても保持し、未取得の少数地点のみ直接取る
+const WX_SHARED="https://raw.githubusercontent.com/NEKOMAKISARA/tsuruga-eco-navi/wx-data/wx.json",SH_FRESH=8*3600e3;
 // 同時に呼ばれても読み込みは1回、2回目は1回目の終わりを待つ
 function loadShared(){if(!S.shP||Date.now()-S.shT>20*60e3){S.shT=Date.now();S.shP=loadShared0();}return S.shP;}
-async function loadShared0(){
-  try{const res=await fetch(WX_SHARED,{cache:"no-cache"});if(!res.ok)return;const j=await res.json(),t=j.t*1000;
-    if(Date.now()-t>SH_FRESH)return;
-    const time=Array.from({length:j.n},(_,i)=>j.t0+i*3600),f=(a,k=10)=>a.map(v=>v==null?null:v/k);
-    for(const id in j.s){const c=S.W[id];if(c&&c.t>=t)continue;
-      S.W[id]={t,shared:true,pts:j.s[id].map(([nm,e,T,Sn,R,C,Wd,G,D])=>({nm,e,time,temp:f(T),snow:f(Sn),rain:f(R),code:C,wind:f(Wd),gust:f(G),depth:f(D,100)}))};}
-  }catch(e){}
+function applyShared(j){
+ if(!j||!j.s||!Number.isFinite(j.t)||!Number.isFinite(j.t0)||!Number.isInteger(j.n)||j.n<24||j.n>480)return false;
+ const t=j.t*1000,time=Array.from({length:j.n},(_,i)=>j.t0+i*3600),f=(a,k=10)=>a.map(v=>v==null?null:v/k);
+ let loaded=0;
+ for(const id in j.s){
+   const c=S.W[id];if(c&&c.t>=t)continue;
+   const rows=j.s[id];if(!Array.isArray(rows)||!rows.length||rows.some(row=>!Array.isArray(row)||row.length<9||row.slice(2,9).some(a=>!Array.isArray(a)||a.length!==j.n)))continue;
+   S.W[id]={t,shared:true,pts:rows.map(([nm,e,T,Sn,R,C,Wd,G,D])=>({nm,e,time,temp:f(T),snow:f(Sn),rain:f(R),code:C,wind:f(Wd),gust:f(G),depth:f(D,100)}))};loaded++;
+ }
+ return loaded>0;
 }
-const wxOld=(w,now)=>!w||now-w.t>(w.shared?SH_FRESH:WX_FRESH);
+async function loadShared0(){
+ try{const res=await fetch(WX_SHARED,{cache:"no-cache",signal:AbortSignal.timeout?AbortSignal.timeout(15000):undefined});if(!res.ok)return;const j=await res.json();
+   if(applyShared(j)){WXDB.put("__shared__",j);}
+ }catch(e){}
+}
 async function ensureWx(list){
-  await loadShared();
-  const now=Date.now(),need=list.filter(r=>ELEV[r.id]&&wxOld(S.W[r.id],now));if(!need.length)return;
-  if(S.wxBlock&&now<S.wxBlock)throw new Error(S.wxBlockMsg);
+ await loadShared();
+ // 古い共有予報も表示する。全国一括の直接取得はしない（API上限対策）。
+ const now=Date.now(),need=list.filter(r=>ELEV[r.id]&&(!S.W[r.id]||!S.W[r.id].pts.some(p=>p.time.at(-1)>=dayEpoch(S.day)+16*3600)));if(!need.length)return;
+ if(list.length>3){if(!list.some(r=>S.W[r.id]))throw new Error("共有予報が取得できません。時間をおいて再試行してください");return;}
+ if(S.wxBlock&&now<S.wxBlock)throw new Error(S.wxBlockMsg);
   const pts=[];need.forEach(r=>{const e=ELEV[r.id];if(e.top[2]-e.base[2]>=80)pts.push({r,nm:"山頂",p:e.top});pts.push({r,nm:"山麓",p:e.base});});
   for(let i=0;i<pts.length;i+=40){const ch=pts.slice(i,i+40);
     const u="https://api.open-meteo.com/v1/forecast?latitude="+ch.map(x=>x.p[0].toFixed(4)).join(",")+"&longitude="+ch.map(x=>x.p[1].toFixed(4)).join(",")+"&elevation="+ch.map(x=>x.p[2]).join(",")+
@@ -292,13 +406,13 @@ async function ensureWx(list){
     // 1時間・1日の上限は待っても無駄なので取り直さない（前に取った予報を出す）
     let res=null,err=null;for(let t=0;t<4;t++){try{res=await fetch(u);if(res.ok)break;err=new Error("天気 "+res.status);
         if(res.status===429){let why="";try{why=(await res.json()).reason||"";}catch(e){}
-          if(/hourly|daily/i.test(why)){const daily=/daily/i.test(why);S.wxBlock=Date.now()+(daily?3*3600e3:15*60e3);S.wxBlockMsg=daily?"天気の取得が今日の上限に達しました":"天気の取得が1時間の上限に達しました。しばらくすると取れます";throw new Error(S.wxBlockMsg);}}}
+          {const daily=/daily/i.test(why);S.wxBlock=Date.now()+(daily?6*3600e3:30*60e3);S.wxBlockMsg=daily?"天気の取得が今日の上限に達しました":"天気の取得が1回数上限に達しました。しばらくすると取れます";throw new Error(S.wxBlockMsg);}}}
       catch(e){if(S.wxBlock&&Date.now()<S.wxBlock)throw e;err=e;res=null;}
       if(t<3){setStatus("天気の取得を待っています…");await sleep(20000);}}
     if(!res||!res.ok)throw err;
     let d=await res.json();if(!Array.isArray(d))d=[d];
     ch.forEach((x,j)=>{const h=(d[j]||{}).hourly||{};x.w={nm:x.nm,e:x.p[2],time:h.time||[],temp:h.temperature_2m||[],snow:h.snowfall||[],rain:h.rain||[],code:h.weather_code||[],wind:h.wind_speed_10m||[],gust:h.wind_gusts_10m||[],depth:h.snow_depth||[]};});
-    for(const r of new Set(ch.map(x=>x.r))){S.W[r.id]={t:now,pts:pts.filter(x=>x.r===r&&x.w).map(x=>x.w)};WXDB.put(r.id,S.W[r.id]);}
+    for(const r of new Set(ch.map(x=>x.r))){const valid=pts.filter(x=>x.r===r&&x.w&&x.w.time.length>24).map(x=>x.w);if(valid.length){S.W[r.id]={t:now,pts:valid};WXDB.put(r.id,S.W[r.id]);}}
     render();if(i+40<pts.length)await sleep(pts.length>400?6000:1500);}
 }
 // 時間：道で測る（Valhalla・無料）。出発地ごとに覚えておく（渋滞は入らない）
@@ -321,7 +435,7 @@ function ttOf(r){const t=S.from&&TT[ttKey(r)];return t?{m:t.m,km:t.km,ok:true}:{
 /* ---- 評価：その日のスキー場ごと ---- */
 function evalDay(r,k){
   const W=S.W[r.id];if(!W||!W.pts.length)return null;
-  const P=W.pts,top=P[0],base=P[P.length-1],day=dayStart(k),t0=day.getTime()/1000;
+  const P=W.pts,top=P[0],base=P[P.length-1],t0=dayEpoch(k);
   const ix=(w,h)=>{if(!w.time.length)return-1;const i=Math.round((t0+h*3600-w.time[0])/3600);return i>=0&&i<w.time.length?i:-1;};
   if(ix(top,16)<0||ix(top,8)<0)return null;
   const tt=ttOf(r),H=[9,10,11,12,13,14,15,16];
@@ -329,12 +443,11 @@ function evalDay(r,k){
   let q=0,n=0;for(const p of P)for(const h of H){const s=snowQ(p,ix(p,h));if(s){q+=QPT[s.k];n++;}}
   const qa=n?q/n:0;
   const qs=P.map(p=>[9,12,15].map(h=>snowQ(p,ix(p,h))));
-  const i8=ix(top,8);let nw=0;for(let j=Math.max(0,i8-24);j<=i8;j++)nw+=top.snow[j]||0; // 新雪：前の日の朝8時〜その日の朝8時
-  let dayS=0;for(const h of H)dayS+=top.snow[ix(top,h)]||0; // 滑っている間に降る雪
-  const dep=Math.round((top.depth[i8]||0)*100),depB=Math.round((base.depth[ix(base,8)]||0)*100);
+  const snow=P.map(p=>snowDay(p,t0)),ts=snow[0],bs=snow[snow.length-1];
+  const nw=ts.morning,dayS=ts.skiing,dayTotal=ts.day,dep=ts.depth,depB=bs.depth;
   let sun=0,rain=0,snowH=0,fog=0,g=0,wm=0,tmin=99,tmax=-99;
-  for(const h of H){const i=ix(top,h),ib=ix(base,h),c=top.code[i];if(c<=2)sun++;if(c===45||c===48)fog++;if((top.rain[i]||0)>=0.3||(base.rain[ib]||0)>=0.3)rain++;if((top.snow[i]||0)>=0.3)snowH++;
-    g=Math.max(g,top.gust[i]||0);wm=Math.max(wm,top.wind[i]||0);tmin=Math.min(tmin,top.temp[i]);tmax=Math.max(tmax,top.temp[i]);}
+  for(const h of H){const i=ix(top,h),ib=ix(base,h),c=top.code[i];if(c!=null&&c<=2)sun++;if(c===45||c===48)fog++;if((top.rain[i]||0)>=0.3||(base.rain[ib]||0)>=0.3)rain++;if((top.snow[i]||0)>=0.3)snowH++;
+    g=Math.max(g,top.gust[i]||0);wm=Math.max(wm,top.wind[i]||0);if(Number.isFinite(top.temp[i])){tmin=Math.min(tmin,top.temp[i]);tmax=Math.max(tmax,top.temp[i]);}}
   const nH=H.length,code=top.code[ix(top,H[Math.floor(H.length/2)])];
   // 朝の道（山麓の8時）：その前の4時間に雪→雪道、0℃以下で前に雨や緩み→凍結
   const ia=ix(base,8);let road="";
@@ -343,15 +456,15 @@ function evalDay(r,k){
     road=s>=1?"雪道":cold&&(wet||depB>0)?"凍結注意":cold?"冷え込み":"";}
   // 点数
   // 点数：積雪がいちばん重い（少ないと滑れない）。天気は雪が降るのが一番、次に晴れ。道の状態は点に入れない
-  const dAvg=depB>0||dep>0?(dep+depB)/2:0;
-  const p={depth:depthPt(dAvg),snow:qa,new:Math.min(nw,40)*0.15,rain:-rain/nH*8,sky:(snowH/nH)*3+(sun/nH)*1.5-fog/nH,wind:g>=20?-6:g>=15?-2:0};
+  const depths=[dep,depB].filter(Number.isFinite),dAvg=depths.length?depths.reduce((a,b)=>a+b,0)/depths.length:null;
+  const p={depth:dAvg===null?-3:depthPt(dAvg),snow:qa,new:Math.min(nw??0,40)*0.15,rain:-rain/nH*8,sky:(snowH/nH)*3+(sun/nH)*1.5-fog/nH,wind:g>=20?-6:g>=15?-2:0};
   const total=Object.values(p).reduce((a,b)=>a+b,0);
-  return{r,k,tt,H,qs,qa,nw:Math.round(nw),dayS:Math.round(dayS),dep,depB,sun,rain,snowH,fog,nH,g:Math.round(g),wm:Math.round(wm),tmin:Math.round(tmin),tmax:Math.round(tmax),code,road,p,total,P};
+  return{r,k,tt,H,qs,qa,nw,dayS,dayTotal,dep,depB,snow,op:opInfo(r,k),age:weatherAge(W),sun,rain,snowH,fog,nH,g:Math.round(g),wm:Math.round(wm),tmin:tmin===99?"—":Math.round(tmin),tmax:tmax===-99?"—":Math.round(tmax),code,road,p,total,P};
 }
 // 積雪(cm)の点：0cm -10・30cm 0・60cm +4・100cm +7・150cm +9・200cm以上 +10
 function depthPt(d){const T=[[0,-10],[30,0],[60,4],[100,7],[150,9],[200,10]];if(d>=200)return 10;
   for(let i=1;i<T.length;i++)if(d<=T[i][0]){const[a,x]=T[i-1],[b,y]=T[i];return x+(y-x)*(d-a)/(b-a);}return 10;}
-const SORTF={total:e=>-e.total,snow:e=>-(e.qa*10+e.nw),new:e=>-(e.nw*10+e.dayS),depth:e=>-Math.max(e.dep,e.depB),sky:e=>-(e.snowH*2+e.sun-e.rain*2-e.fog)/e.nH,wind:e=>e.g,near:e=>e.tt.m};
+const SORTF={total:e=>-e.total,snow:e=>-(e.qa*10+(e.nw??0)),new:e=>-(e.dayTotal??-1),depth:e=>-Math.max(e.dep??-1,e.depB??-1),sky:e=>-(e.snowH*2+e.sun-e.rain*2-e.fog)/e.nH,wind:e=>e.g,near:e=>e.tt.m};
 
 /* ---- 候補 ---- */
 function pickCands(){
@@ -363,9 +476,9 @@ function pickCands(){
 async function refresh(){
   if(!S.db||!S.from){render();return;}
   const seq=++S.seq;S.cands=pickCands();
-  if(!S.cands.length){render();setStatus("この時間で行けるスキー場がありません");return;}
+  if(!S.cands.length){render();setStatus("該当なし");return;}
   setStatus(`${S.cands.length}か所の予報を取得中…`);render();
-  try{await ensureElev(S.cands);if(seq!==S.seq)return;await ensureWx(S.cands);if(seq!==S.seq)return;setStatus("");}
+  try{await ensureElev(S.cands);if(seq!==S.seq)return;await ensureWx(S.cands);if(seq!==S.seq)return;setStatus(S.cands.some(r=>S.W[r.id]&&Date.now()-S.W[r.id].t>SH_FRESH)?"予報更新待ち":"");}
   catch(e){const old=S.cands.some(r=>S.W[r.id]);setStatus((S.wxBlock?e.message:"取得できませんでした（"+e.message+"）")+(old?"。前に取った予報を出しています":""),true);}
   render();fitMap();measureTT();
 }
@@ -378,16 +491,19 @@ function initMap(){
   map.on("contextmenu",async e=>{const p=[+e.latlng.lat.toFixed(5),+e.latlng.lng.toFixed(5)];setFrom(p,"指定した場所");const n=await placeName(p);if(n&&S.from===p){S.fromName=n;LS.set("skiFromName",n);showFrom();}});
 }
 let fitted="";
-function fitMap(){if(S.q)return;const k=S.from+"|"+S.lim;if(fitted===k||!S.cands.length)return;fitted=k;
+function fitMap(){if(S.q||$("map").hidden)return;const k=S.from+"|"+S.lim;if(fitted===k||!S.cands.length)return;fitted=k;
   const b=L.latLngBounds([S.from,...S.cands.map(r=>r.c)]);map.fitBounds(b,{padding:[20,20]});}
 function rowHtml(e,i){
-    const lbl=S.q?"total":S.sort;
-    const sc=lbl==="total"?`${Math.round(e.total*10)/10}<small>点</small>`:lbl==="near"?`${fmtMin(e.tt.m)}`:`${Math.round(e.total*10)/10}<small>点</small>`;
-    return`<div class="row${i<3&&!S.q?" top3":""}" data-id="${esc(e.r.id)}"><span class="rk">${i+1}</span>`+
-      `<span class="nm">${esc(e.r.name)}<small>${S.from?(e.tt.ok?"":"約")+fmtMin(e.tt.m):""}</small></span><span class="sc">${sc}</span>`+
-      `<span class="ln"><span class="qs">${e.qs[0].map(qChip).join("")}</span><span>新雪<b>${e.nw}</b>cm${e.dayS>=1?`<span class="mut">（日中+${e.dayS}）</span>`:""}</span><span>積雪<b>${Math.max(e.dep,e.depB)}</b>cm</span>`+
-      `<span>${wxIcon(e.code)}<b>${e.tmin}〜${e.tmax}°</b>${e.rain?'<span class="warn"> 雨</span>':""}</span>`+
-      `<span class="${e.g>=15?"warn":""}">風${e.wm}m<span class="mut">（瞬間${e.g}）</span></span>${e.road?`<span class="${e.road==="冷え込み"?"":"warn"}">${e.road}</span>`:""}</span></div>`;
+ const lbl=S.q?"total":S.sort;
+ const sc=e.op.blocked?"—":lbl==="near"?fmtMin(e.tt.m):`${Math.round(e.total*10)/10}<small>点</small>`;
+ const qs=e.qs[0],quality=qs.every(q=>q?.k===qs[0]?.k)?qChip(qs[0]):qs.map(qChip).join("");
+ const depth=e.P.length>1?"上"+fmtCM(e.dep)+" / 下"+fmtCM(e.depB):fmtCM(e.depB);
+ return `<div class="row${i<3&&!S.q&&!e.op.blocked?" top3":""}" data-id="${esc(e.r.id)}"><span class="rk">${i+1}</span>`+
+ `<span class="nm">${esc(e.r.name)}<small>${S.from?(e.tt.ok?"":"約")+fmtMin(e.tt.m):""}</small></span><span class="sc">${sc}</span>`+
+ `<div class="ln"><div class="opline">${badge(e.op)}<span class="qs">${quality}</span></div>`+
+ `<div class="metrics"><div class="metric"><small>日降雪</small><b>${fmtCM(e.dayTotal)}</b></div><div class="metric"><small>朝まで</small><b>${fmtCM(e.nw)}</b></div><div class="metric"><small>8時予想積雪</small><b>${depth}</b></div></div>`+
+ `<div class="wxline"><span>${wxIcon(e.code)}<b>${e.tmin}〜${e.tmax}°</b>${e.rain?' <span class="warn">雨</span>':""}</span>`+
+ `<span class="${e.g>=15?"warn":""}">風${e.wm}m / 瞬${e.g}m</span>${e.road?`<span class="${e.road==="冷え込み"?"":"warn"}">${e.road}</span>`:""}<span class="wxage">${esc(e.age)}</span></div></div></div>`;
 }
 function drawMarks(items){
   mks.forEach(m=>m.remove());mks=[];
@@ -398,7 +514,7 @@ function drawMarks(items){
 function renderSearch(){
   const list=$("list"),L2=S.qList;
   list.innerHTML=L2.map((r,i)=>{const e=evalDay(r,S.day);if(e)return rowHtml(e,i);
-    return`<div class="row" data-id="${esc(r.id)}"><span class="rk">${i+1}</span><span class="nm">${esc(r.name)}<small>${S.from?"約"+fmtMin(r.est):""}</small></span><span class="sc"></span><span class="ln mut">リフト${r.n}本・予報を取得中…</span></div>`;}).join("")||
+    return`<div class="row" data-id="${esc(r.id)}"><span class="rk">${i+1}</span><span class="nm">${esc(r.name)}<small>${S.from?"約"+fmtMin(r.est):""}</small></span><span class="sc"></span><span class="ln mut">${badge(opInfo(r,S.day))} 地図登録リフト${r.n}本・予報未取得</span></div>`;}).join("")||
     `<div class="mut" style="padding:8px 10px">「${esc(S.q)}」に合うスキー場がありません</div>`;
   drawMarks(L2);
   if(S.open)drawDetail();
@@ -409,10 +525,10 @@ function render(){
   if(!S.from){list.innerHTML="";mks.forEach(m=>m.remove());mks=[];return;}
   const lim=+S.lim*60;
   const ev=S.cands.map(r=>evalDay(r,S.day)).filter(e=>e&&e.tt.m<=lim);
-  ev.sort((a,b)=>SORTF[S.sort](a)-SORTF[S.sort](b));
+  ev.sort((a,b)=>Number(a.op.blocked)-Number(b.op.blocked)||SORTF[S.sort](a)-SORTF[S.sort](b));
   S.ev=ev;
   list.innerHTML=ev.map((e,i)=>rowHtml(e,i)).join("")||
-    (S.cands.length&&!Object.keys(S.W).length?"":`<div class="mut" style="padding:8px 10px">表示できるスキー場がありません</div>`);
+    (S.cands.length&&!Object.keys(S.W).length?"":`<div class="mut" style="padding:8px 10px">予報未取得</div>`);
   drawMarks(ev.map(e=>e.r));
   if(S.open)drawDetail();
 }
@@ -428,8 +544,8 @@ function sortChips(){$("sorts").innerHTML=SORTS.map(([k,t])=>`<button class="btn
 /* ---- 詳細 ---- */
 function openDetail(id){S.open=id;$("detail").hidden=false;
   const r=S.cands.find(x=>x.id===id)||S.db.find(x=>x.id===id);
-  $("dl").innerHTML=`<div id="dA"></div><h3>コースマップ</h3><div id="cmap"></div><div class="cleg"><span><i style="background:${PC.g}"></i>初級</span><span><i style="background:${PC.r}"></i>中級</span><span><i style="background:${PC.b}"></i>上級</span><span><i style="background:${PC.f}"></i>非圧雪</span><span><i class="lift"></i>リフト</span><span><b style="display:inline-block;width:14px;height:14px;line-height:14px;text-align:center;border-radius:3px;background:#1a73e8;color:#fff;font-size:10px">P</b> 駐車場</span><span><b style="display:inline-block;width:14px;height:14px;border-radius:3px;background:#e8710a;vertical-align:-2px"></b> センターハウス</span><button class="btn" id="cBig">拡大</button>`+
-    `<a href="https://www.google.com/search?tbm=isch&q=${encodeURIComponent(r.name)}+%E3%82%B3%E3%83%BC%E3%82%B9%E3%83%9E%E3%83%83%E3%83%97" target="_blank" rel="noopener" style="margin-left:auto">公式のコースマップ</a></div><div id="cname"></div><div id="dB"></div>`;
+  $("dl").innerHTML=`<div id="dA"></div><div id="dB"></div><h3 id="courseHead">コースマップ</h3><div id="cmap"></div><div class="cleg"><span><i style="background:${PC.g}"></i>初級</span><span><i style="background:${PC.r}"></i>中級</span><span><i style="background:${PC.b}"></i>上級</span><span><i style="background:${PC.f}"></i>非圧雪</span><span><i class="lift"></i>リフト</span><span><b style="display:inline-block;width:14px;height:14px;line-height:14px;text-align:center;border-radius:3px;background:#1a73e8;color:#fff;font-size:10px">P</b> 駐車場</span><span><b style="display:inline-block;width:14px;height:14px;border-radius:3px;background:#e8710a;vertical-align:-2px"></b> センターハウス</span><button class="btn" id="cBig">拡大</button>`+
+    `<a href="https://www.google.com/search?tbm=isch&q=${encodeURIComponent(r.name)}+%E3%82%B3%E3%83%BC%E3%82%B9%E3%83%9E%E3%83%83%E3%83%97" target="_blank" rel="noopener" style="margin-left:auto">公式のコースマップ</a></div><div id="cname"></div><div id="dC"></div>`;
   S.cbig=false;$("cBig").onclick=()=>{if(S.c3){c3Full(true);return;}S.cbig=!S.cbig;$("cBig").textContent=S.cbig?"戻す":"拡大";drawCourse2D(r);};
   $("dl").scrollTop=0;drawDetail();drawCourse(r);}
 // コースマップ：ゲレンデマップ風（地図の絵は出さない）。山頂が上・ふもとが下になるよう回す。
@@ -669,35 +785,40 @@ function drawDetail(){
   const e=evalDay(r,S.day),dl=$("dl"),d=dayStart(S.day),wd="日月火水木金土"[d.getDay()];
   const el=ELEV[r.id],base=el?el.base:[r.c[0],r.c[1]];
   let h=`<h2><span>${esc(r.name)}</span><button class="close" id="dClose" aria-label="閉じる">✕</button></h2>`;
-  h+=`<div class="mut" style="font-size:12px">${d.getMonth()+1}/${d.getDate()}(${wd})・リフト${r.n}本${el?`・山麓${el.base[2]}m${el.top[2]-el.base[2]>=80?`／山頂${el.top[2]}m`:""}`:""}${e?`・${e.tt.ok?"":"約"}${fmtMin(e.tt.m)}${e.tt.km?`（${e.tt.km}km）`:""}`:""}</div>`;
+  h+=`<div class="mut" style="font-size:12px">${d.getMonth()+1}/${d.getDate()}(${wd})・地図登録リフト${r.n}本${el?`・山麓${el.base[2]}m${el.top[2]-el.base[2]>=80?`／山頂${el.top[2]}m`:""}`:""}${e?`・${e.tt.ok?"":"約"}${fmtMin(e.tt.m)}${e.tt.km?`（${e.tt.km}km）`:""}`:""}</div>`;
   const q=encodeURIComponent(r.name);
+  h+=operationDetail(opInfo(r,S.day));
   h+=`<div class="acts"><a href="https://www.google.com/search?q=${q}+%E5%96%B6%E6%A5%AD%E7%8A%B6%E6%B3%81+%E7%A9%8D%E9%9B%AA" target="_blank" rel="noopener">営業状況・積雪</a>`+
     `<a href="https://www.google.com/search?q=${q}+%E3%83%A9%E3%82%A4%E3%83%96%E3%82%AB%E3%83%A1%E3%83%A9" target="_blank" rel="noopener">ライブカメラ</a>`+
     `<a href="https://www.google.com/search?q=${q}+%E3%83%AA%E3%83%95%E3%83%88%E5%88%B8" target="_blank" rel="noopener">リフト券</a>`+
-    `<a href="https://www.google.com/maps/dir/?api=1&destination=${base[0]},${base[1]}" target="_blank" rel="noopener">Googleマップで道順</a></div>`;
+    `<a href="https://www.google.com/maps/dir/?api=1&destination=${base[0]},${base[1]}" target="_blank" rel="noopener">経路</a><a href="#courseHead" class="jumpMap">コースマップ</a></div>`;
   $("dA").innerHTML=h;h="";
   if(e){
-    h+=`<h3>雪</h3><div class="tb" style="grid-template-columns:3.2em repeat(3,1fr) 1.2fr 1.2fr"><span></span><small>朝</small><small>昼</small><small>午後</small><small>積雪</small><small>新雪</small>`+
-      e.P.map((p,j)=>{const i8=Math.round((dayStart(S.day).getTime()/1000+8*3600-p.time[0])/3600);let n=0;for(let k=Math.max(0,i8-24);k<=i8;k++)n+=p.snow[k]||0;
-        return`<small>${p.nm}<br>${p.e}m</small>`+e.qs[j].map(x=>`<b>${x?`<span class="q q-${x.k}">${QSH[x.k]}</span>`:"—"}</b>`).join("")+`<b>${Math.round((p.depth[i8]||0)*100)}cm</b><b>${Math.round(n)}cm</b>`;}).join("")+`</div>`;
+    h+=`<h3>積雪・降雪予報</h3><div class="wxage">${esc(e.age)}・JST</div>`+
+      `<div class="snow-grid"><span></span><small>8時積雪</small><small>朝まで24h</small><small>日降雪</small>`+
+      e.P.map((p,j)=>`<b class="point">${p.nm}<br><small>${p.e}m</small></b><b>${fmtCM(e.snow[j].depth)}</b><b>${fmtCM(e.snow[j].morning)}</b><b>${fmtCM(e.snow[j].day)}</b>`).join("")+`</div>`+
+      e.P.map((p,j)=>`<div class="qual-row"><strong>${p.nm} 雪質</strong>`+e.qs[j].map((q,i)=>`<span>${["朝","昼","午後"][i]} ${qChip(q)}</span>`).join("")+`</div>`).join("")+
+      `<div class="note">朝まで＝前日8時〜当日8時 / 日降雪＝0〜24時<br>人工雪・圧雪は未反映</div>`;
     const warn=[];
-    if(e.rain)warn.push(`雨の時間あり（${e.rain}時間）`);if(e.fog)warn.push("霧で見通しが悪い時間あり");if(e.road==="雪道")warn.push("朝、ふもとの道に雪：スタッドレス・チェーン");else if(e.road==="凍結注意")warn.push("朝、ふもとの道が凍っているかも");
+    if(e.rain)warn.push(`雨（${e.rain}時間）`);if(e.fog)warn.push("霧・視界不良");if(e.road==="雪道")warn.push("山麓：雪道・冬装備");else if(e.road==="凍結注意")warn.push("山麓：路面凍結注意");
     if(warn.length)h+=`<div class="warn" style="font-size:12px;margin-top:6px">`+warn.map(esc).join("<br>")+`</div>`;
     // 時間ごと
-    const P=e.P,t0=dayStart(S.day).getTime()/1000,ix=(w,hr)=>Math.round((t0+hr*3600-w.time[0])/3600);
+    const P=e.P,t0=dayEpoch(S.day),ix=(w,hr)=>Math.round((t0+hr*3600-w.time[0])/3600);
     h+=`<h3>時間ごと（${P[0].nm}）</h3><div class="hr">`;for(let hr=6;hr<=18;hr++){const w=P[0],i=ix(w,hr);if(i<0||i>=w.time.length)continue;const sn=w.snow[i]||0,rn=w.rain[i]||0;
       h+=`<span><small>${hr}時</small>${wxIcon(w.code[i],18)}<b>${Math.round(w.temp[i])}°</b><i>${sn>=0.5?Math.round(sn*10)/10+"cm":rn>=0.3?`<span class="warn">${Math.round(rn*10)/10}mm</span>`:""}</i><em class="${(w.gust[i]||0)>=15?"w":""}">${Math.round(w.wind[i]||0)}m</em></span>`;}
     h+=`</div>`;
-  }else h+=`<div class="mut">予報を取得中です</div>`;
+  }else h+=`<div class="mut">予報未取得</div>`;
+  $("dB").innerHTML=h;h="";
   // 1週間：日ごとの総合と雪
   const wk=[];for(let k=0;k<NDAY;k++)wk.push(evalDay(r,k));
-  const best=wk.reduce((b,x,i)=>x&&(b<0||x.total>wk[b].total)?i:b,-1);
+  const best=wk.reduce((b,x,i)=>x&&!x.op.blocked&&(b<0||x.total>wk[b].total)?i:b,-1);
   h+=`<h3>この先2週間</h3><div class="wk">`+wk.map((x,k)=>{const d=dayStart(k),w="日月火水木金土"[d.getDay()],cls=isHol(d)||d.getDay()===0||yearEnd(d)?"hol":d.getDay()===6?"sat":"";
     if(!x)return`<div>${d.getMonth()+1}/${d.getDate()}<br>—</div>`;
-    return`<div class="${k===S.day?"sel":""}${k===best?" best":""}${k>=7?" far2":k>=4?" far":""}" data-k="${k}">${d.getMonth()+1}/${d.getDate()}<span class="${cls}">(${w})</span><br>${wxIcon(x.code,18)}<b>${Math.round(x.total)}点</b>${qChip(x.qs[0][0])}<br>新${x.nw}cm<br><span class="${x.g>=15?"warn":""}">瞬${x.g}m</span></div>`;}).join("")+`</div>`;
-  h+=`<div class="note">雪質・積雪は天気予報からの予想（目安）。5日目以降は外れやすく、8日目以降は大まかな傾向だけ。片道の時間は渋滞なし。営業しているか・コースの状況は公式で確認してください</div>`;
-  $("dB").innerHTML=h;
+    return`<div class="${k===S.day?"sel":""}${k===best?" best":""}${k>=7?" far2":k>=4?" far":""}" data-k="${k}">${d.getMonth()+1}/${d.getDate()}<span class="${cls}">(${w})</span><br>${wxIcon(x.code,18)}<b>${Math.round(x.total)}点</b>${qChip(x.qs[0][0])}<br>日${fmtCM(x.dayTotal)}<br><span class="${x.g>=15?"warn":""}">瞬${x.g}m</span></div>`;}).join("")+`</div>`;
+  h+=`<div class="note">気象モデル予測・5日目以降は精度低下。所要時間は渋滞なし。営業・積雪実測は公式情報を確認。</div>`;
+  $("dC").innerHTML=h;
   $("dClose").onclick=closeDetail;
+  dl.querySelector(".jumpMap").onclick=e=>{e.preventDefault();$("courseHead").scrollIntoView({block:"start"});};
   dl.querySelectorAll(".wk div[data-k]").forEach(b=>b.onclick=()=>{S.day=+b.dataset.k;dayChips();render();});
 }
 function closeDetail(){S.open=null;$("detail").hidden=true;c3Dispose();}
@@ -716,7 +837,11 @@ const hh=()=>document.documentElement.style.setProperty("--hh",$("hdr").offsetHe
 
 $("lim").value=S.lim;$("small").checked=!!S.small;
 dayChips();sortChips();hh();initMap();showFrom();
-loadDb().then(loadWxCache).then(()=>{if(S.from)refresh();locate();}).catch(e=>setStatus("スキー場の一覧が読めません（"+e.message+"）",true));
-setInterval(()=>{if(!document.hidden&&S.from)refresh();},30*60e3);
+function setMapVisible(v){$("map").hidden=!v;$("mapToggle").setAttribute("aria-expanded",String(v));$("mapToggle").textContent=v?"地図を隠す ▴":"地図を表示 ▾";LS.set("skiMapVisible",v);
+ if(v){requestAnimationFrame(()=>{map.invalidateSize();fitted="";if(S.q&&S.qList.length){map.fitBounds(L.latLngBounds(S.qList.map(r=>r.c)),{padding:[30,30],maxZoom:11});}else fitMap();});}}
+setMapVisible(LS.get("skiMapVisible",true));
+$("mapToggle").onclick=()=>setMapVisible($("map").hidden);
+Promise.all([loadDb(),loadStatus()]).then(loadWxCache).then(()=>{if(S.from)refresh();locate();}).catch(e=>setStatus("スキー場の一覧が読めません（"+e.message+"）",true));
+setInterval(async()=>{if(!document.hidden&&S.from){await loadStatus();refresh();}},30*60e3);
 </script>
 </body></html>

@@ -1,0 +1,54 @@
+# Refresh dated ski-resort bulletins separately from the weather feed.
+name: ski status
+on:
+  schedule:
+    - cron: "42 */6 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: ski-status
+  cancel-in-progress: false
+jobs:
+  fetch:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python tools/test_update_ski_status.py
+      - name: Read existing published data
+        shell: bash
+        run: |
+          set -euo pipefail
+          if git ls-remote --exit-code origin refs/heads/status-data >/dev/null; then
+            git fetch --depth=1 origin status-data
+            git show FETCH_HEAD:ski-status.json > /tmp/previous-status.json
+          else
+            rc=$?
+            test "$rc" -eq 2
+          fi
+      - name: Refresh official reports
+        shell: bash
+        run: |
+          set -euo pipefail
+          args=(--seed ski-status.json --out /tmp/ski-status.json)
+          if test -f /tmp/previous-status.json; then args+=(--previous /tmp/previous-status.json); fi
+          python tools/update_ski_status.py "${args[@]}"
+      - name: Publish changed snapshot
+        shell: bash
+        run: |
+          set -euo pipefail
+          if test -f /tmp/previous-status.json && cmp -s /tmp/previous-status.json /tmp/ski-status.json; then
+            echo 'No new dated reports'; exit 0
+          fi
+          mkdir /tmp/status-pub && cd /tmp/status-pub
+          git init -q -b status-data
+          cp /tmp/ski-status.json .
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add ski-status.json && git commit -qm "ski status $(date -u +%FT%TZ)"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" status-data

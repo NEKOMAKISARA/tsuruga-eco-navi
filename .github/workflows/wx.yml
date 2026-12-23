@@ -1,15 +1,36 @@
 # スキー場の天気予報をまとめて取り、wx-data ブランチの wx.json に置く（カワサキサーチ ski.html が読む）
+# 6時間ごと（1日4回）に抑え、18日分×849地点でも無料枠の余裕を確保。
+# 全地点が取得・検証できた時だけ公開。失敗時は前回ファイルを残す。
 # 毎回1コミットで上書きするので履歴は増えない
 name: wx
 on:
   schedule:
-    - cron: "17 */3 * * *"
+    - cron: "17 */6 * * *"
   workflow_dispatch:
+  pull_request:
+    paths:
+      - 'tools/fetch_wx.py'
+      - 'tools/test_fetch_wx.py'
+      - '.github/workflows/wx.yml'
 permissions:
-  contents: write
-concurrency: wx
+  contents: read
 jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m unittest discover -s tools -p test_fetch_wx.py
   fetch:
+    needs: test
+    # PRや検証ブランチでは公開データを一切更新しない。
+    if: github.event_name != 'pull_request' && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    permissions:
+      contents: write
+    concurrency: wx
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:

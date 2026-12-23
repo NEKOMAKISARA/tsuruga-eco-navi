@@ -1,51 +1,177 @@
-"""全国のスキー場の天気予報（Open-Meteo）をまとめて取り、wx.json にする。GitHub Actions が3時間ごとに実行する。
-ページ（ski.html）はこのファイルを読むので、開く人や回数が増えても Open-Meteo への問い合わせは増えない。
+"""全国のスキー場の予報を Open-Meteo から取得し、wx.json にまとめる。
 
 使い方: python tools/fetch_wx.py [出力先 wx.json]
-地点はページと同じ: 山頂と山麓（差が80m未満なら山麓だけ）。ski.json の6番目の要素（make_ski_elev.py）を使う。
-出力: {"t": 作った時刻(unix秒), "t0": 最初の時刻, "n": 時間数, "s": {id: [[地点名, 標高, 気温×10, 降雪cm×10, 雨mm×10, 天気コード, 風×10, 瞬間風×10, 積雪cm], ...]}}
+山頂・山麓の地点、配列の形式と単位は ski.html と互換に保つ。
+降雪 cm×10、雨 mm×10、気温/風×10、積雪 cm（Open-Meteo の m×100）。
 """
-import json, os, sys, time, urllib.request, urllib.error
+import json
+import math
+import os
+import sys
+import tempfile
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
 NDAY, PAST = 16, 2
-ROOT = os.path.join(os.path.dirname(__file__), "..")
-OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "wx.json")
-d = json.load(open(os.path.join(ROOT, "ski.json"), encoding="utf-8"))
-pts = []
-for r in d["s"]:
-    e = r[5] if len(r) > 5 else None
-    if not e: continue
-    rid = f"{r[0]}@{r[1]},{r[2]}"
-    top, base = (e[0] / 1e5, e[1] / 1e5, e[2]), (e[3] / 1e5, e[4] / 1e5, e[5])
-    if top[2] - base[2] >= 80: pts.append((rid, "山頂", top))
-    pts.append((rid, "山麓", base))
-print("地点", len(pts), flush=True)
-VARS = "temperature_2m,snowfall,rain,weather_code,wind_speed_10m,wind_gusts_10m,snow_depth"
-out, t0, n = {}, None, None
-for i in range(0, len(pts), 40):
-    ch = pts[i:i + 40]
-    u = ("https://api.open-meteo.com/v1/forecast?latitude=" + ",".join(f"{p[2][0]:.4f}" for p in ch)
-         + "&longitude=" + ",".join(f"{p[2][1]:.4f}" for p in ch) + "&elevation=" + ",".join(str(p[2][2]) for p in ch)
-         + f"&hourly={VARS}&past_days={PAST}&forecast_days={NDAY}&timezone=Asia%2FTokyo&timeformat=unixtime&wind_speed_unit=ms")
-    for t in range(6):
+BATCH_SIZE = 30
+BATCH_PAUSE = 8
+MAX_ATTEMPTS = 4
+RETRY_DELAYS = (15, 30, 60)
+ROOT = Path(__file__).resolve().parent.parent
+JST = timezone(timedelta(hours=9))
+VARS = (
+    "temperature_2m", "snowfall", "rain", "weather_code",
+    "wind_speed_10m", "wind_gusts_10m", "snow_depth",
+)
+
+
+class QuotaError(RuntimeError):
+    """しばらく再試行しても回復しない時間/日単位の利用上限。"""
+
+
+def locations(resorts):
+    pts = []
+    for r in resorts:
+        e = r[5] if len(r) > 5 else None
+        if not e:
+            continue
+        rid = f"{r[0]}@{r[1]},{r[2]}"
+        top = (e[0] / 1e5, e[1] / 1e5, e[2])
+        base = (e[3] / 1e5, e[4] / 1e5, e[5])
+        if top[2] - base[2] >= 80:
+            pts.append((rid, "山頂", top))
+        pts.append((rid, "山麓", base))
+    if not pts or len({(rid, nm) for rid, nm, _ in pts}) != len(pts):
+        raise ValueError("地点なし、または重複地点")
+    return pts
+
+
+def url_for(batch, today):
+    # JSTの深夜0時を途中でまたいでも、全バッチの日時範囲を同じにする。
+    query = {
+        "latitude": ",".join(f"{p[2][0]:.4f}" for p in batch),
+        "longitude": ",".join(f"{p[2][1]:.4f}" for p in batch),
+        "elevation": ",".join(str(p[2][2]) for p in batch),
+        "hourly": ",".join(VARS),
+        "start_date": (today - timedelta(days=PAST)).isoformat(),
+        "end_date": (today + timedelta(days=NDAY - 1)).isoformat(),
+        "timezone": "Asia/Tokyo",
+        "timeformat": "unixtime",
+        "wind_speed_unit": "ms",
+    }
+    return "https://api.open-meteo.com/v1/forecast?" + urllib.parse.urlencode(query)
+
+
+def fetch_json(url, opener=None, pause=None):
+    opener = opener or urllib.request.urlopen
+    pause = pause or time.sleep
+    for attempt in range(MAX_ATTEMPTS):
         try:
-            res = json.load(urllib.request.urlopen(u, timeout=60)); break
-        except urllib.error.HTTPError as e:
-            msg = e.read().decode("utf-8", "replace")
-            print("retry", e.code, msg[:120], flush=True)
-            if "Hourly" in msg or "Daily" in msg: sys.exit("上限: " + msg)
-            time.sleep(30 * (t + 1))
-        except Exception as e:
-            print("retry", e, flush=True); time.sleep(30 * (t + 1))
-    else:
-        sys.exit("取得できません")
-    if not isinstance(res, list): res = [res]
-    for (rid, nm, p), x in zip(ch, res):
-        h = x["hourly"]
-        if t0 is None: t0, n = h["time"][0], len(h["time"])
-        q = lambda a, k=10: [None if v is None else round(v * k) for v in a]
-        out.setdefault(rid, []).append([nm, p[2], q(h["temperature_2m"]), q(h["snowfall"]), q(h["rain"]), h["weather_code"],
-                                        q(h["wind_speed_10m"]), q(h["wind_gusts_10m"]), q(h["snow_depth"], 100)])
-    print(i + len(ch), "/", len(pts), flush=True)
-    time.sleep(6)   # 1分あたりの上限（600）に当たらないように
-json.dump({"t": int(time.time()), "t0": t0, "n": n, "s": out}, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
-print("書き出し", OUT, os.path.getsize(OUT) // 1024, "KB")
+            with opener(url, timeout=45) as response:
+                return json.load(response)
+        except urllib.error.HTTPError as exc:
+            msg = exc.read().decode("utf-8", "replace")
+            if exc.code == 429:
+                why = msg.lower()
+                # 日次・時間単位の枠超過時はリトライせず、前回の公開データを残す。
+                if any(word in why for word in ("daily", "hourly", "per day", "per hour", "monthly")):
+                    raise QuotaError("Open-Meteo quota: " + msg[:200]) from exc
+            elif exc.code < 500 and exc.code != 408:
+                raise
+            print("retry", exc.code, msg[:120], flush=True)
+            retry_after = exc.headers.get("Retry-After", "") if exc.headers else ""
+            delay = int(retry_after) if retry_after.isdigit() else 0
+            if delay > 60:
+                raise QuotaError("Open-Meteo retry-after >60s") from exc
+        except (OSError, ValueError) as exc:
+            print("retry", exc, flush=True)
+            delay = 0
+        if attempt + 1 == MAX_ATTEMPTS:
+            raise RuntimeError("Open-Meteo: 取得できません")
+        pause(max(delay, RETRY_DELAYS[attempt]))
+    raise AssertionError("unreachable")
+
+
+def validate_point(item, expected_times):
+    if not isinstance(item, dict) or not isinstance(item.get("hourly"), dict):
+        raise ValueError("不正な予報地点")
+    h = item["hourly"]
+    if h.get("time") != expected_times:
+        raise ValueError("予報の時刻範囲不一致")
+    for name in VARS:
+        values = h.get(name)
+        if not isinstance(values, list) or len(values) != len(expected_times):
+            raise ValueError(f"予報配列不一致: {name}")
+        if any(v is not None and (type(v) not in (int, float) or not math.isfinite(v)) for v in values):
+            raise ValueError(f"予報値不正: {name}")
+    # 欠測のnullは0にせず、そのまま保持する。
+    return h
+
+
+def scaled(values, factor=10):
+    return [None if v is None else round(v * factor) for v in values]
+
+
+def build_forecast(pts, today=None, fetch=None, pause=None):
+    today = today or datetime.now(JST).date()
+    fetch = fetch or fetch_json
+    pause = pause or time.sleep
+    t0 = int(datetime.combine(today - timedelta(days=PAST), datetime.min.time(), tzinfo=JST).timestamp())
+    n = (PAST + NDAY) * 24
+    expected_times = [t0 + 3600 * i for i in range(n)]
+    out = {}
+    for i in range(0, len(pts), BATCH_SIZE):
+        ch = pts[i:i + BATCH_SIZE]
+        res = fetch(url_for(ch, today))
+        if isinstance(res, dict):
+            res = [res]
+        if not isinstance(res, list) or len(res) != len(ch):
+            raise ValueError(f"地点数不一致: {i}")
+        for (rid, nm, p), x in zip(ch, res):
+            h = validate_point(x, expected_times)
+            out.setdefault(rid, []).append([
+                nm, p[2],
+                scaled(h["temperature_2m"]), scaled(h["snowfall"]),
+                scaled(h["rain"]), h["weather_code"],
+                scaled(h["wind_speed_10m"]), scaled(h["wind_gusts_10m"]),
+                scaled(h["snow_depth"], 100),
+            ])
+        print(i + len(ch), "/", len(pts), flush=True)
+        if i + len(ch) < len(pts):
+            pause(BATCH_PAUSE)
+    if sum(len(p) for p in out.values()) != len(pts):
+        raise ValueError("全地点を取得できませんでした")
+    return {"t": int(time.time()), "t0": t0, "n": n, "s": out}
+
+
+def write_atomic(out, data):
+    # 完成したJSONだけを置き換える。中断・失敗しても従来の出力は壊さない。
+    out = Path(out)
+    tmp = None
+    try:
+        with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=out.parent,
+                                         prefix=out.name + ".", delete=False) as f:
+            tmp = Path(f.name)
+            json.dump(data, f, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
+        os.replace(tmp, out)
+    finally:
+        if tmp is not None:
+            tmp.unlink(missing_ok=True)
+
+
+def main():
+    out = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "wx.json"
+    with (ROOT / "ski.json").open(encoding="utf-8") as f:
+        pts = locations(json.load(f)["s"])
+    print("地点", len(pts), flush=True)
+    data = build_forecast(pts)
+    write_atomic(out, data)
+    print("書き出し", out, out.stat().st_size // 1024, "KB")
+
+
+if __name__ == "__main__":
+    main()
