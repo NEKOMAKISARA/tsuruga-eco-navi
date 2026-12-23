@@ -598,6 +598,22 @@ header .bar{min-height:36px;margin-bottom:4px}
 @media(max-width:360px){header{padding-left:8px;padding-right:8px}.bar .ttl .brand-name{font-size:17px}.opts#filterRow{gap:4px}.home-control{font-size:11px}.home-control img,.home-control svg{width:19px;height:19px}#menuDock{padding-left:6px;padding-right:6px}#menuDock #sorts{gap:2px}#menuDock #sorts .menu-tile .menu-illustration{width:51px;height:51px;margin-left:-25.5px}#menuDock #sorts .menu-tile span{font-size:10px}.row.featured .nm{font-size:15px}}
 @media(min-width:560px){#menuDock{box-shadow:0 -5px 24px #396d9f31}}
 
+
+/* Quieter footer: compact original two-tone icons, still with the pop interaction. */
+#menuDock{border-radius:17px 17px 0 0;padding-top:0}
+#menuDock .dock-indicator{top:3px;font-size:9px}
+#menuDock #sorts{padding:8px 0 4px;gap:5px}
+#menuDock #sorts .menu-tile,#menuDock #sorts .menu-tile.on{height:63px;min-height:63px}
+#menuDock #sorts .menu-tile:before{inset:19px 0 0;border:0;background:transparent;box-shadow:none;border-radius:13px}
+#menuDock #sorts .menu-tile.on:before{background:#e2f3ff;box-shadow:none;border:0}
+#menuDock #sorts .menu-tile .menu-glyph{top:1px;width:35px;height:35px;margin-left:-17.5px;filter:none;transform-origin:50% 90%;pointer-events:none}
+#menuDock #sorts .menu-tile span{margin-bottom:6px;font-size:11px;color:#426887}
+#menuDock #sorts .menu-tile.on span{color:#167ac4}
+#menuDock #sorts .menu-tile.on .menu-glyph{animation:simpleHop .38s cubic-bezier(.2,.78,.32,1) both}
+@keyframes simpleHop{0%{transform:translateY(3px) scale(1.07,.87)}32%{transform:translateY(-8px) scale(.97,1.08)}66%{transform:translateY(1px) scale(1.06,.94)}100%{transform:translateY(0) scale(1)}}
+#list{padding-bottom:calc(93px + env(safe-area-inset-bottom))}
+@media(max-width:360px){#menuDock #sorts{gap:3px}#menuDock #sorts .menu-tile .menu-glyph{width:31px;height:31px;margin-left:-15.5px}#menuDock #sorts .menu-tile span{font-size:10px}}
+
 /* Responsive motion, only on deliberate navigation (not background forecast refreshes). */
 @keyframes panelEnter{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
 @keyframes cardEnter{from{opacity:.2;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
@@ -1044,7 +1060,18 @@ document.addEventListener("pointerdown",e=>{if(!$("days").hidden&&!e.target.clos
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("days").hidden){setCalendar(false,true);e.stopPropagation();}});
 const MENU_ART={total:"overall",snow:"quality",new:"fresh",depth:"depth",sky:"weather",wind:"wind",near:"distance"};
 function menuArt(key){return `<img class="menu-illustration" src="ski-assets/menu-${key}.webp" width="52" height="52" alt="" draggable="false">`;}
-function sortChips(){$("sorts").innerHTML=SORTS.map(([k,t])=>`<button class="btn menu-tile${k===S.sort?" on":""}" data-s="${k}" aria-pressed="${k===S.sort}">${menuArt(MENU_ART[k])}<span>${t}</span></button>`).join("");}
+// Compact, original two-tone navigation glyphs. Detail actions retain their illustrations.
+const SIMPLE_MENU={
+ total:'<path d="M4 32 17 9l8 13 6-8 13 18Z" fill="#b9e6ff"/><path d="m12 18 5-9 5 9-5-2Z" fill="#fff" stroke="none"/><path d="M4 32h40M26 32l6-6 4 6" fill="none"/>',
+ snow:'<g fill="none"><path d="M24 5v38M7.5 14l33 20M7.5 34l33-20M18 10l6 6 6-6M18 38l6-6 6 6M8 20l8-2 2-8M40 28l-8 2-2 8M8 28l8 2 2 8M40 20l-8-2-2-8"/><circle cx="24" cy="24" r="4" fill="#b9e6ff"/></g>',
+ new:'<path d="M5 34q7-10 15-3 8-12 16-2 7-2 9 7H5Z" fill="#b9e6ff"/><path d="M16 8v13M10 11l12 7M10 18l12-7M34 4v14M28 7l12 8M28 15l12-8" fill="none"/>',
+ depth:'<path d="M17 37V7q0-3 3-3h8q3 0 3 3v30Z" fill="#b9e6ff"/><path d="M17 12h7M17 20h5M17 28h7M17 36h5" fill="none"/><path d="M3 38q8-9 17-3 7-4 15-2 6-1 10 5Z" fill="#f5fbff"/>',
+ sky:'<circle cx="18" cy="18" r="9" fill="#b9e6ff"/><path d="M18 3v4M4 18h4M7 7l3 3M29 7l-3 3M18 29v4" fill="none"/><path d="M14 37h25a7 7 0 0 0 0-14 10 10 0 0 0-19-1 8 8 0 0 0-6 15Z" fill="#f5fbff"/>',
+ wind:'<path d="M6 14h27q9 0 9-6t-10-5M6 23h35M6 32h21q9 0 9 7t-13 3" fill="none"/><path d="M15 14h11M22 23h9" stroke="#7acdeb" stroke-width="4"/>',
+ near:'<path d="m5 11 12-5 14 6 12-5v32l-12 5-14-6-12 5Z" fill="#b9e6ff"/><path d="M17 6v32M31 12v32" fill="none"/><path d="M30 12q-7-9-14-3-6 7 8 19 11-11 6-16Z" fill="#f5fbff"/><circle cx="23" cy="15" r="3" fill="#b9e6ff"/>'
+};
+function simpleMenuIcon(key){return `<svg viewBox="0 0 48 48" width="48" height="48" class="menu-illustration menu-glyph" aria-hidden="true"><g stroke="#277cbb" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${SIMPLE_MENU[key]||SIMPLE_MENU.total}</g></svg>`;}
+function sortChips(){$("sorts").innerHTML=SORTS.map(([k,t])=>`<button class="btn menu-tile${k===S.sort?" on":""}" data-s="${k}" aria-pressed="${k===S.sort}">${simpleMenuIcon(k)}<span>${t}</span></button>`).join("");}
 
 /* ---- 詳細 ---- */
 // The selected resort's detail background is a snow-depth cross section.
