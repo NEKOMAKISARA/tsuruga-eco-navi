@@ -319,7 +319,7 @@ function opInfo(r,k){
  if(a.status==="closed")return {kind:"closed",label:k===0?"休場中":"休場中・当日未確認",blocked:true,raw:a,asOf};
  if(a.status==="partial"||a.status==="open"){
    const n=Number.isInteger(a.openCourses)?` ${a.openCourses}${Number.isInteger(a.totalCourses)?"/"+a.totalCourses:""}コース`:"";
-   return {kind:a.status,label:(k===0?"":"現在")+(a.status==="partial"?"一部滑走可":"営業中")+n,blocked:false,raw:a,asOf};
+   return {kind:a.status,label:(k===0?"":"現在")+(a.status==="partial"?(a.extent==="most"?"大部分滑走可":"一部滑走可"):"営業中")+n,blocked:false,raw:a,asOf};
  }
  return {...unknown,raw:a,asOf};
 }
