@@ -77,7 +77,7 @@ def fetch_json(url, opener=None, pause=None):
     pause = pause or time.sleep
     for attempt in range(MAX_ATTEMPTS):
         try:
-            with opener(url, timeout=45) as response:
+            with opener(url, timeout=20) as response:
                 return json.load(response)
         except urllib.error.HTTPError as exc:
             msg = exc.read().decode("utf-8", "replace")
