@@ -169,6 +169,36 @@ main{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
 @media (prefers-reduced-motion:no-preference){.row,.btn,.more,.acts a,.seg button,.day,.dnav button{transition:transform .18s cubic-bezier(.2,.85,.3,1.2),background-color .2s,color .2s}
  .btn:active,.more:active,.acts a:active,.seg button:active,.day:active,.dnav button:not(:disabled):active{transform:scale(.94)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
+
+/* オープン情報：既存の一覧・地図と独立したタブ */
+.view{grid-template-columns:repeat(3,84px)}
+.view button{width:84px;white-space:nowrap}
+.view::before{width:84px}.view.m::before{transform:translateX(84px)}.view.o::before{transform:translateX(168px)}
+body.openings-active{overflow:hidden}
+#openv{position:fixed;inset:0;max-width:520px;margin:auto;z-index:1050;background:var(--soft);overflow-y:auto;overscroll-behavior:contain;padding-bottom:calc(82px + env(safe-area-inset-bottom))}
+#openv .ov-head{position:sticky;top:0;padding:max(12px,env(safe-area-inset-top)) 12px 10px;background:#fff;border-bottom:1px solid var(--line);z-index:2}
+.ov-title{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ov-title h1{font-size:20px;line-height:1.3;margin:0}.ov-title button{border:1px solid var(--line);border-radius:8px;background:white;font-size:12px;padding:8px 12px;font-weight:700;color:var(--acc)}
+.ov-summary{color:var(--mut);font-size:12px;margin:6px 0 8px}
+.ov-filters{display:flex;gap:5px;overflow-x:auto;scrollbar-width:none;margin:8px 0}
+.ov-filters button{flex:none;border:1px solid var(--line);background:white;border-radius:8px;min-height:36px;padding:0 9px;font-size:12px;font-weight:700;white-space:nowrap}
+.ov-filters button[aria-pressed=true]{background:var(--tint);border-color:var(--acc);color:var(--acc)}
+.ov-controls{display:flex;align-items:center;gap:7px}
+.ov-controls input{width:100%;min-width:0;border:0;border-radius:8px;padding:9px;background:var(--soft);font-size:16px}
+.ov-controls select{flex:none;max-width:40%;font-size:12px;border:1px solid var(--line);background:white;border-radius:8px;padding:8px}
+.ov-legend{padding:8px 12px;color:var(--mut);font-size:11px}
+.ov-group{font-size:13px;font-weight:700;margin:10px 12px 5px;color:var(--mut)}
+.ov-row{margin:0 8px 6px;background:white;border:1px solid var(--line);border-radius:10px;padding:10px}
+.ov-top{display:grid;grid-template-columns:56px minmax(0,1fr) 62px;gap:8px;align-items:center}
+.ov-date{align-self:start;text-align:center;color:var(--acc);line-height:1.18}.ov-date strong{display:block;font-size:24px;font-family:var(--num);font-weight:600;white-space:nowrap}.ov-date small{font-size:10px;font-weight:700;color:var(--mut)}
+.ov-name{border:0;background:none;padding:0;text-align:left;font-weight:700;overflow-wrap:anywhere;font-size:14px;line-height:1.35;width:100%}
+.ov-state{display:block;font-size:11px;font-weight:700;margin-top:4px}
+.ov-count{text-align:right;white-space:nowrap;line-height:1.05;color:var(--acc)}.ov-count strong{font-family:var(--num);font-size:26px;font-weight:600}.ov-count small{display:block;font-size:10px;color:var(--mut);margin-top:3px}
+.ov-note{margin:7px 0 0 64px;color:var(--ink);font-size:11px;line-height:1.55;overflow-wrap:anywhere}
+.ov-meta{margin:5px 0 0 64px;color:var(--mut);font-size:10px;display:flex;flex-wrap:wrap;gap:4px 10px}.ov-meta a{color:var(--acc)}
+.ov-undated .ov-date strong{font-size:14px;line-height:26px;color:var(--mut)}
+@media(max-width:350px){.ov-top{grid-template-columns:48px minmax(0,1fr) 54px;gap:6px}.ov-note,.ov-meta{margin-left:54px}.ov-count strong{font-size:23px}}
+
 </style></head><body>
 <header id="hdr">
   <div class="bar"><b>カワサキサーチ</b><input id="q" type="search" placeholder="スキー場の名前" aria-label="スキー場の名前でさがす" enterkeyhint="search" autocomplete="off"></div>
@@ -177,7 +207,15 @@ main{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
 </header>
 <main><div id="status" role="status"></div><div id="list"></div><div id="cap"></div></main>
 <div id="mapv" hidden><div id="map"></div></div>
-<div class="view" id="view"><button type="button" data-v="l" aria-pressed="true">一覧</button><button type="button" data-v="m" aria-pressed="false">地図</button></div>
+<section id="openv" hidden aria-label="スキー場オープン情報">
+  <div class="ov-head"><div class="ov-title"><h1>オープン情報</h1><button type="button" id="ovReload">更新</button></div>
+  <div class="ov-summary" id="ovSummary" aria-live="polite">営業情報を読み込み中</div>
+  <div class="ov-filters" id="ovFilters" aria-label="営業状態"><button type="button" data-of="all" aria-pressed="true">すべて</button><button type="button" data-of="open" aria-pressed="false">滑走可</button><button type="button" data-of="planned" aria-pressed="false">開業予定</button><button type="button" data-of="closed" aria-pressed="false">休場</button><button type="button" data-of="unknown" aria-pressed="false">未確認</button></div>
+  <div class="ov-controls"><input id="ovQuery" type="search" placeholder="スキー場をさがす" aria-label="オープン情報のスキー場検索"><select id="ovSort" aria-label="オープン情報の並べ替え"><option value="asc">日付の早い順</option><option value="desc">日付の遅い順</option><option value="courses">滑走本数順</option></select></div></div>
+  <div class="ov-legend">今季の初滑走日／予定日。コース数は最新の公式発表。予定・未確認は実際の営業と区別して表示。</div>
+  <div id="ovRows"></div>
+</section>
+<div class="view" id="view"><button type="button" data-v="l" aria-pressed="true">一覧</button><button type="button" data-v="m" aria-pressed="false">地図</button><button type="button" data-v="o" aria-pressed="false">オープン情報</button></div>
 <div id="detail" hidden><div id="dl" role="dialog" aria-modal="true" aria-labelledby="dName"></div></div>
 <div class="back" id="cs" hidden><div class="dl" role="dialog" aria-modal="true" aria-label="さがす条件">
   <h2>さがす条件<button class="close" id="csX" type="button" aria-label="閉じる">✕</button></h2>
@@ -527,9 +565,99 @@ function fitMap(){if(!map||$("mapv").hidden)return;
   if(S.q){if(S.qList.length){const b=L.latLngBounds(S.qList.map(r=>r.c));if(S.from&&S.qList.length<=3)b.extend(S.from);map.fitBounds(b,{padding:[40,40],maxZoom:11});}return;}
   const k=S.from+"|"+S.lim;if(fitted===k||!S.cands.length)return;fitted=k;
   map.fitBounds(L.latLngBounds([S.from,...S.cands.map(r=>r.c)]),{padding:[24,24]});}
-function setView(v){const m=v==="m";$("mapv").hidden=!m;$("view").classList.toggle("m",m);
+
+/* ---- オープン情報 ---- */
+const openingState={filter:"all",query:"",sort:"asc",seed:{},ready:false,busy:false};
+const validOpeningDate=s=>typeof s==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(s)&&Number.isFinite(Date.parse(s));
+const safeOpeningLink=s=>typeof s==="string"&&/^https:\/\//i.test(s)?s:"";
+function openingRow(r,a,seed,today){
+  a=a||{};seed=seed||{};
+  const asOf=validOpeningDate(a.asOf)?a.asOf:null;
+  const age=asOf?(Date.parse(today)-Date.parse(asOf))/86400000:Infinity;
+  const first=validOpeningDate(a.openedOn)&&a.openedOn<=today?a.openedOn:validOpeningDate(seed.openedOn)&&seed.openedOn<=today?seed.openedOn:null;
+  const plan=validOpeningDate(a.plannedOpen)?a.plannedOpen:null;
+  const blocked=age>=0&&age<=7&&a.closedThrough&&today<=a.closedThrough&&(!a.closedFrom||today>=a.closedFrom);
+  let kind="unknown",label="営業未確認",date=first,dateLabel=first?"開業日":"日付未確認",count=null,previous=false;
+  if(age>=0&&age<=2&&(a.status==="partial"||a.status==="open")&&!blocked){
+    kind="open";label=a.status==="open"?"営業中":a.extent==="most"?"大部分滑走可":"一部滑走可";
+    count=Number.isInteger(a.openCourses)&&a.openCourses>=0?a.openCourses:null;
+    if(count===0){kind="closed";label="通常コース休場";}
+  }else if(a.status==="planned"&&plan&&age>=0&&age<=7&&plan>=today){
+    kind="planned";label=first?"再開予定":"開業予定";date=plan;dateLabel=label;count=0;
+  }else if(blocked||(age>=0&&age<=2&&a.status==="closed")){
+    kind="closed";label=first?"一時休場":"休場・延期";count=0;
+    if(!first&&plan){date=plan;dateLabel="予定日";}
+  }else if(a.status==="planned"&&plan){
+    date=plan;dateLabel=first?"再開予定日":"予定日";
+    label=plan<today?"予定日経過・未確認":"予定・要再確認";
+  }else if(a.status==="partial"||a.status==="open"){
+    label="営業要再確認";previous=Number.isInteger(a.openCourses)&&a.openCourses>=0;
+    if(previous)count=a.openCourses;
+  }else if(a.status==="closed"){label="休場情報・要再確認";}
+  const total=Number.isInteger(a.totalCourses)&&a.totalCourses>0&&count!==null&&a.totalCourses>=count?a.totalCourses:null;
+  return {r,a,seed,kind,label,date,dateLabel,first,plan,count,total,previous,asOf};
+}
+function openingRows(db,records,seed,today,filter,query,sort){
+  const q=norm(query||"");
+  const items=(db||[]).filter(r=>!q||r.key.includes(q)||(r.yk||"").includes(q)).map(r=>openingRow(r,records[r.name],seed[r.name],today));
+  const filtered=items.filter(x=>(filter==="all"?(q||records[x.r.name]||seed[x.r.name]):x.kind===filter));
+  return filtered.sort((a,b)=>{
+    if(sort==="courses"){
+      const diff=(b.kind==="open"&&b.count!==null?b.count:-1)-(a.kind==="open"&&a.count!==null?a.count:-1);
+      if(diff)return diff;
+    }
+    if(a.date&&b.date&&a.date!==b.date)return sort==="desc"?b.date.localeCompare(a.date):a.date.localeCompare(b.date);
+    if(a.date!==b.date)return a.date?-1:1;
+    const order={open:0,planned:1,closed:2,unknown:3};
+    return order[a.kind]-order[b.kind]||a.r.name.localeCompare(b.r.name,"ja");
+  });
+}
+const ovCountText=x=>x.count===null?"—":String(x.count)+(x.total?"/"+x.total:"");
+function renderOpenings(){
+  const st=openingState,today=dateKey(0),db=S.db||[],records=statusData.resorts;
+  const all=openingRows(db,records,st.seed,today,"all","","asc");
+  const rows=openingRows(db,records,st.seed,today,st.filter,st.query,st.sort);
+  const c=k=>all.filter(x=>x.kind===k).length;
+  const uncovered=Math.max(0,db.length-all.length);
+  $("ovSummary").textContent=(st.busy?"更新中 · ":"")+fmtDate(today)+" 現在　滑走可 "+c("open")+" / 予定 "+c("planned")+" / 休場 "+c("closed")+" / 未確認 "+(c("unknown")+uncovered)+" 件";
+  $("ovReload").disabled=st.busy;
+  if(!db.length){$("ovRows").innerHTML='<div class="empty"><p>スキー場情報を読み込み中です。</p></div>';return;}
+  if(!rows.length){$("ovRows").innerHTML='<div class="empty"><p>該当するスキー場はありません。</p></div>';return;}
+  let last=null,out="";
+  const stateClass={open:"op-partial",planned:"op-planned",closed:"op-closed",unknown:"op-unknown"};
+  for(const x of rows){
+    const a=x.a;const group=st.sort==="courses"?"滑走コース数順":x.date?fmtDate(x.date):"日付未確認";
+    if(group!==last){last=group;out+='<h2 class="ov-group">'+esc(group)+'</h2>';}
+    const src=safeOpeningLink(a.source);
+    const firstSrc=safeOpeningLink(a.openedSource||x.seed.source);
+    const dataUrl=src?'<a href="'+esc(src)+'" target="_blank" rel="noopener noreferrer">営業情報</a>':"";
+    const dateUrl=firstSrc&&firstSrc!==src?'<a href="'+esc(firstSrc)+'" target="_blank" rel="noopener noreferrer">開業日の出典</a>':"";
+    const observed=a.statusAt&&Number.isFinite(Date.parse(a.statusAt))?stamp(new Date(a.statusAt)):x.asOf?fmtDate(x.asOf):"";
+    const actual=x.first&&x.date!==x.first?"今季開業 "+fmtDate(x.first)+" · ":"";
+    const info=x.previous?"前回コース":x.kind==="planned"?"現在コース":"滑走コース";
+    out+='<article class="ov-row'+(x.date?'':' ov-undated')+'"><div class="ov-top"><div class="ov-date"><strong>'+esc(x.date?fmtDate(x.date):"未定")+'</strong><small>'+esc(x.dateLabel)+'</small></div><div><button class="ov-name" type="button" data-ov-id="'+esc(x.r.id)+'">'+esc(x.r.name)+'</button><span class="ov-state '+stateClass[x.kind]+'">'+esc(x.label)+'</span></div><div class="ov-count"><strong>'+esc(ovCountText(x))+'</strong><small>'+esc(info)+'</small></div></div>'+(a.note?'<p class="ov-note">'+esc(a.note)+'</p>':'')+'<div class="ov-meta"><span>'+esc(actual+(observed?observed+" 確認":"情報未取得"))+'</span>'+dataUrl+dateUrl+'</div></article>';
+  }
+  $("ovRows").innerHTML=out;
+}
+async function reloadOpenings(){
+  if(openingState.busy)return;
+  openingState.busy=true;renderOpenings();
+  try{
+    if(!openingState.ready){const res=await fetch("ski-opening-dates.json",{cache:"no-cache"});if(res.ok){const j=await res.json();if(j.resorts&&typeof j.resorts==="object"){openingState.seed=j.resorts;openingState.ready=true;}}}
+  }catch(e){}
+  try{await loadStatus();}catch(e){}
+  openingState.busy=false;renderOpenings();
+}
+$("ovFilters").addEventListener("click",e=>{const b=e.target.closest("[data-of]");if(!b)return;openingState.filter=b.dataset.of;for(const x of $("ovFilters").children)x.setAttribute("aria-pressed",String(x===b));renderOpenings();});
+$("ovQuery").addEventListener("input",e=>{openingState.query=e.target.value;renderOpenings();});
+$("ovSort").addEventListener("change",e=>{openingState.sort=e.target.value;renderOpenings();});
+$("ovReload").addEventListener("click",reloadOpenings);
+$("ovRows").addEventListener("click",e=>{const b=e.target.closest("[data-ov-id]");if(b)openDetail(b.dataset.ovId);});
+
+function setView(v){const m=v==="m",o=v==="o";$("mapv").hidden=!m;$("openv").hidden=!o;$("view").classList.toggle("m",m);$("view").classList.toggle("o",o);document.body.classList.toggle("openings-active",o);$("hdr").inert=o;document.querySelector("main").inert=o;
   for(const b of $("view").children)b.setAttribute("aria-pressed",String(b.dataset.v===v));
-  if(m){hh();initMap();map.invalidateSize();fitted="";fitMap();drawMarks();motion($("mapv"),[{opacity:0},{opacity:1}],{duration:220});}
+  if(o){renderOpenings();reloadOpenings();motion($("openv"),[{opacity:0,transform:"translateY(10px)"},{opacity:1,transform:"none"}],{duration:220});}
+  else if(m){hh();initMap();map.invalidateSize();fitted="";fitMap();drawMarks();motion($("mapv"),[{opacity:0},{opacity:1}],{duration:220});}
   else if(picking){picking=false;render();}}
 
 /* 動きは押した時だけ。裏で予報を取り直した時は動かさない */
@@ -966,8 +1094,8 @@ $("locBtn").onclick=()=>{locate(true);sheetClose("cs");};$("pickBtn").onclick=pi
 const hh=()=>document.documentElement.style.setProperty("--hh",$("hdr").offsetHeight+"px");addEventListener("resize",()=>{hh();if(map)map.invalidateSize();});
 
 S.loading=true;dayChips();hh();showFrom();render();
-Promise.all([loadDb(),loadStatus()]).then(loadWxCache).then(()=>{if(S.from)refresh();if(!LS.get("skiFromFixed",false)||!S.from)locate();}).catch(e=>{S.loading=false;setStatus("スキー場の一覧が読めません（"+e.message+"）",true);});
-setInterval(async()=>{if(!document.hidden&&S.from){await loadStatus();refresh();}},30*60e3);
+Promise.all([loadDb(),loadStatus()]).then(()=>{if(!$("openv").hidden)renderOpenings();return loadWxCache();}).then(()=>{if(S.from)refresh();if(!LS.get("skiFromFixed",false)||!S.from)locate();}).catch(e=>{S.loading=false;setStatus("スキー場の一覧が読めません（"+e.message+"）",true);});
+setInterval(async()=>{if(!document.hidden&&(S.from||!$("openv").hidden)){await loadStatus();if(!$("openv").hidden)renderOpenings();if(S.from)refresh();}},30*60e3);
 // 日付をまたいで開き直した時は、今日からの並びに直す
-let bootDay=dateKey(0);document.addEventListener("visibilitychange",()=>{if(document.hidden||dateKey(0)===bootDay)return;bootDay=dateKey(0);S.day=new Date(Date.now()+9*3600e3).getUTCHours()>=15?1:0;loadStatus().then(()=>S.from?refresh():render()).then(()=>showDay());});
+let bootDay=dateKey(0);document.addEventListener("visibilitychange",()=>{if(document.hidden||dateKey(0)===bootDay)return;bootDay=dateKey(0);S.day=new Date(Date.now()+9*3600e3).getUTCHours()>=15?1:0;loadStatus().then(()=>{if(!$("openv").hidden)renderOpenings();return S.from?refresh():render();}).then(()=>showDay());});
 </script></body></html>
