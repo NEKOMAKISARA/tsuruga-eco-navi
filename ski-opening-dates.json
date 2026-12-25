@@ -1,0 +1,137 @@
+{
+  "season": "2026-27",
+  "resorts": {
+    "白馬五竜": {
+      "openedOn": "2026-11-21",
+      "source": "https://www.vill.hakuba.nagano.jp/recommendation/26-27winter/"
+    },
+    "白馬47": {
+      "openedOn": "2026-11-21",
+      "source": "https://www.vill.hakuba.nagano.jp/recommendation/26-27winter/"
+    },
+    "白馬八方尾根": {
+      "openedOn": "2026-11-21",
+      "source": "https://www.vill.hakuba.nagano.jp/recommendation/26-27winter/"
+    },
+    "高峰マウンテンパークスキー場": {
+      "openedOn": "2026-11-23",
+      "source": "https://asama2000.com/2026/11/23/%E3%80%90%E3%81%8A%E7%9F%A5%E3%82%89%E3%81%9B%E3%80%91%E3%83%97%E3%83%AC%E3%82%AA%E3%83%BC%E3%83%97%E3%83%B3%E3%81%B8%E3%81%AE%E3%81%94%E6%9D%A5%E5%A0%B4%E3%81%82%E3%82%8A%E3%81%8C%E3%81%A8%E3%81%86/"
+    },
+    "たんばらスキーバーク": {
+      "openedOn": "2026-11-27",
+      "source": "https://prtimes.jp/main/html/rd/p/000001090.000055787.html"
+    },
+    "奥只見丸山スキー場": {
+      "openedOn": "2026-11-28",
+      "source": "https://www.iine-uonuma.jp/32539/"
+    },
+    "星野リゾート 猫魔スキー場": {
+      "openedOn": "2026-11-28",
+      "source": "https://www.nekoma.co.jp/liftguide/"
+    },
+    "ハンターマウンテン塩原スキー場": {
+      "openedOn": "2026-11-28",
+      "source": "https://prtimes.jp/main/html/rd/p/000001084.000055787.html"
+    },
+    "菅平高原太郎スキー場": {
+      "openedOn": "2026-11-28",
+      "source": "https://sugadaira-snowresort.com/1563/"
+    },
+    "栂池高原": {
+      "openedOn": "2026-12-01",
+      "source": "https://www.tsugaike.gr.jp/blog/0017611/"
+    },
+    "グランデコスノーリゾート": {
+      "openedOn": "2026-12-01",
+      "source": "https://grandecoresort.co.jp/snow/2026/11/27/info1127/"
+    },
+    "丸沼高原スキー場": {
+      "openedOn": "2026-12-03",
+      "source": "https://www.marunuma.jp/winter/14231/"
+    },
+    "かぐらエリア": {
+      "openedOn": "2026-12-02",
+      "source": "https://www.princehotels.co.jp/ski/kagura/informations/2026winter_open/"
+    },
+    "志賀高原 一の瀬ファミリースキー場": {
+      "openedOn": "2026-12-04",
+      "source": "https://www.shigakogen.gr.jp/ski-info-jpn.html"
+    },
+    "高天ヶ原マンモススキー場": {
+      "openedOn": "2026-12-04",
+      "source": "https://www.shigakogen.gr.jp/ski-info-jpn.html"
+    },
+    "志賀高原 熊の湯スキー場": {
+      "openedOn": "2026-11-21",
+      "source": "https://www.shigakogen.gr.jp/ski-info-jpn.html"
+    },
+    "焼額山スキー場": {
+      "openedOn": "2026-12-04",
+      "source": "https://www.shigakogen.gr.jp/ski-info-jpn.html"
+    },
+    "川場スキー場": {
+      "openedOn": "2026-12-05",
+      "source": "https://www.kawaba.co.jp/topics/9853/"
+    },
+    "竜王スキーパーク": {
+      "openedOn": "2026-12-05",
+      "source": "https://ryuoo.com/post-11929/"
+    },
+    "白樺2in1スキー場": {
+      "openedOn": "2026-11-27",
+      "source": "https://whitebirch.co.jp/winter-season/news/12-8%E3%82%B2%E3%83%AC%E3%83%B3%E3%83%87%E3%82%AA%E3%83%BC%E3%83%97%E3%83%B3%E3%81%97%E3%81%A6%E3%81%84%E3%81%BE%E3%81%99/"
+    },
+    "戸隠スキー場": {
+      "openedOn": "2026-12-22",
+      "source": "https://www.togakusi.com/ski/information/2026/open2026/"
+    },
+    "苗場スキー場": {
+      "openedOn": "2026-12-22",
+      "source": "https://niigata-kankou.or.jp/news/detail_125.html"
+    },
+    "タングラムスキーサーカス": {
+      "openedOn": "2026-12-22",
+      "source": "https://www.tangram.jp/ski/news/detail.php?CN=418412&date=20261218"
+    },
+    "白馬さのさか": {
+      "openedOn": "2026-12-23",
+      "source": "https://sanosaka.jp/12%E6%9C%8823%E6%97%A5%EF%BC%88%E6%B0%B4%EF%BC%89%E3%81%8B%E3%82%89%E3%81%AE%E9%99%90%E5%AE%9A%E3%82%AA%E3%83%BC%E3%83%97%E3%83%B3%E5%96%B6%E6%A5%AD%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6/"
+    },
+    "爺ガ岳スキー場": {
+      "openedOn": "2026-12-23",
+      "source": "https://jiigatake.com/news/26-27-open/"
+    },
+    "車山高原SKYPARKスキー場": {
+      "openedOn": "2026-12-23",
+      "source": "https://winter.kurumayama-skypark.com/archives/4605"
+    },
+    "パルコール嬬恋リゾート スキー & ホテル": {
+      "openedOn": "2026-12-23",
+      "source": "https://palcallresort.com/home/"
+    },
+    "菅平高原ダボスの岡スキー場": {
+      "openedOn": "2026-12-24",
+      "source": "https://sugadaira-snowresort.com/1639/"
+    },
+    "鹿島槍スキー場": {
+      "openedOn": "2026-12-24",
+      "source": "https://www.kashimayari.net/snow/topics/1854/"
+    },
+    "スノーパーク尾瀬戸倉": {
+      "openedOn": "2026-12-24",
+      "source": "https://hotel.ozetokura.co.jp/20261224_855/"
+    },
+    "ノルン水上": {
+      "openedOn": "2026-12-24",
+      "source": "https://norn.co.jp/winter/gerande/"
+    },
+    "サンメドウズ清里スキー場": {
+      "openedOn": "2026-12-24",
+      "source": "https://www.sunmeadows.co.jp/winter/"
+    },
+    "宝台樹スキー場": {
+      "openedOn": "2026-12-25",
+      "source": "https://hodaigi.jp/news-event/2176/"
+    }
+  }
+}
