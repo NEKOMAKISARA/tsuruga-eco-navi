@@ -839,6 +839,52 @@ body.theme-bttf.nav .tc-row{animation:tcPowerRow .26s ease-out both}
 @media(prefers-reduced-motion:reduce){body.theme-bttf #retroBoot,body.theme-bttf .tc-row{animation:none!important}body.theme-bttf #retroBoot{display:none!important}}
 
 @media(max-width:350px){body.theme-bttf .tc-row{grid-template-columns:70px minmax(0,1fr)}body.theme-bttf .tc-cell b{font-size:15px}body.theme-bttf .tc-cell.m b{font-size:13px}}
+/* Time-circuit faceplate: red engraved plaques, individual dark LED windows, lamps before hours. */
+@font-face{font-family:CircuitAlpha;src:url(data:font/woff;base64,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) format("woff");font-style:normal;font-weight:400;font-display:swap}
+body.theme-bttf #retroCircuits{gap:3px;position:relative}
+body.theme-bttf .tc-title{display:none}
+body.theme-bttf .tc-row{
+ display:grid;grid-template-columns:minmax(0,1fr);gap:3px;padding:4px 7px 3px;
+ background:repeating-linear-gradient(113deg,#ffffff09 0px,#ffffff09 1px,#0000000c 2px,#0000000c 4px),linear-gradient(150deg,#7c8281 0%,#4e5352 44%,#686b6a 100%);
+ border:1px solid #171a19;border-top-color:#b8bdbb;border-radius:3px;box-shadow:inset 0 -1px 0 #151716,0 1px 1px #0008;
+ --led:#ff5034;--ledglow:#ff4a2280;
+}
+body.theme-bttf .tc-row.present{--led:#77ff38;--ledglow:#51ff2180}
+body.theme-bttf .tc-row.departed{--led:#ffcc37;--ledglow:#ffbd2480}
+body.theme-bttf .tc-registers{grid-row:1;grid-template-columns:1.4fr .95fr 1.85fr .42fr .95fr .95fr;gap:5px;align-items:end}
+body.theme-bttf .tc-cell{background:none;border:0;box-shadow:none;padding:0;gap:3px;min-width:0}
+body.theme-bttf .tc-cell small{display:block;color:#f8eeed;background:linear-gradient(#791d1c,#4b1012);border:1px solid #481012;border-radius:1px;padding:1px 3px;align-self:center;font:800 8px/1 Arial,sans-serif;letter-spacing:.11em}
+body.theme-bttf .tc-cell b,body.theme-bttf .tc-cell.m b{
+ box-sizing:border-box;display:block;text-align:center;width:100%;font:400 clamp(16px,3.2vw,24px)/1 CircuitAlpha,ui-monospace,monospace;
+ padding:3px 1px 2px;border:1px solid #242525;border-top-color:#050505;border-bottom-color:#949b97;border-radius:2px;
+ background:linear-gradient(160deg,#090807,#0e1010);box-shadow:inset 0 2px 4px #000b;
+ letter-spacing:0;color:var(--led);text-shadow:0 0 5px var(--ledglow);font-synthesis:none
+}
+body.theme-bttf .tc-cell.ampm{grid-column:4;grid-row:1;display:grid;grid-template-rows:1fr 1fr;align-self:end;height:27px;gap:1px;padding:0;overflow:visible}
+body.theme-bttf .tc-cell:nth-child(4){grid-column:5;grid-row:1}
+body.theme-bttf .tc-cell:nth-child(5){grid-column:6;grid-row:1}
+body.theme-bttf .tc-cell.ampm span{flex-direction:column-reverse;gap:1px;font:800 7px/1 Arial,sans-serif;color:#fff;background:#661f1d;padding:0 1px}
+body.theme-bttf .tc-cell.ampm span::before{width:5px;height:5px;border-color:#282222;background:#201b1a;box-shadow:0 0 1px #555}
+body.theme-bttf .tc-cell.ampm span.on::before{background:var(--led);border-color:var(--led);box-shadow:0 0 5px var(--ledglow)}
+body.theme-bttf .tc-label{grid-row:2;justify-self:center;display:flex;flex-direction:row;gap:5px;align-items:center;background:#101110;border:1px solid #272827;border-radius:0;padding:1px 6px;color:#f5f4ee;font:800 9px/1 Arial,sans-serif;letter-spacing:.13em;white-space:nowrap}
+body.theme-bttf .tc-label small{font:700 8px/1 Arial,sans-serif;color:#ffdc95;margin:0}
+body.theme-bttf .tc-label small[hidden]{display:none!important}
+body.theme-bttf .tc-row::after{box-shadow:0 0 0 1px #353737}
+body.theme-bttf #retroDemoTag{position:absolute;right:17px;top:-18px;z-index:1}
+body.theme-bttf .nav-eco .spd,body.theme-bttf.night .nav-eco .spd{
+ grid-template-columns:auto auto;grid-template-rows:auto auto auto;gap:2px 6px;padding:5px 6px!important;border-radius:4px!important;
+ background:linear-gradient(#767b77,#444b47)!important;
+}
+body.theme-bttf .nav-eco .spd::before{content:"DIGITAL SPEEDOMETER";grid-column:1/3;font:800 8px/1 Arial,sans-serif;letter-spacing:.09em;color:#eee;text-shadow:none;background:#171918;padding:3px 4px;text-align:center}
+body.theme-bttf .nav-eco .spd .gset,body.theme-bttf .nav-eco .spd .lbar{display:none!important}
+body.theme-bttf .nav-eco .spd b#nvSpd{grid-column:2;grid-row:2;font:400 26px/1 CircuitAlpha,var(--num);color:#ffd35d;align-self:end;padding:4px 5px 2px;text-align:center}
+body.theme-bttf .nav-eco .spd>small{grid-column:2;grid-row:3;text-transform:uppercase;background:#171918;padding:3px 4px;font:800 8px/1 Arial,sans-serif;letter-spacing:.10em;color:#eaeaea}
+body.theme-bttf .retro-mph{grid-column:1;grid-row:2/4;min-width:74px;padding:4px 6px 3px;gap:1px;border:1px solid #151515;border-bottom-color:#989c98;background:#070707;justify-content:center}
+body.theme-bttf .nav-eco .spd .retro-mph b,body.theme-bttf.night .nav-eco .spd .retro-mph b{font:400 39px/1 CircuitAlpha,var(--num);color:#ff4a2d;text-shadow:0 0 6px #ff432a77}
+body.theme-bttf .retro-mph span{font:800 9px/1 Arial,sans-serif;letter-spacing:.15em;color:#f0e5df}
+@media(orientation:portrait){body.theme-bttf .tc-cell b,body.theme-bttf .tc-cell.m b{font-size:clamp(19px,6.1vw,27px)}}
+@media(orientation:landscape){body.theme-bttf .tc-cell b,body.theme-bttf .tc-cell.m b{font-size:clamp(17px,2.75vw,26px)}}
+@media(max-width:350px){body.theme-bttf .tc-registers{gap:3px}body.theme-bttf .tc-row{padding-inline:4px}body.theme-bttf .tc-cell small{font-size:7px}}
 </style>
 
 <div class="mapbox"><div id="map"><div id="mapNote" hidden></div><div id="rot"><div id="gmap"></div><div id="lmap" hidden></div></div></div></div>
@@ -878,9 +924,9 @@ body.theme-bttf.nav .tc-row{animation:tcPowerRow .26s ease-out both}
   <div class="setv" id="nvSetBox"><b id="nvSet">--</b><small>km/h</small><small id="nvCc" hidden></small></div>
   <div class="spd"><svg class="gauge" viewBox="0 0 100 100"><defs><radialGradient id="gFace" cx="50%" cy="35%" r="70%"><stop offset="0" stop-color="var(--g1)"/><stop offset="1" stop-color="var(--g2)"/></radialGradient></defs>
     <circle cx="50" cy="50" r="48" class="g-rim"/><circle cx="50" cy="50" r="45.5" fill="url(#gFace)"/>
-    <path class="g-trk" d=""/><path class="g-val" id="gVal" d=""/><g id="gTicks"></g><g id="gSet" class="g-set"><path d="M50 17 L45.6 6.5 H54.4 Z"/></g><g id="gLim" class="g-lim"><circle cx="50" cy="9" r="3.4"/></g></svg><b id="nvSpd">--</b><small>km/h</small><div class="retro-mph retro-only" aria-label="マイル毎時"><b id="retroMPH">--</b><span>MPH</span></div><span class="gset" id="gSetT" hidden></span><span class="lbar"><i id="lbV"></i><em id="lbS"></em></span></div>
+    <path class="g-trk" d=""/><path class="g-val" id="gVal" d=""/><g id="gTicks"></g><g id="gSet" class="g-set"><path d="M50 17 L45.6 6.5 H54.4 Z"/></g><g id="gLim" class="g-lim"><circle cx="50" cy="9" r="3.4"/></g></svg><b id="nvSpd">--</b><small>km/h</small><div class="retro-mph retro-only" aria-label="Miles per hour"><b id="retroMPH">--</b><span>MPH</span></div><span class="gset" id="gSetT" hidden></span><span class="lbar"><i id="lbV"></i><em id="lbS"></em></span></div>
 </div>
-<div class="nav-bottom" id="navBottom"><div class="prog" id="nvProg" hidden></div><span class="prog-p" id="nvProgP" hidden></span><div id="retroCircuits" class="retro-only" aria-label="タイムサーキット"><div class="tc-title">TIME CIRCUITS <span class="tc-model">KAWASAKI <b id="retroDemoTag" hidden>DEMO</b></span></div><div class="tc-row destination"><div class="tc-label">DESTINATION<br>TIME<small id="retroEtaLabel">到着予定</small></div><div class="tc-registers"><div class="tc-cell m"><small>MONTH</small><b id="tcDmonth">---</b></div><div class="tc-cell"><small>DAY</small><b id="tcDday">--</b></div><div class="tc-cell"><small>YEAR</small><b id="tcDyear">----</b></div><div class="tc-cell"><small>HOUR</small><b id="tcDhour">--</b></div><div class="tc-cell"><small>MIN</small><b id="tcDmin">--</b></div><div class="tc-cell ampm"><span id="tcDam">AM</span><span id="tcDpm">PM</span></div></div></div><div class="tc-row present"><div class="tc-label">PRESENT<br>TIME<small>現在時刻</small></div><div class="tc-registers"><div class="tc-cell m"><small>MONTH</small><b id="tcPmonth">---</b></div><div class="tc-cell"><small>DAY</small><b id="tcPday">--</b></div><div class="tc-cell"><small>YEAR</small><b id="tcPyear">----</b></div><div class="tc-cell"><small>HOUR</small><b id="tcPhour">--</b></div><div class="tc-cell"><small>MIN</small><b id="tcPmin">--</b></div><div class="tc-cell ampm"><span id="tcPam">AM</span><span id="tcPpm">PM</span></div></div></div><div class="tc-row departed"><div class="tc-label">LAST TIME<br>DEPARTED<small>出発時刻</small></div><div class="tc-registers"><div class="tc-cell m"><small>MONTH</small><b id="tcLmonth">---</b></div><div class="tc-cell"><small>DAY</small><b id="tcLday">--</b></div><div class="tc-cell"><small>YEAR</small><b id="tcLyear">----</b></div><div class="tc-cell"><small>HOUR</small><b id="tcLhour">--</b></div><div class="tc-cell"><small>MIN</small><b id="tcLmin">--</b></div><div class="tc-cell ampm"><span id="tcLam">AM</span><span id="tcLpm">PM</span></div></div></div></div><div class="eta"><b id="nvEta">--:--</b><small>着</small></div><div class="meta"><span id="nvSlack"></span><span class="retro-clock retro-only" aria-label="現在時刻"><small>PRESENT</small><b id="retroNow">--:--</b></span><span id="nvRemain">--</span></div><button id="detBtn" class="det" aria-label="迂回を探す">迂回</button><button id="menuBtn" aria-label="詳細">≡</button></div>
+<div class="nav-bottom" id="navBottom"><div class="prog" id="nvProg" hidden></div><span class="prog-p" id="nvProgP" hidden></span><div id="retroCircuits" class="retro-only" aria-label="Time circuits"><b id="retroDemoTag" hidden>DEMO</b><div class="tc-row destination"><div class="tc-label">DESTINATION TIME<small id="retroEtaLabel" hidden>EST.</small></div><div class="tc-registers"><div class="tc-cell m"><small>MONTH</small><b id="tcDmonth">---</b></div><div class="tc-cell"><small>DAY</small><b id="tcDday">--</b></div><div class="tc-cell"><small>YEAR</small><b id="tcDyear">----</b></div><div class="tc-cell"><small>HOUR</small><b id="tcDhour">--</b></div><div class="tc-cell"><small>MIN</small><b id="tcDmin">--</b></div><div class="tc-cell ampm"><span id="tcDam">AM</span><span id="tcDpm">PM</span></div></div></div><div class="tc-row present"><div class="tc-label">PRESENT TIME</div><div class="tc-registers"><div class="tc-cell m"><small>MONTH</small><b id="tcPmonth">---</b></div><div class="tc-cell"><small>DAY</small><b id="tcPday">--</b></div><div class="tc-cell"><small>YEAR</small><b id="tcPyear">----</b></div><div class="tc-cell"><small>HOUR</small><b id="tcPhour">--</b></div><div class="tc-cell"><small>MIN</small><b id="tcPmin">--</b></div><div class="tc-cell ampm"><span id="tcPam">AM</span><span id="tcPpm">PM</span></div></div></div><div class="tc-row departed"><div class="tc-label">LAST TIME DEPARTED</div><div class="tc-registers"><div class="tc-cell m"><small>MONTH</small><b id="tcLmonth">---</b></div><div class="tc-cell"><small>DAY</small><b id="tcLday">--</b></div><div class="tc-cell"><small>YEAR</small><b id="tcLyear">----</b></div><div class="tc-cell"><small>HOUR</small><b id="tcLhour">--</b></div><div class="tc-cell"><small>MIN</small><b id="tcLmin">--</b></div><div class="tc-cell ampm"><span id="tcLam">AM</span><span id="tcLpm">PM</span></div></div></div></div><div class="eta"><b id="nvEta">--:--</b><small>着</small></div><div class="meta"><span id="nvSlack"></span><span class="retro-clock retro-only" aria-label="現在時刻"><small>PRESENT</small><b id="retroNow">--:--</b></span><span id="nvRemain">--</span></div><button id="detBtn" class="det" aria-label="迂回を探す">迂回</button><button id="menuBtn" aria-label="詳細">≡</button></div>
 <div id="retroBoot" aria-hidden="true"><svg class="flux-icon" viewBox="0 0 42 42"><path d="M8 6L21 22L34 6M21 22L21 36"/></svg><b>TIME CIRCUITS ON</b></div><div class="sheet-bg" id="sheetBg"></div>
 <div class="app">
  <div class="col">
@@ -1154,7 +1200,7 @@ function syncRetroCircuits(fresh,drState){
   // Do not claim an exact ETA if GPS is unconfirmed. A retained estimate is marked as such.
   const eta=Number.isFinite(RESTI.eta)&&RESTI.eta>0?RESTI.eta:null;
   circuitRow("tcD",eta);circuitRow("tcP",now);circuitRow("tcL",retroDepartAt);
-  $("retroEtaLabel").textContent=eta&&(!fresh||drState)?"到着予定・参考":"到着予定";
+  $("retroEtaLabel").hidden=!(eta&&(!fresh||drState));
   $("retroDemoTag").hidden=!demo;
   const sp=fresh?Number($("nvSpd").textContent):NaN;
   $("retroMPH").textContent=mileReading(sp);
@@ -2094,7 +2140,7 @@ function updSnap(){
 function updOnRoute(){if(!curPos){onRouteF=true;return;}if(onRouteF&&offD>0.15)onRouteF=false;else if(!onRouteF&&offD<0.08)onRouteF=true;}
 /* ---- 滑らかな追従：GPSは1秒に1回程度なので、その間は速度から先読みして毎フレーム動かす ---- */
 /* ---- 版：詳細画面に出す。開いた時・画面を戻した時に新しい版があれば知らせる（GitHub Pagesは最大10分ほど古い版を見せることがある） ---- */
-const BUILD="2026-12-29 14:53";
+const BUILD="2026-12-29 14:59";
 // 新しい版：案内中でなければ自動で読み込み直す（ホーム画面のアプリを開いた時も）。案内中はバーを出してタップで更新
 function hardReload(){try{if(!localStorage.getItem("updFrom"))localStorage.setItem("updFrom",BUILD);}catch(e){}location.replace(location.pathname+"?v="+Date.now()+(LEGACY_MAP?"&map=google":""));}
 async function checkUpdate(auto){
