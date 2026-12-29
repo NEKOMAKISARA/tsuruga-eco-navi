@@ -1027,6 +1027,125 @@ body.theme-bttf.nav.flux-jumped #retroFluxBox .rf-light{stroke:#fff6dd}
 @keyframes rfFlow{from{stroke-dashoffset:18}to{stroke-dashoffset:0}}
 body.theme-bttf.nav.flux-jumped #retroFluxBox .rf-flow path{stroke:#fff9cc;opacity:.95}
 @media(prefers-reduced-motion:reduce){#retroFluxBox .rf-flow path{animation:none;stroke-dashoffset:0;opacity:.5}}
+
+/* BTTF mobile cockpit: keep the map center open, all three time registers visible.
+   CSS only; desktop and standard theme retain their previous geometry. */
+@media (max-width:600px), (max-height:520px){
+ body.theme-bttf.nav{
+   --tc-side-w:min(254px,calc((100vw - var(--tc-gutter-l) - var(--tc-gutter-r) - 12px)/2));
+   --tc-speed-h:48px;--tc-alarm-h:56px;--tc-speed-w:116px;--tc-alarm-w:48px;
+ }
+ /* A slim time circuit panel, not a screen-wide dashboard. */
+ html body.theme-bttf.nav #navBottom{
+   left:auto;right:var(--tc-gutter-r);width:min(292px,calc(100vw - var(--tc-gutter-l) - var(--tc-gutter-r)));
+   box-sizing:border-box;padding:4px 4px 5px!important;grid-template-columns:minmax(0,1fr) 36px;gap:2px 4px;
+   border-width:1px;border-radius:3px;
+ }
+ body.theme-bttf.nav #retroCircuits{gap:2px}
+ body.theme-bttf.nav .tc-row{padding:1px 3px;gap:1px;border-radius:2px}
+ body.theme-bttf.nav .tc-registers{gap:3px;grid-template-columns:1.42fr .96fr 1.85fr .43fr .96fr .96fr}
+ body.theme-bttf.nav .tc-cell{gap:1px}
+ body.theme-bttf.nav .tc-cell small{font-size:6px;padding:0 2px;border:0;letter-spacing:.045em}
+ body.theme-bttf.nav .tc-cell b,body.theme-bttf.nav .tc-cell.m b{
+   font-size:clamp(14px,4vw,16px);padding:0 1px;line-height:1;
+ }
+ body.theme-bttf.nav .tc-cell.ampm{height:17px;gap:0}
+ body.theme-bttf.nav .tc-cell.ampm span{font-size:5.5px;gap:0}
+ body.theme-bttf.nav .tc-cell.ampm span::before{width:4px;height:4px}
+ body.theme-bttf.nav .tc-label{font-size:6.5px;padding:0 4px;border:0;letter-spacing:.08em}
+ body.theme-bttf.nav .tc-label small{font-size:6px}
+ body.theme-bttf.nav .nav-bottom .meta{padding:1px 3px 3px;gap:1px;line-height:1.12}
+ body.theme-bttf.nav #nvSlack,body.theme-bttf.nav #nvRemain{font-size:10px}
+ body.theme-bttf.nav #menuBtn{width:36px;height:30px;min-height:30px;font-size:16px}
+ body.theme-bttf.nav .nav-bottom .prog{bottom:2px;height:2px;left:9px;right:47px}
+ /* Smaller, aligned speedometer and two prop miniatures, leaving the road visible. */
+ body.theme-bttf.nav #retroAlarm{width:clamp(42px,13vw,53px);right:6px;bottom:calc(100% + 4px)}
+ body.theme-bttf.nav #retroFluxBox{left:5px;bottom:calc(100% + 4px);width:clamp(0px,calc(100% - var(--tc-speed-w,116px) - var(--tc-alarm-w,48px) - 24px),43px)}
+ body.theme-bttf.nav #navEco{right:calc(var(--tc-gutter-r) + clamp(55px,16vw,66px));bottom:calc(var(--tc-gutter-b) + var(--tc-bottom-h) + 4px);gap:3px}
+ body.theme-bttf.nav #navEco .spd,body.theme-bttf.nav.night #navEco .spd{grid-template-rows:auto auto;gap:1px 3px;padding:3px 4px!important;border-width:1px}
+ body.theme-bttf.nav #navEco .spd::before{display:none}
+ body.theme-bttf.nav #navEco .spd .retro-mph{grid-row:1/3;min-width:45px;gap:1px;padding:2px 4px;height:auto;box-sizing:border-box}
+ body.theme-bttf.nav #navEco .spd .retro-mph b,body.theme-bttf.nav.night #navEco .spd .retro-mph b{font-size:27px;line-height:1}
+ body.theme-bttf.nav #navEco .spd .retro-mph span{font-size:7px;letter-spacing:.08em}
+ body.theme-bttf.nav #navEco .spd #nvSpd{font-size:20px;grid-row:1;padding:2px 3px 1px}
+ body.theme-bttf.nav #navEco .spd>small{grid-row:2;font-size:7px;padding:2px 3px}
+ body.theme-bttf.nav #navEco .road.dr{font-size:10px;padding:3px 5px}
+ /* Compact upper guidance, SA/PA rows and map signs. No route text or lane recommendations removed. */
+ body.theme-bttf.nav #navStack{
+   width:min(300px,calc(100vw - var(--tc-gutter-l) - var(--tc-gutter-r)));
+   right:auto;left:var(--tc-gutter-l);gap:3px;
+   max-height:max(88px,min(42dvh,calc(100dvh - var(--tc-gutter-t) - var(--tc-gutter-b) - var(--tc-bottom-h) - var(--tc-above-h) - 13px)));
+ }
+ body.theme-bttf.nav #navStack>*{margin-top:0}
+ body.theme-bttf.nav #navTop{padding:5px 5px 4px;border-width:1px;gap:4px}
+ body.theme-bttf.nav #navTop::before{inset:2px}
+ body.theme-bttf.nav #navTop::after{display:none}
+ body.theme-bttf.nav #navTop .ar{font-size:29px;min-width:33px;padding:2px 0}
+ body.theme-bttf.nav #navTop .dist{font-size:24px;padding:3px 3px 2px}
+ body.theme-bttf.nav #navTop .dist small{font-size:9px}
+ body.theme-bttf.nav #navTop .txt{font-size:13px;padding:3px 4px;line-height:1.2}
+ body.theme-bttf.nav #navTop .nm{font-size:10px}
+ body.theme-bttf.nav #navTop .ln2{padding:2px;gap:1px}
+ body.theme-bttf.nav #navTop .ln2 span{height:19px}
+ body.theme-bttf.nav #navTop .ln2 svg{width:16px;height:18px}
+ body.theme-bttf.nav #nvToast{font-size:11px;padding:3px 5px;gap:4px;border-left-width:3px}
+ body.theme-bttf.nav #nvToast button{font-size:11px;padding:4px 7px}
+ body.theme-bttf.nav #sapaCard,body.theme-bttf.nav #tunCard{padding:2px 4px;border-width:1px;max-height:92px;overflow-y:auto;overscroll-behavior-y:contain}
+ body.theme-bttf.nav .sapa button:not([hidden]),body.theme-bttf.nav .sapa .tr{margin:1px 0;padding:3px 4px;gap:4px}
+ body.theme-bttf.nav .sapa .n{font-size:12.5px;gap:4px}
+ body.theme-bttf.nav .sapa .kd{font-size:9px;padding:3px 4px}
+ body.theme-bttf.nav .sapa .k{font-size:16px}
+ body.theme-bttf.nav .sapa .k small{font-size:8px}
+ body.theme-bttf.nav .sapa .i,body.theme-bttf.nav .sapa .yr{font-size:10px}
+ body.theme-bttf.nav .sapa .fi{gap:3px}
+ body.theme-bttf.nav .sapa .fi svg{width:12px;height:12px}
+ body.theme-bttf.nav .sapa .th{font-size:10px;padding:1px 3px}
+ body.theme-bttf.nav .area-pop{padding:5px 7px;border-radius:6px;max-width:45vw}
+ body.theme-bttf.nav .area-pop b{font-size:14px}
+ body.theme-bttf.nav .area-pop small{font-size:10px}
+ body.theme-bttf.nav .sdeck{width:min(104px,27vw)}
+ body.theme-bttf.nav .hsign{padding:3px;width:min(132px,34vw);border-width:1px}
+ body.theme-bttf.nav .sdeck .hsign{width:100%}
+ body.theme-bttf.nav .sgpin .hsign{width:min(115px,29vw)}
+ body.theme-bttf.nav .hsign .in,body.theme-bttf.nav .sdeck .hsign .in{padding:3px 4px;border-width:1.5px}
+ body.theme-bttf.nav .hsign .ds,body.theme-bttf.nav .sdeck .hsign .ds{font-size:14px}
+ body.theme-bttf.nav .hsign .ds.sm,body.theme-bttf.nav .sdeck .hsign .ds.sm{font-size:12px}
+ body.theme-bttf.nav .hsign .nm,body.theme-bttf.nav .hsign .chd b{font-size:10px}
+ body.theme-bttf.nav .hsign .no,body.theme-bttf.nav .hsign .ex,body.theme-bttf.nav .hsign .sh{font-size:10px;padding:0 3px}
+ body.theme-bttf.nav .hsign .km,body.theme-bttf.nav .hsign .kmr .km,body.theme-bttf.nav .hsign .chd .km{font-size:14px}
+ body.theme-bttf.nav .hsign .km small{font-size:8px}
+ body.theme-bttf.nav .hsign .ar,body.theme-bttf.nav .hsign .kmr .ar{font-size:20px}
+ body.theme-bttf.nav .hsign .nx{font-size:10px;gap:3px;margin-top:3px;padding-top:2px}
+ body.theme-bttf.nav .hsign .nx b{font-size:12px}
+ body.theme-bttf.nav .hsign .bt,body.theme-bttf.nav .hsign .r2{margin-top:2px;gap:3px}
+ body.theme-bttf.nav #navStack #inset .inset-map{height:clamp(72px,24dvh,124px)}
+ body.theme-bttf.nav #navStack #saPanel .sp-map{height:clamp(80px,26dvh,138px);min-height:0}
+ body.theme-bttf.nav.spon #navStack,body.theme-bttf.nav:has(#inset:not([hidden])) #navStack{max-height:max(100px,min(59dvh,calc(100dvh - var(--tc-gutter-t) - var(--tc-gutter-b) - var(--tc-bottom-h) - var(--tc-above-h) - 13px)))}
+ body.theme-bttf.nav .sp-hd{padding:4px 6px;gap:4px}
+ body.theme-bttf.nav .sp-hd .n{font-size:13px}
+ body.theme-bttf.nav .sp-leg{padding:3px 5px;font-size:10px;gap:3px 5px}
+ body.theme-bttf.nav .sp-leg svg{width:13px;height:13px}
+ body.theme-bttf.nav #saClock{width:83px;padding:5px;border-radius:7px}
+ body.theme-bttf.nav #saClock svg{width:73px;height:73px}
+ body.theme-bttf.nav #saTop .big b{font-size:29px}
+ body.theme-bttf.nav #saTop .big small,body.theme-bttf.nav #saTop .sub small{font-size:10px}
+ body.theme-bttf.nav #saTop .sub b{font-size:16px}
+ body.theme-bttf.nav #saTop>.st-rest{padding:4px 6px;gap:6px}
+}
+@media (orientation:landscape) and (max-height:520px){
+ html body.theme-bttf.nav #navBottom{width:var(--tc-side-w)}
+ body.theme-bttf.nav #navStack{width:var(--tc-side-w);max-height:48dvh}
+ body.theme-bttf.nav.spon #navStack,body.theme-bttf.nav:has(#inset:not([hidden])) #navStack{max-height:calc(100dvh - var(--tc-gutter-t) - var(--tc-gutter-b))}
+ body.theme-bttf.nav .tc-cell b,body.theme-bttf.nav .tc-cell.m b{font-size:clamp(13px,1.85vw,15px)}
+ body.theme-bttf.nav #retroAlarm{width:clamp(35px,6vw,48px)}
+ body.theme-bttf.nav #navEco{right:calc(var(--tc-gutter-r) + clamp(48px,8vw,61px))}
+ body.theme-bttf.nav #retroFluxBox{width:clamp(0px,calc(100% - var(--tc-speed-w,116px) - var(--tc-alarm-w,48px) - 24px),39px)}
+ body.theme-bttf.nav #sapaCard,body.theme-bttf.nav #tunCard{max-height:81px}
+ body.theme-bttf.nav #navStack .sp-body{display:flex}
+ body.theme-bttf.nav #navStack .sp-leg{width:76px}
+ body.theme-bttf.nav .sdeck{width:min(120px,15vw)}
+ body.theme-bttf.nav #saClock{right:calc(var(--tc-gutter-r) + 60px)}
+}
 </style>
 
 <div class="mapbox"><div id="map"><div id="mapNote" hidden></div><div id="rot"><div id="gmap"></div><div id="lmap" hidden></div></div></div></div>
@@ -2434,7 +2553,7 @@ function updSnap(){
 function updOnRoute(){if(!curPos){onRouteF=true;return;}if(onRouteF&&offD>0.15)onRouteF=false;else if(!onRouteF&&offD<0.08)onRouteF=true;}
 /* ---- 滑らかな追従：GPSは1秒に1回程度なので、その間は速度から先読みして毎フレーム動かす ---- */
 /* ---- 版：詳細画面に出す。開いた時・画面を戻した時に新しい版があれば知らせる（GitHub Pagesは最大10分ほど古い版を見せることがある） ---- */
-const BUILD="2026-12-29 16:14";
+const BUILD="2026-12-29 16:23";
 // 新しい版：案内中でなければ自動で読み込み直す（ホーム画面のアプリを開いた時も）。案内中はバーを出してタップで更新
 function hardReload(){try{if(!localStorage.getItem("updFrom"))localStorage.setItem("updFrom",BUILD);}catch(e){}location.replace(location.pathname+"?v="+Date.now()+(LEGACY_MAP?"&map=google":""));}
 async function checkUpdate(auto){
