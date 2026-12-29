@@ -1786,7 +1786,7 @@ function updSnap(){
 function updOnRoute(){if(!curPos){onRouteF=true;return;}if(onRouteF&&offD>0.15)onRouteF=false;else if(!onRouteF&&offD<0.08)onRouteF=true;}
 /* ---- 滑らかな追従：GPSは1秒に1回程度なので、その間は速度から先読みして毎フレーム動かす ---- */
 /* ---- 版：詳細画面に出す。開いた時・画面を戻した時に新しい版があれば知らせる（GitHub Pagesは最大10分ほど古い版を見せることがある） ---- */
-const BUILD="2026-12-29 09:44";
+const BUILD="2026-12-29 09:52";
 // 新しい版：案内中でなければ自動で読み込み直す（ホーム画面のアプリを開いた時も）。案内中はバーを出してタップで更新
 function hardReload(){try{if(!localStorage.getItem("updFrom"))localStorage.setItem("updFrom",BUILD);}catch(e){}location.replace(location.pathname+"?v="+Date.now()+(LEGACY_MAP?"&map=google":""));}
 async function checkUpdate(auto){
@@ -2707,7 +2707,7 @@ function decodeShape(s){let i=0,la=0,lo=0;const out=[];
   while(i<s.length){for(const k of[0,1]){let sh=0,r=0,b;do{b=s.charCodeAt(i++)-63;r|=(b&31)<<sh;sh+=5;}while(b>=32);const v=r&1?~(r>>1):r>>1;if(k===0)la+=v;else lo+=v;}out.push([la/1e6,lo/1e6]);}
   return out;}
 const cleanIns=t=>(t||"").replace(/\/[A-Za-z][A-Za-z0-9 .\-']*/g,"").replace(/[(（][A-Za-z][A-Za-z0-9 .\-']*[)）]/g,"").replace(/です。?$/,"").replace(/です。/g,"、").replace(/^[、 ]+|[、 ]+$/g,"");
-// 検索：施設名はOpenStreetMap（Nominatim）、住所・地名は国土地理院。どちらも無料・キー不要
+// 検索：OSM、住所・地名、施設DBを統合。キー不要。
 let searchSeq=0;
 const IC={pl:'<svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>',
   hi:'<svg viewBox="0 0 24 24"><path d="M13 3a9 9 0 1 0 9 9h-2a7 7 0 1 1-2.05-4.95L15 10h7V3l-2.64 2.64A8.96 8.96 0 0 0 13 3zm-1 5v5l4.25 2.52.77-1.28L13.5 12.2V8z"/></svg>'};
@@ -2715,59 +2715,188 @@ const fmtD=d=>d<1?Math.round(d*1000)+" m":(d<10?d.toFixed(1):Math.round(d))+" km
 function rowHtml(kind,name,sub,d){return`<span class="ic ${kind}">${kind==="pk"?"P":IC[kind]}</span><span class="tx"><b>${esc(name)}</b>${sub?`<small>${esc(sub)}</small>`:""}</span><span class="ds">${fmtD(d)}</span>`;}
 // 名前に駐車場が付く検索結果はPの印で出す
 const PARK_RE=/駐車場|コインパーキング|パーキング(?!エリア)/;
+// 検索は手動送信のみ。無料のPhoton(OSM)・国土地理院・Wikipedia・施設DBを統合する。
+// Photon公開デモはベストエフォート。 https://github.com/komoot/photon#photon
+const SEARCH_API="https://photon.komoot.io/api/";
+let searchCtl=null,searchCache=new Map(),localHintTimer=null;
+const SEARCH_ALIASES=[[/セブン(?:[・-]?イレブン)?/g,"セブンイレブン"],[/ファミマ/g,"ファミリーマート"],[/スタバ/g,"スターバックス"],[/マクド(?!ナルド)|マック(?=\s|$|[一-龯])/g,"マクドナルド"],[/サイゼ(?!リヤ)/g,"サイゼリヤ"]];
+function searchQuery(s){
+  let t=String(s||"").normalize("NFKC").trim().replace(/[\s　]+/g," ").replace(/^〒\s*/,"").replace(/[‐‑‒–—−]/g,"-");
+  for(const [p,v] of SEARCH_ALIASES)t=t.replace(p,v);
+  return t.replace(/サービスエリア/g,"SA").replace(/パーキングエリア/g,"PA").replace(/インターチェンジ/g,"IC").replace(/ジャンクション/g,"JCT");
+}
+function searchNorm(s){
+  return searchQuery(s).toLowerCase().replace(/[\u3041-\u3096]/g,c=>String.fromCharCode(c.charCodeAt(0)+0x60)).replace(/[・･\s.,。()「」『』【】\[\]'’"／/\\_]/g,"").replace(/(\d)(丁目|番地|番|号)(?=\d|$)/g,"$1-").replace(/-+$/,"").replace(/-/g,"");
+}
+function searchTokens(q){
+  const s=searchQuery(q),raw=s.split(/\s+/).filter(Boolean);
+  if(raw.length>1)return raw.map(searchNorm).filter(Boolean);
+  return nameParts(s).map(searchNorm).filter(Boolean);
+}
+function addressLike(q){
+  return /^\d{3}-?\d{4}$/.test(q)||/(東京都|北海道|.{2,3}県|大阪府|京都府|丁目|番地|大字|字.{1,6}\d)|(?:市|区|町|村).*\d|^\d+[-ー]\d+/.test(q);
+}
+function coordQuery(q){
+  const m=q.match(/^([+-]?\d{1,2}(?:\.\d+)?)\s*[,、\s]\s*([+-]?\d{1,3}(?:\.\d+)?)$/);
+  if(!m)return null;const lat=+m[1],lon=+m[2];
+  return lat>=20&&lat<=46&&lon>=122&&lon<=154?{name:"指定座標",addr:lat.toFixed(6)+", "+lon.toFixed(6),lat,lon,source:"座標"}:null;
+}
+const CAT={
+  "コンビニ":["shop","convenience"],"ガソリンスタンド":["amenity","fuel"],"充電スタンド":["amenity","charging_station"],
+  "駐車場":["amenity","parking"],"トイレ":["amenity","toilets"],"病院":["amenity","hospital"],
+  "薬局":["amenity","pharmacy"],"ドラッグストア":["shop","chemist"],"スーパー":["shop","supermarket"],
+  "飲食店":["amenity","restaurant"]
+};
+function searchCategory(q){const s=String(q).replace(/^(近くの|最寄りの|周辺の)\s*/,"").trim();return Object.hasOwn(CAT,s)?{name:s,tag:CAT[s]}:null;}
+function validSearchPlace(x){return x&&typeof x.name==="string"&&x.name.trim()&&Number.isFinite(x.lat)&&Number.isFinite(x.lon)&&x.lat>=20&&x.lat<=46&&x.lon>=122&&x.lon<=154;}
+function rankPlace(x,q,c,cat){
+  const k=searchNorm(q),n=searchNorm(x.name),a=searchNorm(x.addr||""),full=n+a+searchNorm(x.aliases||""),parts=searchTokens(q)
+    .filter(p=>!["sa","pa","ic","jct","店","支店"].includes(p));
+  const addr=addressLike(q),direction=(String(q).match(/上り|下り|内回り|外回り/)||[])[0],xd=(String(x.name).match(/上り|下り|内回り|外回り/)||[])[0];
+  if(direction&&xd&&direction!==xd)return -1000;
+  let rv=0;
+  if(cat){if(x.category===cat.name||x.osmKey===cat.tag[0]&&x.osmValue===cat.tag[1])rv=116;else if(n.includes(searchNorm(cat.name)))rv=65;else rv=10;}
+  else{
+    if(n===k)rv=150;
+    else if(n.startsWith(k))rv=122;
+    else if(n.includes(k))rv=106;
+    else if(addr&&(a===k||full===k))rv=150;
+    else if(addr&&(a.startsWith(k)||full.includes(k)))rv=126;
+    else if(full.includes(k))rv=102;
+    else if(parts.length){const hits=parts.filter(p=>full.includes(p));rv=hits.length===parts.length?96:Math.round(hits.length/parts.length*68);
+      if(hits.some(p=>n.includes(p)))rv+=8;
+    }
+    if(x.source==="GSI"&&addr)rv+=18;
+    if(x.source==="履歴"&&rv>=90)rv+=8;
+    if(x.source==="高速施設"&&rv>=90)rv+=10;
+    if(x.ski&&rv>=90)rv+=7;
+    if(direction&&direction===xd)rv+=12;
+    // Photonはタイプミス・別名なども返す。文字列に表れない候補は距離で上位にしない。
+    if(rv===0&&x.source==="Photon")rv=35-Math.min(15,x.providerIndex||0);
+    if(rv===0&&x.source==="Wikipedia"&&/^[\u3040-\u30ffー\s]+$/.test(q))rv=55-Math.min(20,(x.providerIndex||0)*2);
+    if(!addr&&x.source==="GSI"&&!rv)return -1000;
+  }
+  const di=distKm(c,[x.lat,x.lon]);
+  return rv-(cat?Math.log1p(di)*14:Math.min(23,Math.log1p(di)*3));
+}
+function mergeSearch(rows,q,c,cat){
+  const direction=x=>(String(x.name).match(/上り|下り|内回り|外回り/)||[])[0]||"";
+  const a=rows.filter(validSearchPlace).map(x=>({...x,d:distKm(c,[x.lat,x.lon]),score:rankPlace(x,q,c,cat)}))
+    .filter(x=>x.score>(cat?0:9)).sort((x,y)=>y.score-x.score||x.d-y.d);
+  const list=[];
+  for(const x of a){
+    const n=searchNorm(x.name);
+    const same=list.find(y=>{
+      if(direction(x)!==direction(y)&&(direction(x)||direction(y)))return false;
+      if(x.osmId&&y.osmId&&x.osmId===y.osmId)return true;
+      const d=distKm([x.lat,x.lon],[y.lat,y.lon]),yn=searchNorm(y.name);
+      return d<(cat&&n===searchNorm(cat.name)?0.025:0.25)&&n===yn||d<0.035&&(n.includes(yn)||yn.includes(n))&&Math.min(n.length,yn.length)>=4;
+    });
+    if(same){if(!same.addr&&x.addr)same.addr=x.addr;continue;}
+    list.push(x);
+  }
+  return list.slice(0,15);
+}
+function photonRows(j){
+  return (Array.isArray(j?.features)?j.features:[]).map((f,i)=>{
+    const p=f.properties||{},xy=f.geometry?.coordinates||[];
+    if(p.countrycode&&String(p.countrycode).toUpperCase()!=="JP")return null;
+    const a=[p.state,p.county,p.city,p.district,p.locality,p.street,p.housenumber].filter(Boolean).filter((v,i,a)=>a.indexOf(v)===i).join("");
+    const name=p.name||[p.street,p.housenumber].filter(Boolean).join("")||a;
+    return {name,addr:a,lat:Number(xy[1]),lon:Number(xy[0]),source:"Photon",aliases:[p.extra?.alt_name,p.extra?.["name:ja-Hira"],p.extra?.["name:ja_kana"],p.extra?.["name:ja-Latn"],p.extra?.brand].filter(v=>typeof v==="string").join(" "),osmKey:p.osm_key,osmValue:p.osm_value,osmId:p.osm_type&&p.osm_id?p.osm_type+":"+p.osm_id:null,providerIndex:i};
+  }).filter(validSearchPlace);
+}
+function gsiRows(j){return (Array.isArray(j)?j:[]).slice(0,20).map(f=>({name:f.properties?.title,addr:"",lat:Number(f.geometry?.coordinates?.[1]),lon:Number(f.geometry?.coordinates?.[0]),source:"GSI"})).filter(validSearchPlace);}
+function wikiRows(j){return Object.values(j?.query?.pages||{}).sort((x,y)=>(x.index||0)-(y.index||0)).filter(p=>p.coordinates?.[0]).map((p,i)=>({name:p.title.replace(/\s*[(（][^)）]*[)）]$/,""),addr:"",lat:Number(p.coordinates[0].lat),lon:Number(p.coordinates[0].lon),wiki:true,source:"Wikipedia",providerIndex:i})).filter(validSearchPlace);}
+async function searchJson(url,signal,options={},timeout=6000){
+  const ctl=new AbortController(),abort=()=>ctl.abort();if(signal?.aborted)throw Error("cancelled");
+  signal?.addEventListener("abort",abort,{once:true});const tm=setTimeout(abort,timeout);
+  try{const r=await fetch(url,{...options,signal:ctl.signal});if(!r.ok)throw Error("HTTP "+r.status);return await r.json();}
+  finally{clearTimeout(tm);signal?.removeEventListener("abort",abort);}
+}
+async function boundedLocal(q,c){let tm;try{return await Promise.race([localSearch(q,c),new Promise(r=>tm=setTimeout(()=>r([]),3500))]);}finally{clearTimeout(tm);}}
+async function localSearch(q,c){
+  const k=searchNorm(q),parts=searchTokens(q),match=n=>{const x=searchNorm(n);return k.length>=2&&(x.includes(k)||parts.length>1&&parts.every(p=>x.includes(p)));};
+  const hist=histGet().filter(x=>match(x.name+" "+(x.addr||""))).map(x=>({...x,source:"履歴"}));
+  const tasks=[Promise.resolve(hist)];
+  if(k.length>=2){
+    const skiK=k.replace(/スキー場|スノーリゾート|スノーパーク|ゲレンデ/g,"");
+    if(skiK.length>=2)tasks.push(skiDb().then(db=>db.filter(r=>searchNorm(r.name).includes(skiK)).slice(0,24).map(r=>({name:r.name,addr:"",lat:r.c[0],lon:r.c[1],ski:true,source:"施設DB"}))).catch(()=>[]));
+  }
+  if(/(?:SA|PA)(?:$|[\s(（]|上り|下り|内回り|外回り)|ハイウェイオアシス/i.test(q))
+    tasks.push(sapaDb().then(rows=>rows.filter(r=>saNamed(r[0])&&match(r[0])).slice(0,50).map(r=>({name:r[0],addr:"高速道路の休憩施設",lat:r[2]/1e5,lon:r[3]/1e5,source:"高速施設"}))).catch(()=>[]));
+  if(/(?:ic|jct)$/.test(k))
+    tasks.push(icDb().then(rows=>rows.filter(r=>match(r.name+" "+r.road)).slice(0,40).map(r=>({name:r.name,addr:r.road,lat:r.v[0],lon:r.v[1],source:"高速施設"}))).catch(()=>[]));
+  return (await Promise.all(tasks)).flat();
+}
+async function supplementarySearch(q,c,cat,signal){
+  // 手動検索で十分な候補がない時だけ、狭い範囲を一度検索する。OSMの公開サービスに大量の連続検索はしない。
+  const parts=nameParts(q),main=parts.slice().sort((a,b)=>b.length-a.length)[0];
+  const escaped=s=>String(s).replace(/[.*+?^$\x7b\x7d()|[\]\\]/g,"\\$&").replace(/"/g,'\\"');
+  if(!cat&&(!main||main.length<2))return [];
+  const radius=cat?6000:30000,loc="(around:"+radius+","+c[0].toFixed(2)+","+c[1].toFixed(2)+")";
+  const tag=cat?'["'+cat.tag[0]+'"="'+cat.tag[1]+'"]':'["name"~'+JSON.stringify(escaped(main))+',i]';
+  const body="data="+encodeURIComponent("[out:json][timeout:8];nwr"+loc+tag+";out center tags 40;");
+  const j=await searchJson("https://overpass-api.de/api/interpreter",signal,{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body},9000);
+  return (j.elements||[]).map(e=>{
+    const t=e.tags||{},lat=Number(e.lat??e.center?.lat),lon=Number(e.lon??e.center?.lon),name=(t.name||t.brand||cat?.name||"")+(t.branch?" "+t.branch:"");
+    return {name,addr:[t["addr:prefecture"],t["addr:city"],t["addr:quarter"]||t["addr:suburb"],t["addr:housenumber"]].filter(Boolean).join(""),lat,lon,source:"OSM",category:cat?.name,osmId:e.type&&e.id?e.type[0].toUpperCase()+":"+e.id:null};
+  }).filter(validSearchPlace);
+}
+function searchRelevant(x,q){const re=/エレベーター|エスカレーター|出入口|出口|入口|改札|階段|トイレ|乗り場|のりば|番線/;return re.test(q)||!(/;/.test(x.name)||re.test(x.name.replace(q,"")))&&x.osmValue!=="entrance";}
+function searchRender(list,q,c,seq,box,{pending=false,errors=false,localOnly=false}={}){
+  if(seq!==searchSeq)return;list=list.filter(x=>searchRelevant(x,q));
+  box.innerHTML=list.length?"":'<div class="msg">'+(localOnly?"検索ボタンで全国の施設を検索":pending?"候補を探しています…":errors?"検索先に接続できませんでした。もう一度お試しください":"見つかりませんでした。地名や支店名を追加してみてください")+'</div>';
+  for(const x of list){
+    const bt=document.createElement("button");bt.type="button";bt.className="rw";const sourceLabel={Photon:"地図データ",GSI:"国土地理院",OSM:"地図データ",Wikipedia:"Wikipedia"}[x.source]||x.source||"";
+    const sub=[x.addr||sourceLabel,(!searchCategory(q)&&x.score!=null&&x.score<60)?"関連候補":""].filter(Boolean).join(" · ");
+    bt.innerHTML=rowHtml(PARK_RE.test(x.name)?"pk":"pl",x.name,sub,x.d);
+    bt.addEventListener("click",()=>{searchSeq++;searchCtl?.abort();clearTimeout(localHintTimer);box.hidden=true;document.body.classList.remove("srch");$("q").blur();chooseDest(x);
+      if(!x.addr&&validSearchPlace(x))geoGsi([x.lat,x.lon]).then(g=>{if(DEST&&DEST.lat===x.lat&&DEST.lon===x.lon){DEST.addr=g.pref+g.full+(g.town||"");if(MODE==="preview")showPreview();saveRoute();}}).catch(()=>{});
+    });box.appendChild(bt);
+  }
+  if(pending&&list.length)box.insertAdjacentHTML("beforeend",'<div class="msg">追加の候補を検索中…</div>');
+  if(localOnly&&list.length)box.insertAdjacentHTML("beforeend",'<div class="msg">履歴・施設DBの候補 · 検索ボタンで全国検索</div>');else if(!pending&&list.length)box.insertAdjacentHTML("beforeend",'<div class="msg" style="font-size:11px">検索データ: OpenStreetMap / 国土地理院 / Wikipedia</div>');
+  if(!localOnly&&!pending&&LEGACY_MAP)gButton(q,c,seq,box);
+}
+function localSearchHint(raw){
+  clearTimeout(localHintTimer);const q=searchQuery(raw),seq=searchSeq;if(q.length<2)return;
+  localHintTimer=setTimeout(async()=>{const c=curPos||mapCenter(),list=mergeSearch(await boundedLocal(q,c),q,c,searchCategory(q));if(seq!==searchSeq||!document.body.classList.contains("srch"))return;const box=$("results");box.hidden=false;searchRender(list,q,c,seq,box,{localOnly:true});},220);
+}
 async function search(q){
-  q=q.trim();if(!q)return;const seq=++searchSeq,box=$("results");
+  clearTimeout(localHintTimer);
+  q=searchQuery(q).slice(0,160);if(!q)return;
+  searchCtl?.abort();const ctl=new AbortController();searchCtl=ctl;
+  const seq=++searchSeq,box=$("results"),c=curPos||mapCenter(),cat=searchCategory(q);
   box.hidden=false;box.innerHTML='<div class="msg">検索中…</div>';
-  const c=curPos||mapCenter(),enc=encodeURIComponent(q);
-  const vb=`${c[1]-1},${c[0]+1},${c[1]+1},${c[0]-1}`;
-  // OpenStreetMapでは「海老名SA」のような略した名前が多いので、略して探す
-  const nq=encodeURIComponent(q.replace(/サービスエリア/g,"SA").replace(/パーキングエリア/g,"PA").replace(/インターチェンジ/g,"IC").replace(/ジャンクション/g,"JCT"));
-  const nomi=fetch(`https://nominatim.openstreetmap.org/search?format=jsonv2&countrycodes=jp&accept-language=ja&limit=10&viewbox=${vb}&q=${nq}`).then(r=>r.json())
-    .then(a=>a.map(x=>{const parts=x.display_name.split(",").map(s=>s.trim()).filter(s=>s&&s!=="日本"&&!/^\d{3}-?\d{4}$/.test(s));
-      return{name:x.name||parts[0],addr:parts.slice(1).reverse().join(""),lat:+x.lat,lon:+x.lon};})).catch(()=>[]);
-  const gsi=fetch(`https://msearch.gsi.go.jp/address-search/AddressSearch?q=${enc}`).then(r=>r.json())
-    .then(a=>a.slice(0,10).map(f=>({name:f.properties.title,addr:"",lat:f.geometry.coordinates[1],lon:f.geometry.coordinates[0]}))).catch(()=>[]);
-  // ウィキペディア：ひらがな・よみがなでも見つかる（記事の最初に読みが書いてあるため）。位置が書いてある記事だけ使う
-  const wiki=fetch(`https://ja.wikipedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrlimit=8&gsrsearch=${enc}&prop=coordinates&coprimary=primary`).then(r=>r.json())
-    .then(j=>Object.values((j.query||{}).pages||{}).sort((x,y)=>(x.index||0)-(y.index||0)).filter(p=>p.coordinates&&p.coordinates[0])
-      .map(p=>({name:p.title.replace(/\s*[(（][^)）]*[)）]$/,""),addr:"",lat:p.coordinates[0].lat,lon:p.coordinates[0].lon,wiki:true}))
-      .filter(x=>x.lat>20&&x.lat<46&&x.lon>122&&x.lon<154)).catch(()=>[]);
-  // スキー場：アプリの中の一覧（ski.json）からも。名前の一部でも当たる（「奥只見丸山」→奥只見丸山スキー場）
-  const skiS=skiDb().then(db=>{const n=t=>t.replace(/[\s　・]/g,"").toLowerCase(),k=n(q).replace(/(スキー場|スノーリゾート|スノーパーク|ゲレンデ)$/,"");if(k.length<2)return[];
-    return db.filter(r=>n(r.name).includes(k)).slice(0,8).map(r=>({name:r.name,addr:"",lat:r.c[0],lon:r.c[1],wiki:true,ski:true}));}).catch(()=>[]);
-  let [a,b,w,sk]=await Promise.all([nomi,gsi,wiki,skiS]);if(seq!==searchSeq)return;
-  w=[...sk,...w];
-  // 駅の中の物（「東京駅(改札外);エレベーター1;地下1階」・出入口など）は、探している時だけ出す
-  {const IN=/エレベーター|エスカレーター|出入口|出口|入口|改札|階段|トイレ|乗り場|のりば|番線/;
-    if(!IN.test(q))a=a.filter(x=>!/;/.test(x.name+x.addr)&&!IN.test(x.name.replace(q,"")));}
-  // ウィキペディアは記事の中身でも当たるので（「イケア立川」でニトリ・南船橋駅など）、名前に検索語の一部が入っている物だけ。ひらがな・カタカナだけの時は読みで当たるのでそのまま
-  if(!/^[぀-ヿー\s]+$/.test(q)){const ps=nameParts(q).filter(p=>!/^(サービスエリア|パーキングエリア|インターチェンジ|ジャンクション|ショッピングセンター|ショッピングモール|スーパー|ホテル|レストラン)$/.test(p));w=w.filter(x=>ps.some(p=>x.name.includes(p)));}
-  // 住所（番地・市町村名）の時は国土地理院を先に。施設名の時は、国土地理院は名前に検索語を含むものだけ（「東京駅」で「札幌市東区」等が出るため）
-  const isAddr=/\d|[都道府県市区町村]|丁目|番地/.test(q),key=q.replace(/\s/g,"");
-  if(!isAddr)b=b.filter(x=>x.name.replace(/\s/g,"").includes(key));
-  [a,b].forEach(l=>{l.forEach(x=>x.d=distKm(c,[x.lat,x.lon]));l.sort((x,y)=>x.d-y.d);}); // それぞれ近い順
-  // ひらがな・カタカナだけの時はウィキペディアを先に（地図のデータは漢字の名前しか入っていないことが多い）
-  const kana=/^[\u3040-\u30ffー\s]+$/.test(q);
-  const order=isAddr?[...b,...a,...w]:kana?[...w,...a,...b]:[...a,...w,...b];
-  const same=(x,y)=>{const d=distKm([y.lat,y.lon],[x.lat,x.lon]);return d<(x.wiki||y.wiki?0.15:0.05)||d<3&&x.name.replace(/\s/g,"")===y.name.replace(/\s/g,"");}; // 同じ名前で3km以内も同じ所
-  const list=[];for(const x of order)if(!list.some(y=>same(x,y)))list.push(x);
-  w.forEach(x=>x.d=distKm(c,[x.lat,x.lon]));
-  // 少ない時：お店の名前と支店名（「ニューグランド」＋「新所沢店」）に分けて、近く（40km）の地図のデータから探す
-  // それでも少ない時は、Googleの場所検索も自動で（小さいお店は地図のデータに無いことが多い）。お店の名前で探すのと同時に
-  let gl=null;
-  if(list.length<3&&!isAddr&&!sk.length){box.innerHTML='<div class="msg">お店の名前で探しています…</div>';
-    const auto=gPlaceOk()&&GPLACE_CAP-(usageGet().gplace||0)>0;
-    const [more,g]=await Promise.all([auto?Promise.race([nameNear(q,c),new Promise(r=>setTimeout(()=>r([]),10000))]):nameNear(q,c),auto?gPlaces(q,c).catch(()=>null):null]); // Googleがある時は地図のデータを10秒まで待つif(seq!==searchSeq)return;
-    gl=g;
-    for(const x of more)if(!list.some(y=>same(x,y)))list.push(x);
-    if(gl&&gl.length){for(const x of gl)x.g=true;const rest=list.filter(x=>!gl.some(y=>distKm([y.lat,y.lon],[x.lat,x.lon])<0.05));list.length=0;list.push(...gl,...rest);}}
-  if(!list.length){box.innerHTML=`<div class="msg">見つかりませんでした${gl?"（Googleでも）":""}</div>`;if(!gl)gButton(q,c,seq,box);return;}
-  box.innerHTML=gl&&gl.length?'<div class="hh">Googleの検索結果</div>':"";
-  for(const x of list.slice(0,12)){if(gl&&gl.length&&!x.g&&!box.querySelector(".hh2")&&list.indexOf(x)>0)box.insertAdjacentHTML("beforeend",'<div class="hh hh2">地図のデータ</div>');const bt=document.createElement("button");
-    bt.className="rw";bt.innerHTML=rowHtml(PARK_RE.test(x.name)?"pk":"pl",x.name,x.addr,x.d);
-    bt.addEventListener("click",()=>{box.hidden=true;document.body.classList.remove("srch");$("q").blur();chooseDest(x);});box.appendChild(bt);
-    if(x.wiki&&!x.addr)geoGsi([x.lat,x.lon]).then(g=>{if(seq!==searchSeq)return;x.addr=g.pref+g.full+(g.town||"");bt.innerHTML=rowHtml("pl",x.name,x.addr,x.d);}).catch(()=>{});}
-  if(!gl)gButton(q,c,seq,box);
+  const coord=coordQuery(q);if(coord){searchRender([{...coord,d:distKm(c,[coord.lat,coord.lon])}],q,c,seq,box);return;}
+  const key=q+"@"+c[0].toFixed(1)+","+c[1].toFixed(1);let rows=[],fail=0;
+  const cached=searchCache.get(key);
+  if(cached&&Date.now()-cached.t<5*60e3){const local=await boundedLocal(q,c);if(seq===searchSeq)searchRender(mergeSearch([...local,...cached.rows],q,c,cat),q,c,seq,box);return;}
+  const valid=()=>seq===searchSeq&&!ctl.signal.aborted;
+  const safe=p=>p.catch(()=>{fail++;return[];});
+  const loc={lat:c[0].toFixed(2),lon:c[1].toFixed(2)},enc=encodeURIComponent(q);
+  const pp=new URLSearchParams({q:cat?.name||q,countrycode:"JP",limit:"20",lat:loc.lat,lon:loc.lon,zoom:"10"});
+  
+  if(cat)pp.set("osm_tag",cat.tag.join(":"));
+  const photon=()=>searchJson(SEARCH_API+"?"+pp,ctl.signal).then(photonRows);
+  const p=cat?safe(supplementarySearch(q,c,cat,ctl.signal)).then(a=>a.length||ctl.signal.aborted?a:safe(photon())):safe(photon());
+  const g=cat?Promise.resolve([]):safe(searchJson("https://msearch.gsi.go.jp/address-search/AddressSearch?q="+enc,ctl.signal).then(gsiRows));
+  const w=cat||addressLike(q)?Promise.resolve([]):safe(searchJson("https://ja.wikipedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrlimit=10&gsrsearch="+enc+"&prop=coordinates&coprimary=primary",ctl.signal).then(wikiRows));
+  const l=boundedLocal(q,c);
+  const [local,ph,gs,wi]=await Promise.all([l,p,g,w]);if(!valid())return;
+  rows=[...ph,...gs,...wi];let list=mergeSearch([...local,...rows],q,c,cat);
+  // 駅構内の出口・設備は明示的な検索以外では候補から除く。
+  const inStation=/エレベーター|エスカレーター|出入口|出口|入口|改札|階段|トイレ|乗り場|のりば|番線/;
+  const relevant=x=>inStation.test(q)||!(/;/.test(x.name)||inStation.test(x.name.replace(q,"")))&&x.osmValue!=="entrance";
+  list=list.filter(relevant);
+  if(!cat&&!addressLike(q)&&list.filter(x=>x.score>=65).length<2&&q.length>=2){
+    searchRender(list,q,c,seq,box,{pending:true});
+    const extra=await safe(supplementarySearch(q,c,null,ctl.signal));if(!valid())return;
+    rows.push(...extra);list=mergeSearch([...local,...rows],q,c,cat).filter(relevant);
+  }
+  if(rows.length){searchCache.set(key,{t:Date.now(),rows});while(searchCache.size>30)searchCache.delete(searchCache.keys().next().value);}
+  searchRender(list,q,c,seq,box,{errors:fail>0&&!list.length});
 }
 /* Googleの場所検索（Places API の Text Search）。回数を数える */
 async function gPlaces(q,c){
@@ -2777,7 +2906,7 @@ async function gPlaces(q,c){
   return(places||[]).map(p=>({name:p.displayName||"",addr:(p.formattedAddress||"").replace(/^日本、?\s*/,"").replace(/〒\d{3}-?\d{4}\s*/,""),lat:p.location.lat(),lon:p.location.lng()})).map(x=>Object.assign(x,{d:distKm(c,[x.lat,x.lon])}));
 }
 /* Googleで探す：押した時だけGoogleの場所検索（Places API の Text Search）を使う。自動では使わない。1日の回数に上限 */
-const gPlaceOk=()=>typeof google!=="undefined"&&google.maps&&typeof google.maps.importLibrary==="function"&&gState==="ok";
+const gPlaceOk=()=>LEGACY_MAP&&typeof google!=="undefined"&&google.maps&&typeof google.maps.importLibrary==="function"&&gState==="ok";
 function gButton(q,c,seq,box){
   if(!gPlaceOk())return;
   const left=GPLACE_CAP-(usageGet().gplace||0),bt=document.createElement("button");bt.type="button";bt.className="gfind";
@@ -2801,24 +2930,6 @@ function nameParts(q){
   const out=[];for(const w of t.split(" "))out.push(...(w.match(/[\u30a0-\u30ffー]+|[\u4e00-\u9fff々ヶ]+|[\u3040-\u309f]+|[A-Za-z0-9&'.\-]+/g)||[]));
   return out.filter(x=>x.length>=2);
 }
-async function nameNear(q,c){
-  const parts=nameParts(q);if(!parts.length)return[];
-  const main=parts.slice().sort((a,b)=>b.length-a.length)[0],esc=t=>t.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
-  const oq=`[out:json][timeout:25];nwr(around:40000,${c[0].toFixed(4)},${c[1].toFixed(4)})["name"~"${esc(main)}"];out center tags 60;`;
-  for(const u of OVERPASS){
-    try{const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),30000);
-      const r=await fetch(u,{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:"data="+encodeURIComponent(oq),signal:ctl.signal});
-      clearTimeout(tm);if(!r.ok)continue;
-      const els=(await r.json()).elements||[];
-      return els.map(e=>{const t=e.tags||{},lat=e.lat??(e.center&&e.center.lat),lon=e.lon??(e.center&&e.center.lon);if(lat==null)return null;
-          const full=[t.name,t.branch,t["addr:city"],t["addr:suburb"],t["addr:quarter"],t["addr:neighbourhood"]].filter(Boolean).join(" ");
-          const hit=parts.filter(p=>full.includes(p)).length; // 支店名・地名まで合っている順
-          return{name:t.name+(t.branch?" "+t.branch:""),addr:[t["addr:city"],t["addr:quarter"]||t["addr:suburb"]].filter(Boolean).join(""),lat,lon,d:distKm(c,[lat,lon]),hit};})
-        .filter(Boolean).sort((a,b)=>b.hit-a.hit||a.d-b.d).slice(0,10);
-    }catch(e){}
-  }
-  return[];
-}
 function mapCenter(){if(gmap){const c=gmap.getCenter();return[c.lat(),c.lng()];}if(map){const c=map.getCenter();return[c.lat,c.lng];}return[35.68,139.6];}
 $("searchForm").addEventListener("submit",e=>{e.preventDefault();search($("q").value);});
 // 行き先の履歴：出発した目的地を新しい順に20件。検索欄が空の時に出す
@@ -2841,9 +2952,9 @@ function showHist(){
     box.appendChild(row);});
   box.hidden=false;
 }
-$("q").addEventListener("input",()=>{if(!$("q").value.trim()){searchSeq++;showHist();}});
+$("q").addEventListener("input",()=>{searchSeq++;searchCtl?.abort();clearTimeout(localHintTimer);if(!$("q").value.trim())showHist();else{$("results").innerHTML="";$("results").hidden=true;localSearchHint($("q").value);}});
 $("q").addEventListener("focus",()=>{document.body.classList.add("srch");if(!$("q").value.trim())showHist();else if($("results").children.length)$("results").hidden=false;});
-$("map").addEventListener("touchstart",()=>{document.body.classList.remove("srch");$("results").hidden=true;$("q").blur();},{passive:true}); // 地図に触ったら候補を閉じる
+$("map").addEventListener("touchstart",()=>{searchSeq++;searchCtl?.abort();clearTimeout(localHintTimer);document.body.classList.remove("srch");$("results").hidden=true;$("q").blur();},{passive:true}); // 地図に触ったら候補を閉じる
 // 地図の長押しで選んだ地点：名前は国土地理院で住所に
 let lastPick=0;
 function pickPoint(lat,lon){
