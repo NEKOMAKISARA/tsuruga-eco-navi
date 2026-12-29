@@ -671,6 +671,97 @@ body:not(.nav) .app .target-option{display:none}
 .app .options-inner{display:flex;flex-direction:column;gap:8px}
 .app .settings>.options-advanced{background:none;padding:6px 8px}
 .app .settings>.options-advanced>summary{font-size:13px;color:var(--muted)}
+/* BTTF-inspired optional time-circuit instrument skin. All original graphics and sounds. */
+@font-face{font-family:KawasakiCircuit;src:url(data:font/woff;base64,d09GRgABAAAAAARUAAoAAAAACKwAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAABPUy8yAAABZAAAAC4AAABgRWRFEmNtYXAAAAGsAAAARQAAAFAAqwD+Z2x5ZgAAAhQAAAFZAAAE6isd2W1oZWFkAAAA9AAAADYAAAA2MIM0fmhoZWEAAAEsAAAAIAAAACQF/gK/aG10eAAAAZQAAAAYAAAAOiOgAABsb2NhAAAB9AAAACAAAAAgCOAKRW1heHAAAAFMAAAAGAAAACAAFwAsbmFtZQAAA3AAAACfAAABLFykfXBwb3N0AAAEEAAAAEIAAABeoSRvVgABAAAAAQAAAXvukV8PPPUAAQPoAAAAAOdY+BAAAAAA51j4EAA7/+oCgQOUAAAAAwACAAAAAAAAeJxjYGRgYN72P4uBgekYAwNDA5MbA1AEBfABAGQYA8N4nGNgZGBg4GfQYmBnAAEmBjQAAAaxAER4nGNgZiphnMDAysDCQBgwInPsgQBIKTBYMW/7n8XAwLyNYRqaegUGBgDkDQX8AAB4nGM6xsDAqMPAwHSMeAxSz8AAADBVCbt4nGNgYGBiYGBgBmIRIMkIplkYbIA0FwMHUI6JQYFBj8GSwer/f6CYAoMugwGI/f8hA8P/S/8vg3VwMEAADwMfAEHXC6IAAAAAAAAAAAAARgBiAJ0A2AEJAUUBiwGxAgECRwJYAmkCdXicnVSxTsMwEH12CBmYojTK1KHqULEeQ4f+AGIIzJ29IHWKujAysQBTP4HvYGauRDd+oLD0A3C5uEllJ1YIWIp1Pp/uvXt3Dk4x22/lfbBCiDPEyDDEGEhGWTSahFkcTeLE7MJ4AsvzIpZE+pHEBx2Wfqg8YeUIVrwNSH8SiVQ/k/5iY6A37BX1SWyqe0DKIYi55IYLhIUlr+uUeTMdOLpdg1OBzX1qbIe7w/u2sh3u32RTvuNDiVp0o9q6JW1URzHyoTYUey9hTzCzNCpRHZ0q26AdNdM3dl0tAY8d0AahQ03RnoS/qKkv7XoCcmDROYke5F741M2hPYUHMgEKo3LNxdPXVi/9rQMib13n/d7Yb3PjrbHvizvU+r8/QA9ePTg1Z0CgEE/ySuyYCxoYOxMhobDGm1xwjyKOuUjHKX+qXHKh1opzzPdbvCLnCEz5bq5UrvADyuk0rAAAAHicfYw9C4JQFIYfPzBqqIagLRyDEMTBodXRzbHtImIXna6KW7+hn9yxbmAFHXjPec57Xg6w4obDVA7bZ5/KZSHbiz127C37s0zAhpNcHX8pTsjZssuai2WPI1fL/iwTcOCeq1F1qtFhpk056L6o6qFV5m1bN0riJP3yyFGMok7UoOVzJt1QMsjsKaiohVu5m5/0ZzYiIRal/3MP3RsvxQB4nH3DSQ2AQBREwd9v2DkQBOBh2MFP+8cCKKCSCuLf8E1CSYVKVarVqFWnPp6YYsQZz3jBK97wjg984gvfL5NJB4YAAA==) format("woff");font-display:swap;unicode-range:U+002D,U+002E,U+0030-0039,U+003A;}
+.retro-only{display:none!important}
+body.theme-bttf .retro-only{display:flex!important}
+body.theme-bttf{--bg:#101517;--panel:#222c2e;--line:#687975;--fg:#f0f5f2;--muted:#b1c2bc;--ev:#76e9a0;--glide:#81d0e7;--hv:#ffca72;--regen:#76e9a0;--warn:#ff8f87;--hwc:#367b53;--ctc:#397ea5;--goc:#ffad44;--card:#1d2527;--ink2:#f0f5f2;--mut2:#aec0b9;--r:9px;--num:KawasakiCircuit,"Chakra Petch","BIZ UDPGothic",ui-monospace,monospace;--retro-metal:linear-gradient(180deg,#394646 0%,#192221 40%,#151c1d 100%);--retro-well:linear-gradient(180deg,#101715,#060d0b);--retro-edge:#80928b;--retro-green:#9affb5;--retro-amber:#ffd17c;--retro-red:#ff9a90;--retro-shadow:0 1px 0 #9ea7a5 inset,0 0 0 2px #17201f inset,0 4px 12px #0008}
+body.theme-bttf .mapbox{background:#192422}
+body.theme-bttf .leaflet-tile-pane{filter:invert(.84) hue-rotate(180deg) saturate(.6) brightness(.91) contrast(.95)}
+body.theme-bttf .nav-top,body.theme-bttf.night .nav-top,body.theme-bttf.ctyroad .nav-top,body.theme-bttf.night.ctyroad .nav-top{background:var(--retro-metal);color:var(--fg);border:1px solid var(--retro-edge);border-left:6px solid #56c783;border-radius:var(--r);box-shadow:var(--retro-shadow);padding:12px 12px 10px}
+body.theme-bttf.ctyroad .nav-top,body.theme-bttf.night.ctyroad .nav-top{border-left-color:#70caed}
+body.theme-bttf .nav-top::before{border:1px solid #4b5b57;inset:3px;border-radius:5px}
+body.theme-bttf .nav-top .ar{color:var(--retro-green);filter:drop-shadow(0 0 4px #7def9b60)}
+body.theme-bttf.ctyroad .nav-top .ar{color:#82d7ee}
+body.theme-bttf .nav-top .dist{font-size:clamp(29px,7.8vw,39px);line-height:1;color:var(--retro-green);text-shadow:0 0 6px #74ed9250;background:var(--retro-well);border:1px solid #52645a;border-radius:4px;padding:7px 7px 5px;letter-spacing:0}
+body.theme-bttf .nav-top .dist small{font:700 11px var(--jp);color:#e0ebe2;margin-left:2px}
+body.theme-bttf .nav-top .txt{color:#f4f7f5}
+body.theme-bttf .nav-top .nm{color:#b8cdc4}
+body.theme-bttf .nav-top .ln2{background:var(--retro-well);border:1px solid #586961;border-radius:4px;box-shadow:inset 0 3px 5px #0006}
+body.theme-bttf .nav-top .ln2 span.on{background:linear-gradient(180deg,#ffc766,#dd7e1f);box-shadow:0 0 7px #ff9d3c60}
+body.theme-bttf .nav-stack .nav-toast,body.theme-bttf.night .nav-stack .nav-toast{background:#231e14;color:#ffe1a2;border:1px solid #8f7243;border-left:5px solid #ffc05c;border-radius:0 0 7px 7px;box-shadow:0 3px 10px #0008}
+body.theme-bttf .nav-bottom,body.theme-bttf.night .nav-bottom{background:var(--retro-metal);color:var(--fg);border:1px solid var(--retro-edge);border-radius:8px;box-shadow:var(--retro-shadow);padding:10px 8px 9px 10px;gap:9px}
+body.theme-bttf .nav-bottom.pg{padding-top:16px}
+body.theme-bttf .nav-bottom .eta{background:var(--retro-well);border:1px solid #925a54;border-radius:3px;padding:5px 6px 3px;flex-shrink:0;text-align:center;min-width:88px}
+body.theme-bttf .nav-bottom .eta::before{content:"DESTINATION";display:block;font:700 9px/1.1 var(--jp);letter-spacing:.07em;color:#ffc1b8;margin-bottom:2px}
+body.theme-bttf .nav-bottom .eta b,body.theme-bttf.night .nav-bottom .eta b{font:700 25px/1.04 var(--num);letter-spacing:0;color:var(--retro-red);text-shadow:0 0 6px #ff554a60}
+body.theme-bttf .nav-bottom .eta small{font:700 10px var(--jp);margin-left:3px;color:#f8d4cf}
+body.theme-bttf .nav-bottom .meta{color:#e0ebe3;font-size:12px;line-height:1.25;gap:2px}
+body.theme-bttf .nav-bottom .meta #nvSlack{color:#ffd17c}
+body.theme-bttf .nav-bottom button,body.theme-bttf.night .nav-bottom button{background:linear-gradient(#4a5754,#202927);color:#f4faf4;border:1px solid #8a9c93;border-radius:6px;box-shadow:inset 0 1px 0 #a0b0a450;flex-shrink:0;width:42px;height:42px}
+body.theme-bttf .retro-clock{align-items:baseline;gap:5px;white-space:nowrap}
+body.theme-bttf .retro-clock small{font:700 8px var(--jp);letter-spacing:.06em;color:#c4d6cb}
+body.theme-bttf #retroNow{font:700 18px/1 var(--num);letter-spacing:.025em;color:var(--retro-green);text-shadow:0 0 6px #60ff7760}
+body.theme-bttf .prog{background:#090e0b;border:1px solid #6b8172;top:7px;left:11px;right:11px;height:6px}
+body.theme-bttf .prog i{background:repeating-linear-gradient(90deg,#78f0a1 0 6px,#426f4d 6px 8px);box-shadow:0 0 5px #59d67a70}
+body.theme-bttf .nav-eco .spd,body.theme-bttf.night .nav-eco .spd{background:var(--retro-metal)!important;border:1px solid var(--retro-edge);border-radius:8px!important;box-shadow:var(--retro-shadow)!important;padding:8px 10px!important;column-gap:8px}
+body.theme-bttf .nav-eco .spd b,body.theme-bttf.night .nav-eco .spd b{font:700 37px/1 var(--num);color:var(--retro-amber);letter-spacing:0;text-shadow:0 0 7px #ffa83c6b;background:var(--retro-well);border:1px solid #88754e;border-radius:3px;padding:4px 5px 2px}
+body.theme-bttf .nav-eco .spd small{color:#efddb6;font-family:var(--jp)}
+body.theme-bttf .nav-eco .spd .gset{font-family:"Chakra Petch",var(--jp);font-size:25px;letter-spacing:0;border-radius:7px}
+body.theme-bttf .nav-eco .spd .lbar,body.theme-bttf.night .nav-eco .spd .lbar{background:#111613;border:1px solid #586d60;border-radius:2px;height:6px}
+body.theme-bttf .nav-eco .spd .lbar i{background:repeating-linear-gradient(90deg,#ffbd59 0 5px,#c47721 5px 7px)}
+body.theme-bttf .nav-eco .road.dr{background:#2b251a;color:#ffdf9e;border:1px solid #ac8d52}
+@media(orientation:portrait){body.theme-bttf .nav-eco{bottom:calc(max(8px,env(safe-area-inset-bottom)) + 86px)}}
+body.theme-bttf .search,body.theme-bttf .results,body.theme-bttf .preview,body.theme-bttf .locbtn,body.theme-bttf .rebtn{background:var(--retro-metal);color:#eef6f0;border:1px solid var(--retro-edge);border-radius:8px;box-shadow:var(--retro-shadow)}
+body.theme-bttf .search{border-left:5px solid #90e9a5}
+body.theme-bttf .search input{color:#eaf5ec}
+body.theme-bttf .search input::placeholder{color:#bcc9c1}
+body.theme-bttf .search button,body.theme-bttf .locbtn,body.theme-bttf .rebtn{background:#1b2a23;color:#abf6bf;border:1px solid #7c9f84;border-radius:5px}
+body.theme-bttf .results button,body.theme-bttf .results button.gfind{background:transparent;color:#e8f3ed;border-bottom:1px solid #53645b}
+body.theme-bttf .results small,body.theme-bttf .results .hh,body.theme-bttf .results .msg{color:#c2d2c8}
+body.theme-bttf .results .ic{background:#172c21;color:#c5f0cf;border:1px solid #597563}
+body.theme-bttf .preview .pv-head b,body.theme-bttf .preview .pv-head small,body.theme-bttf .preview .pv-target{color:#eef6f0}
+body.theme-bttf .preview .pv-head{border-bottom:1px solid #687d70;padding-bottom:6px}
+body.theme-bttf .preview .pv-sum,body.theme-bttf .preview .pv-sum small,body.theme-bttf .preview .pv-sum .pv-note{color:#d9e8dd}
+body.theme-bttf .preview .pv-sum b{color:#a8ffc0}
+body.theme-bttf .preview input,body.theme-bttf .preview .pv-target button,body.theme-bttf .preview .pv-btns button{background:#151e1a;color:#e7f5e9;border:1px solid #748a79;border-radius:5px}
+body.theme-bttf .preview .pv-btns button.go{background:linear-gradient(#246c40,#143c25);color:#c9ffd3;border:1px solid #90de9e}
+body.theme-bttf .preview .pv-btns button.go:disabled{background:#353d38;color:#adb9b0;border-color:#6d7770}
+body.theme-bttf .pv-wx span{background:#1b2c24;border:1px solid #5e7867;color:#d6f1dd}
+body.theme-bttf .pv-wx span.wet{background:#234154}
+body.theme-bttf .pv-wx span.dst{background:#452e2b}
+body.theme-bttf .pv-wx small,body.theme-bttf .pv-wx b{color:#e1f0e7}
+body.theme-bttf .pv-btns{background:transparent}
+body.theme-bttf .sdeck .hsign,body.theme-bttf .hsign,body.theme-bttf .sdeck .hsign.cty,body.theme-bttf .hsign.cty,body.theme-bttf .sapa,body.theme-bttf .sa-top,body.theme-bttf.night .sa-top,body.theme-bttf .nav-stack .sapan{background:var(--retro-metal);color:#f0f6f0;border:1px solid #8b9d92;border-left:4px solid #6fca91;border-radius:8px;box-shadow:var(--retro-shadow)}
+body.theme-bttf .hsign.cty{border-left-color:#80cce5}
+body.theme-bttf .hsign .in,body.theme-bttf .sa-top>.st-rest{border-color:#99b5a3}
+body.theme-bttf .sapa .k,body.theme-bttf .sapan .sp-hd .k{color:var(--retro-green)}
+body.theme-bttf .inset{border-color:#9bb2a2;border-radius:7px;box-shadow:var(--retro-shadow)}
+body.theme-bttf .sapan .sp-leg,body.theme-bttf.night .sapan .sp-leg,body.theme-bttf .sapan .sp-body,body.theme-bttf.night .sapan .sp-body{background:#232d29;color:var(--fg)}
+body.theme-bttf .sa-clock{--ck1:#21352b;--ck2:#0e1d16;--ink:#a2f6b7}
+body.theme-bttf .sa-clock .ckpill{background:#102019;color:#c0facd;border:1px solid #8caa95;border-radius:5px}
+body.theme-bttf.sheet .app{background:#171e1d;color:var(--fg);border-left:2px solid #84988b}
+body.theme-bttf .app .settings,body.theme-bttf .app .options-advanced{background:linear-gradient(#27332e,#1e2825);border-color:#647b6b;border-radius:7px}
+body.theme-bttf .app input,body.theme-bttf .app select,body.theme-bttf .app button{accent-color:#8beca5}
+body.theme-bttf .app button,body.theme-bttf .theme-select{background:linear-gradient(#3c4a42,#1b2620);border:1px solid #849a89;border-radius:5px;color:#eff6f0}
+body.theme-bttf .app button#endNav{color:#ffa99e;border-color:#bf6f65}
+.theme-select{font:700 14px var(--jp);width:auto;max-width:65%;padding:7px 8px;border:1px solid var(--line);background:var(--bg);color:var(--fg);border-radius:7px}
+body.theme-bttf #themePanel h2{color:#91f1aa;letter-spacing:.12em;font-weight:800}
+body.theme-bttf #themeSoundOption{justify-content:space-between}
+body.theme-bttf .maplibregl-ctrl-attrib{background:#ecf2ed;color:#26342b}
+body.theme-bttf .maplibregl-ctrl-attrib a{color:#26342b}
+@keyframes circuitPower{0%{opacity:.82;filter:brightness(.84)}70%{opacity:1;filter:brightness(1.03)}100%{opacity:1;filter:none}}
+@keyframes circuitPanel{0%{opacity:.9;transform:translateY(5px)}100%{opacity:1;transform:translateY(0)}}
+@keyframes circuitSide{0%{opacity:.88;transform:translateX(12px)}100%{opacity:1;transform:translateX(0)}}
+body.theme-bttf.retro-power .plan,body.theme-bttf.retro-power .app,body.theme-bttf.retro-power .preview{animation:circuitPower .36s ease-out both}
+body.theme-bttf:not(.nav).pv .preview{animation:circuitPanel .24s cubic-bezier(.2,.75,.3,1) both}
+body.theme-bttf.sheet .app{animation:circuitSide .22s cubic-bezier(.2,.75,.3,1) both}
+body.theme-bttf:not(.nav) .search button,body.theme-bttf:not(.nav) .pv-btns button,body.theme-bttf:not(.nav) .app button{transition:filter .15s,transform .15s}
+body.theme-bttf:not(.nav) .search button:active,body.theme-bttf:not(.nav) .pv-btns button:active,body.theme-bttf:not(.nav) .app button:active{filter:brightness(1.18);transform:translateY(1px) scale(.985)}
+body.theme-bttf .nav-top,body.theme-bttf .nav-bottom,body.theme-bttf .nav-eco{transition:border-color .16s}
+@media(prefers-reduced-motion:reduce){body.theme-bttf .plan,body.theme-bttf .app,body.theme-bttf .preview,body.theme-bttf .nav-top,body.theme-bttf .nav-bottom,body.theme-bttf .nav-eco,body.theme-bttf button{animation:none!important;transition:none!important}}
+
+body.theme-bttf #nvEta,body.theme-bttf #retroNow,body.theme-bttf #nvSpd,body.theme-bttf #nvDist{font-synthesis:none}
 </style>
 
 <div class="mapbox"><div id="map"><div id="mapNote" hidden></div><div id="rot"><div id="gmap"></div><div id="lmap" hidden></div></div></div></div>
@@ -712,13 +803,18 @@ body:not(.nav) .app .target-option{display:none}
     <circle cx="50" cy="50" r="48" class="g-rim"/><circle cx="50" cy="50" r="45.5" fill="url(#gFace)"/>
     <path class="g-trk" d=""/><path class="g-val" id="gVal" d=""/><g id="gTicks"></g><g id="gSet" class="g-set"><path d="M50 17 L45.6 6.5 H54.4 Z"/></g><g id="gLim" class="g-lim"><circle cx="50" cy="9" r="3.4"/></g></svg><b id="nvSpd">--</b><small>km/h</small><span class="gset" id="gSetT" hidden></span><span class="lbar"><i id="lbV"></i><em id="lbS"></em></span></div>
 </div>
-<div class="nav-bottom" id="navBottom"><div class="prog" id="nvProg" hidden></div><span class="prog-p" id="nvProgP" hidden></span><div class="eta"><b id="nvEta">--:--</b><small>着</small></div><div class="meta"><span id="nvSlack"></span><span id="nvRemain">--</span></div><button id="detBtn" class="det" aria-label="迂回を探す">迂回</button><button id="menuBtn" aria-label="詳細">≡</button></div>
+<div class="nav-bottom" id="navBottom"><div class="prog" id="nvProg" hidden></div><span class="prog-p" id="nvProgP" hidden></span><div class="eta"><b id="nvEta">--:--</b><small>着</small></div><div class="meta"><span id="nvSlack"></span><span class="retro-clock retro-only" aria-label="現在時刻"><small>PRESENT</small><b id="retroNow">--:--</b></span><span id="nvRemain">--</span></div><button id="detBtn" class="det" aria-label="迂回を探す">迂回</button><button id="menuBtn" aria-label="詳細">≡</button></div>
 <div class="sheet-bg" id="sheetBg"></div>
 <div class="app">
  <div class="col">
   <button id="closeSheet">閉じる</button>
   <button id="endNav">案内を終了</button>
   <button id="rerouteSheet">今の位置から再検索</button>
+  <section class="settings" id="themePanel">
+    <h2>テーマ</h2>
+    <label>表示テーマ<select id="setTheme" class="theme-select" aria-label="表示テーマ"><option value="standard">標準</option><option value="bttf">BTTF風</option></select></label>
+    <label id="themeSoundOption" class="retro-only">テーマの効果音<input type="checkbox" id="setThemeSound" checked></label>
+  </section>
   <section class="settings">
     <h2>音声</h2>
     <label>音声案内<input type="checkbox" id="setVoice"></label>
@@ -802,11 +898,12 @@ const ll=p=>[p[1],p[0]];
 const DATA="https://tiles.openfreemap.org/planet";
 const ATTR='© <a href="https://openfreemap.org/">OpenFreeMap</a> © <a href="https://openmaptiles.org/">OpenMapTiles</a> © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>';
 const P={day:{bg:"#f2f0e9",green:"#b5ceaa",grass:"#dce5cf",water:"#a7d3e6",minor:"#ffffff",edge:"#c4c9c5",highway:"#42a66b",hwedge:"#23724b",land:"#e6e5dd",building:"#d0d2cc",label:"#34453e",halo:"#f8f6ef"},night:{bg:"#17232a",green:"#29453d",grass:"#283936",water:"#203f52",minor:"#4b5862",edge:"#303c45",highway:"#2a8c63",hwedge:"#123f30",land:"#253139",building:"#35444b",label:"#dce5e7",halo:"#18262e"}};
+P.retro={bg:"#1a2220",green:"#324a3c",grass:"#28382e",water:"#253e4c",minor:"#818d86",edge:"#424c47",highway:"#72b184",hwedge:"#31593c",land:"#29312e",building:"#46524c",label:"#e6f4e8",halo:"#19221d"};
 const roadFilter=(classes,bridge)=>["all",["match",["get","class"],classes,true,false],bridge?["==",["get","brunnel"],"bridge"]:["!=",["get","brunnel"],"bridge"],["!=",["get","brunnel"],"tunnel"]];
 const width=(a,b,c)=>["interpolate",["linear"],["zoom"],6,a,13,b,18,c];
 const title=["coalesce",["get","name:ja"],["get","name"],["get","name:latin"],["get","ref"],""];
-function makeStyle(night=false){
- const p=P[night?"night":"day"],layers=[],add=(id,type,sourceLayer,paint,extra={})=>layers.push({id,type,...(sourceLayer?{source:"base","source-layer":sourceLayer}:{}),paint,...extra});
+function makeStyle(night=false,retro=false){
+ const p=P[retro?"retro":night?"night":"day"],layers=[],add=(id,type,sourceLayer,paint,extra={})=>layers.push({id,type,...(sourceLayer?{source:"base","source-layer":sourceLayer}:{}),paint,...extra});
  add("background","background",null,{"background-color":p.bg});
  add("residential","fill","landuse",{"fill-color":p.land},{"filter":["match",["get","class"],["residential","commercial","industrial"],true,false]});
  add("forest","fill","landcover",{"fill-color":p.green},{"filter":["match",["get","class"],["wood","forest"],true,false]});
@@ -839,7 +936,7 @@ function makeStyle(night=false){
  const essential=["any",["match",["get","class"],["railway","fuel","hospital","grocery","lodging","attraction","fast_food","cafe"],true,false],["match",["get","subclass"],["convenience","supermarket","fuel","charging_station","restaurant","station","bus_station","parking","motorway_junction","services","rest_area"],true,false]];
  const rank=["coalesce",["get","rank"],1];
  const poiLayout={"text-field":poiName,"text-font":font,"text-size":["interpolate",["linear"],["zoom"],13,11,17,13],"text-max-width":9,"text-padding":3,"text-variable-anchor":["top","bottom","left","right"],"text-radial-offset":0.25,"text-allow-overlap":false,"symbol-sort-key":rank};
- const poiColor=night?"#b1d6df":"#396078",generalColor=night?"#d6d9d7":"#4d5654";
+ const poiColor=retro?"#a9e5c6":night?"#b1d6df":"#396078",generalColor=retro?"#d9e8df":night?"#d6d9d7":"#4d5654";
  add("poi-essential","symbol","poi",{...labelPaint,"text-color":poiColor,"text-halo-width":1.7},{minzoom:13,filter:["all",named,essential,["<=",rank,20]],layout:poiLayout});
  add("poi-general","symbol","poi",{...labelPaint,"text-color":generalColor,"text-halo-width":1.5},{minzoom:15,maxzoom:16.7,filter:["all",named,["!",essential],["<=",rank,15],["!=",["get","class"],"entrance"]],layout:poiLayout});
  add("poi-detail","symbol","poi",{...labelPaint,"text-color":generalColor,"text-halo-width":1.5},{minzoom:16.7,filter:["all",named,["any",["!",essential],[">",rank,20]],["!=",["get","class"],"entrance"]],layout:poiLayout});
@@ -847,7 +944,7 @@ function makeStyle(night=false){
 }
 let uid=0;
 class EcoVectorMap {
- constructor(container,p,z){this.eco=true;this.night=false;this.options={};this.layers=[];this.native=new maplibregl.Map({container,style:makeStyle(false),center:ll(p),zoom:z-1,pitch:0,bearing:0,maxPitch:65,maxZoom:19,minZoom:4,attributionControl:false,localIdeographFontFamily:"sans-serif",touchPitch:false,dragRotate:false,pitchWithRotate:false,keyboard:false});
+ constructor(container,p,z){this.eco=true;this.night=false;this.retro=document.body.classList.contains("theme-bttf");this.options={};this.layers=[];this.native=new maplibregl.Map({container,style:makeStyle(false,this.retro),center:ll(p),zoom:z-1,pitch:0,bearing:0,maxPitch:65,maxZoom:19,minZoom:4,attributionControl:false,localIdeographFontFamily:"sans-serif",touchPitch:false,dragRotate:false,pitchWithRotate:false,keyboard:false});
   this.native.addControl(new maplibregl.AttributionControl({compact:true}),"bottom-right");
   this.dragging={enable:()=>this.native.dragPan.enable(),disable:()=>this.native.dragPan.disable()};
  }
@@ -862,8 +959,8 @@ class EcoVectorMap {
  getContainer(){return this.native.getContainer();}
  containerPointToLatLng(pt){return this.native.unproject(pt);}
  project(p){const q=this.native.project(ll(p)),r=this.native.getContainer().getBoundingClientRect();return[q.x+r.left,q.y+r.top];}
- setNight(on){if(this.night===on||!this.native.getLayer("background"))return;this.night=on;
-  const st=makeStyle(on);for(const l of st.layers){if(!this.native.getLayer(l.id))continue;for(const [k,v] of Object.entries(l.paint||{}))this.native.setPaintProperty(l.id,k,v);}
+ setNight(on,retro=document.body.classList.contains("theme-bttf")){if((this.night===on&&this.retro===retro)||!this.native.getLayer("background"))return;this.night=on;this.retro=retro;
+  const st=makeStyle(on,retro);for(const l of st.layers){if(!this.native.getLayer(l.id))continue;for(const [k,v] of Object.entries(l.paint||{}))this.native.setPaintProperty(l.id,k,v);}
  }
  remove(){this.native.remove();}
 }
@@ -903,10 +1000,60 @@ const R=6371;
 const $=id=>document.getElementById(id);
 const VAL="https://valhalla1.openstreetmap.de"; // 経路・道路の種類・標高（無料・キー不要）
 /* ---- 設定（この端末に保存） ---- */
-const SET={voicePack:true,night:true,orbis:true,voice:false,voiceEco:false,sapa:true,area:true,meY:0,ecoRest:false,restMin:30,cruise:90,pref:"fast",gCap:30,traffic:true,routeTraffic:true,autoReroute:true};
+const SET={voicePack:true,night:true,orbis:true,voice:false,voiceEco:false,sapa:true,area:true,meY:0,ecoRest:false,restMin:30,cruise:90,pref:"fast",gCap:30,traffic:true,routeTraffic:true,autoReroute:true,theme:"standard",themeSound:true};
 try{Object.assign(SET,JSON.parse(localStorage.getItem("ecoSettings")||"{}"));}catch(e){}
 SET.voiceEco=false;SET.ecoRest=false; // 旧設定を読み込んでも最適速度指示は復活させない。
 function saveSet(){try{localStorage.setItem("ecoSettings",JSON.stringify(SET));}catch(e){}}
+// Optional time-circuit style, saved per device. Original non-musical sound effects.
+let retroContext=null,retroLast=0,retroTimer=0;
+function retroEffect(kind){
+  if(SET.theme!=="bttf"||!SET.themeSound||document.hidden)return;
+  // Only a deliberate UI interaction can produce a sound. Never beep repeatedly while moving.
+  if(document.body.classList.contains("nav")&&!(Number.isFinite(gpsSpeed)&&gpsSpeed<2))return;
+  const tms=performance.now();if(tms-retroLast<125)return;retroLast=tms;
+  const Audio=window.AudioContext||window.webkitAudioContext;if(!Audio)return;
+  try{
+    if(!retroContext)retroContext=new Audio();
+    const c=retroContext;if(c.state==="suspended")c.resume().catch(()=>{});
+    const t=c.currentTime,master=c.createGain();master.gain.value=.11;master.connect(c.destination);
+    const chirp=(start,dur,f0,f1,amp,type="sine")=>{const o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.setValueAtTime(f0,t+start);o.frequency.exponentialRampToValueAtTime(Math.max(15,f1),t+start+dur);g.gain.setValueAtTime(.001,t+start);g.gain.linearRampToValueAtTime(amp,t+start+.008);g.gain.exponentialRampToValueAtTime(.001,t+start+dur);o.connect(g);g.connect(master);o.start(t+start);o.stop(t+start+dur+.01);};
+    const hiss=(start,dur,center,amp)=>{const b=c.createBuffer(1,Math.max(1,Math.floor(c.sampleRate*dur)),c.sampleRate),a=b.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=(Math.random()*2-1);const src=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();src.buffer=b;f.type="bandpass";f.frequency.value=center;f.Q.value=1.2;g.gain.setValueAtTime(.001,t+start);g.gain.linearRampToValueAtTime(amp,t+start+.008);g.gain.exponentialRampToValueAtTime(.001,t+start+dur);src.connect(f);f.connect(g);g.connect(master);src.start(t+start);src.stop(t+start+dur);};
+    // Original contactor clacks, charging capacitor sweep and a short release of static.
+    if(kind==="power"||kind==="depart"){
+      hiss(0,.055,680,.36);chirp(0,.09,108,63,.27,"triangle");
+      hiss(.07,.035,1900,.24);chirp(.08,.33,90,245,.11,"triangle");
+      chirp(.1,.36,290,1930,.115,"sine");hiss(.18,.30,1250,.18);
+      hiss(.44,.09,2500,.2);chirp(.45,.12,1280,920,.065,"triangle");
+    } else {hiss(0,.025,1700,.20);chirp(0,.07,610,320,.15,"triangle");}
+    // A hard ceiling prevents residual sound.
+    setTimeout(()=>{try{master.disconnect()}catch(e){}},750);
+  }catch(e){}
+}
+function applyNaviTheme(user=false){
+  SET.theme=SET.theme==="bttf"?"bttf":"standard";SET.themeSound=SET.themeSound!==false;
+  const on=SET.theme==="bttf";
+  document.body.classList.toggle("theme-bttf",on);
+  $("setTheme").value=SET.theme;$("setThemeSound").checked=SET.themeSound;
+  if(user){
+    saveSet();
+    if(on&&!document.body.classList.contains("nav")){
+      document.body.classList.remove("retro-power");void document.body.offsetWidth;document.body.classList.add("retro-power");clearTimeout(retroTimer);retroTimer=setTimeout(()=>document.body.classList.remove("retro-power"),430);
+    }else document.body.classList.remove("retro-power");
+    if(on)retroEffect("power");
+    // Paint-only map palette update: no route or GPS reset.
+    try{nightCheck(true);if(iL?.eco)iL.setNight(document.body.classList.contains("night"));if(spL?.eco)spL.setNight(document.body.classList.contains("night"))}catch(e){}
+  }
+}
+$("setTheme").addEventListener("change",e=>{SET.theme=e.target.value;applyNaviTheme(true)});
+$("setThemeSound").addEventListener("change",e=>{SET.themeSound=e.target.checked;saveSet();if(SET.themeSound)retroEffect("click")});
+document.addEventListener("click",e=>{
+  const target=e.target.closest("button");
+  if(!target||target.disabled||SET.theme!=="bttf")return;
+  if(target.id==="pvGo")retroEffect("depart");
+  else if(["menuBtn","menuBtn2","closeSheet","pvCancel","locBtn","reBtn","endNav","rerouteSheet"].includes(target.id))retroEffect("click");
+},true);
+applyNaviTheme(false);
+
 let XLAT=35.3; // 平面に直す時の基準の緯度（ルートの平均）
 function xy(lat,lon){const r=Math.PI/180;return[R*lon*r*Math.cos(XLAT*r),R*lat*r];}
 
@@ -1840,7 +1987,7 @@ function updSnap(){
 function updOnRoute(){if(!curPos){onRouteF=true;return;}if(onRouteF&&offD>0.15)onRouteF=false;else if(!onRouteF&&offD<0.08)onRouteF=true;}
 /* ---- 滑らかな追従：GPSは1秒に1回程度なので、その間は速度から先読みして毎フレーム動かす ---- */
 /* ---- 版：詳細画面に出す。開いた時・画面を戻した時に新しい版があれば知らせる（GitHub Pagesは最大10分ほど古い版を見せることがある） ---- */
-const BUILD="2026-12-29 14:29";
+const BUILD="2026-12-29 14:42";
 // 新しい版：案内中でなければ自動で読み込み直す（ホーム画面のアプリを開いた時も）。案内中はバーを出してタップで更新
 function hardReload(){try{if(!localStorage.getItem("updFrom"))localStorage.setItem("updFrom",BUILD);}catch(e){}location.replace(location.pathname+"?v="+Date.now()+(LEGACY_MAP?"&map=google":""));}
 async function checkUpdate(auto){
@@ -2295,7 +2442,7 @@ function syncNav(){
   $("nvSetBox").hidden=true;
   const limit=navOn&&Number.isFinite(attrAt(curKm).lim)&&attrAt(curKm).lim>0?attrAt(curKm).lim:null;
   $("nvSpd").textContent=fresh?T("spd"):"--";gaugeSet(fresh?parseFloat(T("spd")):NaN,null,fresh?limit:null);
-  $("nvEta").textContent=T("eta");
+  $("nvEta").textContent=T("eta");$("retroNow").textContent=T("clock");
   const tg=$("target").value;$("nvSlack").textContent=tg?`目標${tg}・余裕 ${T("slack")}`:"";$("nvSlack").hidden=!tg;
   // 目的地までの進み具合：ここまで走った距離÷（走った距離＋残り）。SA/PAは小さな点、半分に目盛り
   {const done=TRIPBASE+Math.max(0,curKm),all=done+Math.max(0,TOTAL-curKm),f=all>0?Math.min(1,done/all):0,pc=v=>(v*100).toFixed(1)+"%";
