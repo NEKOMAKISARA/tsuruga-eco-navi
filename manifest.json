@@ -1,6 +1,6 @@
 {
- "name": "エコ巡航ナビ",
- "short_name": "エコナビ",
+ "name": "カワサキナビ",
+ "short_name": "カワサキナビ",
  "start_url": "./",
  "scope": "./",
  "display": "fullscreen",
