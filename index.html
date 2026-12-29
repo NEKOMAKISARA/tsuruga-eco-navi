@@ -95,6 +95,7 @@ input[type=range]{width:100%;accent-color:var(--glide)}
 #rot{position:absolute;left:50%;top:50%;width:150%;height:150%;transform:translate(-50%,-50%) rotate(var(--rot,0deg))}
 @media (prefers-reduced-motion:no-preference){#rot{transition:none} /* 回転は毎フレーム動かすので、遅れの原因になるアニメーションは使わない */}
 #gmap,#lmap{height:100%}
+body.eco-vector #lmap{overflow:hidden;background:#f2f0e9}body.eco-vector.night #lmap{background:#17232a}body.eco-vector .maplibregl-ctrl-attrib{font-size:10px;z-index:3;margin-bottom:74px;max-width:90vw}body.eco-vector .maplibregl-marker .me-ar{display:block;width:34px;height:34px}
 #mapNote{position:absolute;left:8px;top:8px;z-index:500;background:rgba(13,20,28,.85);color:var(--fg);font-size:12px;padding:4px 8px;border-radius:6px}
 .alert{background:var(--panel);border:1px solid var(--warn);color:var(--fg);border-radius:10px;padding:10px 12px;font-size:13px}
 /* 横（iPhone横置き）：左に今の指示を固定、右に時間・休憩をスクロール */
@@ -727,7 +728,7 @@ body.night .nav-eco .spd{background:linear-gradient(180deg,#222C36,#171E25)!impo
     <label>次のSA・PAを表示<input type="checkbox" id="setSapa" checked></label>
     <label>市区町村に入った時に表示<input type="checkbox" id="setArea" checked></label>
     <label>速度取り締まり機を知らせる<input type="checkbox" id="setOrbis" checked></label>
-    <label>交通状況を地図に表示<input type="checkbox" id="setTraffic" checked></label>
+    <label>走行ルートの混雑色を表示<input type="checkbox" id="setTraffic" checked></label>
     <label>夜は暗い表示（日の入り〜日の出）<input type="checkbox" id="setNight" checked></label>
   </section>
   <section class="settings">
@@ -786,12 +787,106 @@ body.night .nav-eco .spd{background:linear-gradient(180deg,#222C36,#171E25)!impo
  </div>
 </div>
 
-<script>
+<script>/* Eco Navi: original MapLibre vector-map renderer. No Google tile/API key.
+   Leaflet-compatible methods are limited to the existing navigation app's map calls. */
+(function(){
+"use strict";
+const ll=p=>[p[1],p[0]];
+const DATA="https://tiles.openfreemap.org/planet";
+const ATTR='© <a href="https://openfreemap.org/">OpenFreeMap</a> © <a href="https://openmaptiles.org/">OpenMapTiles</a> © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>';
+const P={day:{bg:"#f2f0e9",green:"#b5ceaa",grass:"#dce5cf",water:"#a7d3e6",minor:"#ffffff",edge:"#c4c9c5",highway:"#42a66b",hwedge:"#23724b",land:"#e6e5dd",building:"#d0d2cc",label:"#34453e",halo:"#f8f6ef"},night:{bg:"#17232a",green:"#29453d",grass:"#283936",water:"#203f52",minor:"#4b5862",edge:"#303c45",highway:"#2a8c63",hwedge:"#123f30",land:"#253139",building:"#35444b",label:"#dce5e7",halo:"#18262e"}};
+const roadFilter=(classes,bridge)=>["all",["match",["get","class"],classes,true,false],bridge?["==",["get","brunnel"],"bridge"]:["!=",["get","brunnel"],"bridge"],["!=",["get","brunnel"],"tunnel"]];
+const width=(a,b,c)=>["interpolate",["linear"],["zoom"],6,a,13,b,18,c];
+const title=["coalesce",["get","name:ja"],["get","name"],["get","name:latin"],["get","ref"],""];
+function makeStyle(night=false){
+ const p=P[night?"night":"day"],layers=[],add=(id,type,sourceLayer,paint,extra={})=>layers.push({id,type,...(sourceLayer?{source:"base","source-layer":sourceLayer}:{}),paint,...extra});
+ add("background","background",null,{"background-color":p.bg});
+ add("residential","fill","landuse",{"fill-color":p.land},{"filter":["match",["get","class"],["residential","commercial","industrial"],true,false]});
+ add("forest","fill","landcover",{"fill-color":p.green},{"filter":["match",["get","class"],["wood","forest"],true,false]});
+ add("grass","fill","landcover",{"fill-color":p.grass},{"filter":["match",["get","class"],["grass","farmland"],true,false]});
+ add("park","fill","park",{"fill-color":p.grass});
+ add("water","fill","water",{"fill-color":p.water});
+ add("river","line","waterway",{"line-color":p.water,"line-width":width(.4,1.2,3)});
+ add("buildings","fill-extrusion","building",{"fill-extrusion-color":p.building,"fill-extrusion-height":["min",100,["max",3,["coalesce",["to-number",["get","render_height"],8],8]]],"fill-extrusion-base":["max",0,["coalesce",["to-number",["get","render_min_height"],0],0]],"fill-extrusion-opacity":.82},{minzoom:14.6});
+ const road=(id,classes,hwy,minzoom,bridge=false)=>{
+  const filter=roadFilter(classes,bridge),w=hwy?width(1.2,6,22):id.includes("major")?width(.5,3.5,13):width(0.2,1.3,9);
+  const opts={filter,minzoom,layout:{"line-join":"round","line-cap":"round"}};
+  const ew=hwy?width(3.2,8,24):id.includes("major")?width(1.9,4.9,14.4):width(1.6,2.7,10.4);
+  add(id+"-edge","line","transportation",{"line-color":hwy?p.hwedge:p.edge,"line-width":ew},opts);
+  add(id,"line","transportation",{"line-color":hwy?p.highway:p.minor,"line-width":w},opts);
+ };
+ road("minor",["minor","service","secondary","tertiary","residential","unclassified"],false,10);
+ road("major",["primary","trunk"],false,7);
+ road("highway",["motorway"],true,5);
+ road("bridge-minor",["minor","service","secondary","tertiary","residential","unclassified"],false,12,true);
+ road("bridge-major",["primary","trunk"],false,8,true);
+ road("bridge-highway",["motorway"],true,6,true);
+ add("tunnels","line","transportation",{"line-color":p.edge,"line-width":width(.3,2,7),"line-dasharray":[2,2]},{filter:["==",["get","brunnel"],"tunnel"],minzoom:11,layout:{"line-join":"round"}});
+ const labelPaint={"text-color":p.label,"text-halo-color":p.halo,"text-halo-width":1.4};
+ const font=["Noto Sans Regular"];
+ add("road-names","symbol","transportation_name",labelPaint,{minzoom:12,filter:["match",["get","class"],["motorway","trunk","primary","secondary"],true,false],layout:{"symbol-placement":"line","symbol-spacing":400,"text-field":title,"text-font":font,"text-size":["interpolate",["linear"],["zoom"],12,11,17,13],"text-max-angle":35}});
+ add("places","symbol","place",labelPaint,{minzoom:5,filter:["match",["get","class"],["city","town","village","suburb"],true,false],layout:{"text-field":title,"text-font":font,"text-size":["interpolate",["linear"],["zoom"],5,11,15,14],"text-max-width":8}});
+ return {version:8,name:"Eco Navi original",glyphs:"https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf",sources:{base:{type:"vector",url:DATA,attribution:ATTR}},layers};
+}
+let uid=0;
+class EcoVectorMap {
+ constructor(container,p,z){this.eco=true;this.night=false;this.options={};this.layers=[];this.native=new maplibregl.Map({container,style:makeStyle(false),center:ll(p),zoom:z-1,pitch:0,bearing:0,maxPitch:65,maxZoom:19,minZoom:4,attributionControl:false,localIdeographFontFamily:"sans-serif",touchPitch:false,dragRotate:false,pitchWithRotate:false,keyboard:false});
+  this.native.addControl(new maplibregl.AttributionControl({compact:true}),"bottom-right");
+  this.dragging={enable:()=>this.native.dragPan.enable(),disable:()=>this.native.dragPan.disable()};
+ }
+ getCenter(){return this.native.getCenter();}
+ getZoom(){return this.native.getZoom()+1;}
+ getBearing(){return this.native.getBearing();}
+ setView(p,z){this.native.jumpTo({center:ll(p),zoom:z-1});return this;}
+ flyTo(p,z,opt={}){this.native.flyTo({center:ll(p),zoom:z-1,duration:(opt.duration||0.7)*1000});return this;}
+ moveCamera(c,nav){this.native.jumpTo({center:ll(c.c),zoom:c.z-1,bearing:nav?c.h:0,pitch:nav?55:0});}
+ invalidateSize(){this.native.resize();}
+ on(ev,fn){this.native.on(ev,e=>{if(e.lngLat)e.latlng=e.lngLat;fn(e)});return this;}
+ getContainer(){return this.native.getContainer();}
+ containerPointToLatLng(pt){return this.native.unproject(pt);}
+ project(p){const q=this.native.project(ll(p)),r=this.native.getContainer().getBoundingClientRect();return[q.x+r.left,q.y+r.top];}
+ setNight(on){if(this.night===on||!this.native.getLayer("background"))return;this.night=on;
+  const st=makeStyle(on);for(const l of st.layers){if(!this.native.getLayer(l.id))continue;for(const [k,v] of Object.entries(l.paint||{}))this.native.setPaintProperty(l.id,k,v);}
+ }
+ remove(){this.native.remove();}
+}
+function ecoMarker(p,o,target){
+ const el=document.createElement("div"),io=o.icon?.options||{},sz=io.iconSize||[24,24];el.style.cssText="width:"+sz[0]+"px;height:"+sz[1]+"px;"+(o.interactive===false?"pointer-events:none;":"")+"opacity:"+(o.opacity??1);
+ el.style.zIndex=o.zIndexOffset||0;el.innerHTML=io.html||"";if(io.className)el.className=io.className;if(o.title)el.title=o.title;
+ const anchor=io.iconAnchor||[sz[0]/2,sz[1]/2],offset=[sz[0]/2-anchor[0],sz[1]/2-anchor[1]];
+ const m=new maplibregl.Marker({element:el,anchor:"center",offset,rotationAlignment:"viewport",pitchAlignment:"viewport"}).setLngLat(ll(p)).addTo(target.native);
+ return {remove:()=>m.remove(),getElement:()=>el,setOpacity:x=>{el.style.opacity=x;},setLatLng:x=>m.setLngLat(ll(x)),setZIndexOffset:x=>{el.style.zIndex=x;},bindTooltip:x=>{el.title=x;return this;}};
+}
+function ecoShape(kind,pts,opt,target,tooltip){
+ const m=target.native,id="eco-overlay-"+(++uid),coords=kind==="circleMarker"?ll(pts):kind==="polygon"?[pts.map(ll)]:pts.map(ll);
+ if(kind==="polygon"&&coords[0].length&&JSON.stringify(coords[0][0])!==JSON.stringify(coords[0].at(-1)))coords[0].push(coords[0][0]);
+ const type=kind==="circleMarker"?"Point":kind==="polygon"?"Polygon":"LineString",geo={type:"Feature",properties:{},geometry:{type,coordinates:coords}};
+ let removed=false;const enter=()=>{m.getCanvas().title=tooltip;};
+ const add=()=>{if(removed)return;m.addSource(id,{type:"geojson",data:geo});
+  if(kind==="polyline")m.addLayer({id,source:id,type:"line",layout:{"line-cap":"round","line-join":"round"},paint:{"line-color":opt.color||"#fff","line-width":opt.weight||2,"line-opacity":opt.opacity??1}});
+  else if(kind==="circleMarker")m.addLayer({id,source:id,type:"circle",paint:{"circle-radius":opt.radius||5,"circle-color":opt.fillColor||"#2e9e44","circle-opacity":opt.fillOpacity??1,"circle-stroke-width":opt.weight||1,"circle-stroke-color":opt.color||"#fff"}});
+  else m.addLayer({id,source:id,type:"fill",paint:{"fill-color":opt.fillColor||opt.color||"#0f7d45","fill-opacity":opt.fill===false?0:(opt.fillOpacity??.2),"fill-outline-color":opt.color||"#0f7d45"}});
+  if(tooltip)m.on("mouseenter",id,enter);
+ };
+ // Map initialization is awaited; later callbacks still tolerate style reload.
+ if(m.getLayer("background"))add();else m.once("load",add);
+ return{remove:()=>{removed=true;try{if(tooltip)m.off("mouseenter",id,enter);if(m.getLayer(id))m.removeLayer(id);if(m.getSource(id))m.removeSource(id);}catch(_){}},bindTooltip:()=>{}};
+}
+function ecoLayer(kind,...args){
+ let tooltip="";
+ return{bindTooltip(v){tooltip=v;return this;},addTo(target){
+  if(target?.eco)return kind==="marker"?ecoMarker(args[0],args[1]||{},target):ecoShape(kind,args[0],args[1]||{},target,tooltip);
+  let o=L[kind](...args);if(tooltip)o=o.bindTooltip(tooltip);return o.addTo(target);
+ }};
+}
+window.EcoVectorMap=EcoVectorMap;window.ecoLayer=ecoLayer;window.ecoMapStyle=makeStyle;
+})();
+
 const R=6371;
 const $=id=>document.getElementById(id);
 const VAL="https://valhalla1.openstreetmap.de"; // 経路・道路の種類・標高（無料・キー不要）
 /* ---- 設定（この端末に保存） ---- */
-const SET={voicePack:true,night:true,orbis:true,voice:false,voiceEco:false,sapa:true,area:true,meY:0,ecoRest:false,restMin:30,cruise:90,pref:"fast",gCap:30,traffic:true};
+const SET={voicePack:true,night:true,orbis:true,voice:false,voiceEco:false,sapa:true,area:true,meY:0,ecoRest:false,restMin:30,cruise:90,pref:"fast",gCap:30,traffic:true,routeTraffic:true};
 try{Object.assign(SET,JSON.parse(localStorage.getItem("ecoSettings")||"{}"));}catch(e){}
 function saveSet(){try{localStorage.setItem("ecoSettings",JSON.stringify(SET));}catch(e){}}
 let XLAT=35.3; // 平面に直す時の基準の緯度（ルートの平均）
@@ -1292,8 +1387,8 @@ function render(km){
   $("advice").hidden=!adv;$("advice").textContent=adv;
   $("grade").textContent=sl?`勾配 ${sl.g>=0?"+":"−"}${Math.abs(sl.g).toFixed(1)}%`:"";
   const tb=$("trafficBox");
-  if(tr.state==="jam"){tb.hidden=false;tb.textContent=`渋滞 ${tr.v.toFixed(0)} km/h`;}
-  else if(tr.state==="slow"){tb.hidden=false;tb.textContent=`${tr.city?"混雑":"流れ遅め"} ${tr.v.toFixed(0)} km/h`;}
+  if(tr.state==="jam"){tb.hidden=false;tb.textContent=`${map?.eco?"実測 ":""}渋滞 ${tr.v.toFixed(0)} km/h`;}
+  else if(tr.state==="slow"){tb.hidden=false;tb.textContent=`${map?.eco?"実測 ":""}${tr.city?"混雑":"流れ遅め"} ${tr.v.toFixed(0)} km/h`;}
   else if(tr.state==="stop"&&hw){tb.hidden=false;tb.textContent="停車中";}
   else tb.hidden=true;
 
@@ -1342,6 +1437,7 @@ function render(km){
     else{$("jctKm").textContent=d<10?d.toFixed(1):d.toFixed(0);$("jctUnit").textContent="km";}
     $("jctBox").classList.toggle("soon",d<(isCity()?0.3:2));}
   syncNav();
+  refreshLocalTraffic();
   updateMap();
 }
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -1355,6 +1451,7 @@ function posAt(km){
   return[ROUTE[lo][0]+(ROUTE[hi][0]-ROUTE[lo][0])*t,ROUTE[lo][1]+(ROUTE[hi][1]-ROUTE[lo][1])*t];
 }
 let map=null,meMk=null,curPos=null,holdUntil=0,routeLines=[],progMove=false,destMk=null,saMks=[];
+const LEGACY_MAP=new URLSearchParams(location.search).get("map")==="google";let vectorState="none";
 // ルートの線：高速は緑（案内の緑と同じ）、一般道は青。白い縁取りを下に敷く
 const HW_COLOR="#0f7d45",RD_COLOR="#1a73e8";
 function routeRuns(){
@@ -1369,13 +1466,22 @@ function routePolys(gm,target,w){
       ...routeRuns().map(r=>new google.maps.Polyline({path:P(r.pts),strokeColor:r.hw?HW_COLOR:RD_COLOR,strokeWeight:w,strokeOpacity:.95,map:target})),
       ...JAMS.map(j=>new google.maps.Polyline({path:P(ptsBetween(j.a,j.b)),strokeColor:jamColor(j),strokeWeight:w,strokeOpacity:1,map:target}))];}
   const c=target===map?"rtline":""; // メインの地図のルートの線（看板と重なるか調べる）
-  return[L.polyline(ROUTE,{color:"#fff",weight:w+3,opacity:.95,className:c}),...routeRuns().map(r=>L.polyline(r.pts,{color:r.hw?HW_COLOR:RD_COLOR,weight:w,opacity:.95,className:c})),
-    ...JAMS.map(j=>L.polyline(ptsBetween(j.a,j.b),{color:jamColor(j),weight:w,opacity:1,className:c}))].map(l=>l.addTo(target));
+  return[ecoLayer("polyline",ROUTE,{color:"#fff",weight:w+3,opacity:.95,className:c}),...routeRuns().map(r=>ecoLayer("polyline",r.pts,{color:target?.eco?"#1769e8":r.hw?HW_COLOR:RD_COLOR,weight:w,opacity:.95,className:c})),
+    ...JAMS.map(j=>ecoLayer("polyline",ptsBetween(j.a,j.b),{color:jamColor(j),weight:w,opacity:1,className:c}))].map(l=>l.addTo(target));
 }
 const jamColor=j=>j.speed==="TRAFFIC_JAM"?"#d93025":"#f29900";
+let localTrafficLine=null,localTrafficKey="";
+function refreshLocalTraffic(force=false){
+  if(gmap||!map||!map.eco||!hasRoute()||MODE!=="nav"||!SET.routeTraffic){if(localTrafficLine)localTrafficLine.remove();localTrafficLine=null;localTrafficKey="";return;}
+  // GPSで観測した混雑区間だけ色を変える。未観測の前方は青のまま（渋滞なしと断定しない）。
+  const t=traffic(onHighway()),w=windowSpeed(onHighway()?3:5),b=curKm,a=Math.max(0,b-(w?.dist||0)),state=t.state;
+  const key=state==="jam"||state==="slow"?state+"|"+a.toFixed(1)+"|"+b.toFixed(1):"";
+  if(!force&&key===localTrafficKey)return;if(localTrafficLine)localTrafficLine.remove();localTrafficLine=null;localTrafficKey=key;
+  if(key&&b-a>.03)localTrafficLine=ecoLayer("polyline",ptsBetween(a,b),{color:state==="jam"?"#d93025":"#f29900",weight:8,opacity:1}).addTo(map);
+}
 function drawRouteLine(){
   if(gmap){gLines.forEach(l=>l.setMap(null));gLines=hasRoute()?routePolys(true,gmap,7):[];return;}
-  if(!map)return;routeLines.forEach(l=>l.remove());routeLines=hasRoute()?routePolys(false,map,7):[];
+  if(!map)return;routeLines.forEach(l=>l.remove());routeLines=hasRoute()?routePolys(false,map,7):[];refreshLocalTraffic(true);
 }
 // 目的地とSA・PAの印
 function drawMarks(){
@@ -1392,9 +1498,9 @@ function drawMarks(){
     return;
   }
   if(!map)return;
-  if(DEST)destMk=L.circleMarker([DEST.lat,DEST.lon],{radius:8,color:"#fff",weight:3,fillColor:"#d93025",fillOpacity:1}).addTo(map);
-  for(const s of SAS){const on=STOP&&STOP.name===s.name;saMks.push(L.circleMarker([s.lat,s.lon],{radius:on?8:5,color:"#fff",weight:on?3:2,fillColor:on?"#f29900":"#2e9e44",fillOpacity:1}).bindTooltip(s.name).addTo(map));}
-  if(SET.orbis)for(const c of CAMS)saMks.push(L.circleMarker([c.lat,c.lon],{radius:5,color:"#fff",weight:2,fillColor:"#7b1fa2",fillOpacity:1}).bindTooltip("速度取り締まり機").addTo(map));
+  if(DEST)destMk=ecoLayer("circleMarker",[DEST.lat,DEST.lon],{radius:8,color:"#fff",weight:3,fillColor:"#d93025",fillOpacity:1}).addTo(map);
+  for(const s of SAS){const on=STOP&&STOP.name===s.name;saMks.push(ecoLayer("circleMarker",[s.lat,s.lon],{radius:on?8:5,color:"#fff",weight:on?3:2,fillColor:on?"#f29900":"#2e9e44",fillOpacity:1}).bindTooltip(s.name).addTo(map));}
+  if(SET.orbis)for(const c of CAMS)saMks.push(ecoLayer("circleMarker",[c.lat,c.lon],{radius:5,color:"#fff",weight:2,fillColor:"#7b1fa2",fillOpacity:1}).bindTooltip("速度取り締まり機").addTo(map));
 }
 /* ---- SA・PAの設備のアイコン（自作のSVG、24×24の枠で描く。色は currentColor） ---- */
 const PIC={
@@ -1436,12 +1542,12 @@ function drawFacOn(target,gm,items,list,cls){
   for(const it of items){
     if(it.poly){const b=it.k==="b",col=b?"#9aa0a6":FAC[it.k][0];
       if(gm)list.push(new google.maps.Polygon({paths:it.poly.map(p=>({lat:p[0],lng:p[1]})),map:target,clickable:false,zIndex:0,strokeColor:col,strokeWeight:1,strokeOpacity:.8,fillColor:col,fillOpacity:b?.25:.12}));
-      else list.push(L.polygon(it.poly,{interactive:false,color:col,weight:1,opacity:.8,fillColor:col,fillOpacity:b?.25:.12}).addTo(target));
+      else list.push(ecoLayer("polygon",it.poly,{interactive:false,color:col,weight:1,opacity:.8,fillColor:col,fillOpacity:b?.25:.12}).addTo(target));
       continue;}
     const sz=24;
     if(gm)list.push(new google.maps.Marker({position:{lat:it.pos[0],lng:it.pos[1]},map:target,title:it.title,zIndex:1,
       icon:{url:"data:image/svg+xml;charset=utf-8,"+encodeURIComponent(facSvg(it.k,sz)),scaledSize:new google.maps.Size(sz,sz),anchor:new google.maps.Point(sz/2,sz/2)}}));
-    else list.push(L.marker(it.pos,{icon:L.divIcon({className:"",html:`<div class="${cls}">${facSvg(it.k,sz)}</div>`,iconSize:[sz,sz]}),title:it.title,keyboard:false,interactive:false}).addTo(target));
+    else list.push(ecoLayer("marker",it.pos,{icon:L.divIcon({className:"",html:`<div class="${cls}">${facSvg(it.k,sz)}</div>`,iconSize:[sz,sz]}),title:it.title,keyboard:false,interactive:false}).addTo(target));
   }
 }
 function drawFac(force){
@@ -1490,11 +1596,11 @@ function routeTiles(){
   return[...set];
 }
 $("gkeyBtn").addEventListener("click",()=>{
-  const v=prompt("Google Maps APIキー（空にすると国土地理院の地図）",GMAPS_KEY);if(v===null)return;
+  const v=prompt("旧Google地図のAPIキー（空にすると無料エコナビ地図）",GMAPS_KEY);if(v===null)return;
   const id=v.trim()?prompt("Map ID（斜め表示・回転用。なければ空のまま）",GMAPS_ID):"";
   try{if(v.trim())localStorage.setItem("gmapsKey",v.trim());else localStorage.removeItem("gmapsKey");
     if(id&&id.trim())localStorage.setItem("gmapsMapId",id.trim());else localStorage.removeItem("gmapsMapId");}catch(e){}
-  location.reload();
+  location.replace(location.pathname+(v.trim()?"?map=google":""));
 });
 /* ---- 全画面：Android・PCはFullscreen API、iPhoneはホーム画面に追加して開く（Safariではページを全画面にできない） ---- */
 const standalone=matchMedia("(display-mode: fullscreen), (display-mode: standalone)").matches||navigator.standalone===true;
@@ -1518,8 +1624,8 @@ $("closeSheet").addEventListener("click",()=>document.body.classList.remove("she
 $("sheetBg").addEventListener("click",()=>document.body.classList.remove("sheet"));
 $("rerouteBtn").addEventListener("click",()=>{if(curPos)reroute();});
 $("rerouteSheet").addEventListener("click",()=>{if(MODE!=="nav"||!hasRoute())return;document.body.classList.remove("sheet");reroute(true);});
-for(const [id,k] of [["setVoice","voice"],["setVoiceEco","voiceEco"],["setSapa","sapa"],["setArea","area"],["setOrbis","orbis"],["setEcoRest","ecoRest"],["setTraffic","traffic"],["setNight","night"],["setVoicePack","voicePack"]]){
-  $(id).checked=!!SET[k];$(id).addEventListener("change",e=>{SET[k]=e.target.checked;saveSet();if(k==="orbis")drawMarks();if(k==="traffic")applyTraffic();if(k==="night")nightCheck(true);if(k==="voice"&&SET.voice)speak("音声案内をオンにしました",true);render(curKm);});
+for(const [id,k] of [["setVoice","voice"],["setVoiceEco","voiceEco"],["setSapa","sapa"],["setArea","area"],["setOrbis","orbis"],["setEcoRest","ecoRest"],["setTraffic",LEGACY_MAP?"traffic":"routeTraffic"],["setNight","night"],["setVoicePack","voicePack"]]){
+  $(id).checked=!!SET[k];$(id).addEventListener("change",e=>{SET[k]=e.target.checked;saveSet();if(k==="orbis")drawMarks();if(k==="traffic"||k==="routeTraffic"){applyTraffic();refreshLocalTraffic(true);}if(k==="night")nightCheck(true);if(k==="voice"&&SET.voice)speak("音声案内をオンにしました",true);render(curKm);});
 }
 $("voiceTest").addEventListener("click",()=>{if(VP.clips)vpCtx();ttsUnlock();if(SET.voicePack&&VP.clips)speak("1キロ先、左方向、出口です。左車線を走行してください",true);else speak("1キロ先、左方向、新東名、静岡、名古屋方面です",true);});
 let saving=false;
@@ -1606,19 +1712,45 @@ addEventListener("resize",()=>{fitRot();if(map)map.invalidateSize();});
 let mapNoteT=0;
 function mapNote(t){$("mapNote").hidden=!t;$("mapNote").textContent=t||"";clearTimeout(mapNoteT);if(t)mapNoteT=setTimeout(()=>{$("mapNote").hidden=true;},6000);} // 出しっぱなしにしない
 function initMap(){
-  fitRot();
-  if(gState!=="none")return;
-  if(GMAPS_KEY)loadGmaps();
-  else{gState="fail";$("gmap").hidden=true;$("lmap").hidden=false;initLeaflet();mapNote("Googleマップ：キー未設定");}
+  fitRot();if(map||gmap||vectorState==="loading")return;
+  if(LEGACY_MAP&&GMAPS_KEY){if(gState==="none")loadGmaps();return;}
+  if(vectorState==="fail"){initLeaflet();return;}
+  vectorState="loading";$("gmap").hidden=true;$("lmap").hidden=false;
+  // MapLibre is free/open source and loads independently. Slow/offline/WebGL failure -> existing cached GSI map.
+  const css=document.createElement("link");css.rel="stylesheet";css.href="https://cdn.jsdelivr.net/npm/maplibre-gl@5.7.3/dist/maplibre-gl.css";document.head.appendChild(css);
+  const sc=document.createElement("script");sc.async=true;sc.src="https://cdn.jsdelivr.net/npm/maplibre-gl@5.7.3/dist/maplibre-gl.js";
+  let candidate=null;
+  const fail=()=>{if(vectorState!=="loading")return;vectorState="fail";if(candidate)try{candidate.remove()}catch(_){}vectorMode=false;document.body.classList.remove("vec","eco-vector");fitRot();initLeaflet();mapNote("無料地図の接続が不安定なため、地理院地図を表示");};
+  const timer=setTimeout(fail,14000);
+  sc.onerror=()=>{clearTimeout(timer);fail();};
+  sc.onload=()=>{
+    if(vectorState!=="loading")return;
+    try{
+      const p=hasRoute()?posAt(curKm):(curPos||[35.68,139.6]);candidate=new EcoVectorMap($("lmap"),p,15);
+      candidate.native.once("load",()=>{
+        if(vectorState!=="loading")return;clearTimeout(timer);
+        map=candidate;vectorState="ok";vectorMode=true;document.body.classList.add("vec","eco-vector");fitRot();map.invalidateSize();
+        setupLeafletLayers(p);map.on("dragstart",()=>{if(MODE==="nav")holdFollow();});
+        map.setNight(document.body.classList.contains("night"));
+        if(MODE==="preview"&&DEST)slideTo([DEST.lat,DEST.lon],16);
+        if(MODE==="nav")render(curKm);
+        updateMap();
+      });
+    }catch(e){clearTimeout(timer);fail();}
+  };
+  document.head.appendChild(sc);
 }
+
 function initLeaflet(){
   if(map||!window.L)return;
   const p=hasRoute()?posAt(curKm):(curPos||[35.68,139.6]);
   map=L.map("lmap",{zoomControl:false,dragging:true,touchZoom:true,zoomSnap:0.25,zoomDelta:0.5,scrollWheelZoom:true,doubleClickZoom:false,boxZoom:false,keyboard:false}).setView(p,12);
-  new CachedTiles({minZoom:5,maxZoom:18,attribution:"国土地理院"}).addTo(map);
+  new CachedTiles({minZoom:5,maxZoom:18,attribution:"国土地理院"}).addTo(map);setupLeafletLayers(p);
+}
+function setupLeafletLayers(p){
   // ルートの線は地図画像なしでも出るので、電波がない時も位置関係は分かる
   drawRouteLine();drawMarks();
-  meMk=L.marker(p,{zIndexOffset:1000,opacity:curPos?1:0,icon:L.divIcon({className:"",iconSize:[34,34],html:'<svg class="me-ar" viewBox="0 0 34 34"><path d="M17 3 L29 30 L17 23 L5 30 Z" fill="#1a73e8" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg>'})}).addTo(map);
+  meMk=ecoLayer("marker",p,{zIndexOffset:1000,opacity:curPos?1:0,icon:L.divIcon({className:"",iconSize:[34,34],html:'<svg class="me-ar" viewBox="0 0 34 34"><path d="M17 3 L29 30 L17 23 L5 30 Z" fill="#1a73e8" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg>'})}).addTo(map);
   map.on("zoomend",()=>{if(!progMove&&MODE==="nav")setUserZoom(map.getZoom());}); // ピンチした拡大率を保存（プログラムでの移動は除く）
   map.on("contextmenu",e=>{if(MODE!=="nav")pickPoint(e.latlng.lat,e.latlng.lng);}); // パソコンの右クリック
   applyMapMode();
@@ -1643,7 +1775,7 @@ function applyMapMode(){
   document.body.classList.toggle("nav",nav);document.body.classList.toggle("pv",MODE==="preview");
   fitRot();
   const rs=$("rot").style;if(!nav){rs.setProperty("--rot","0deg");rs.setProperty("--tilt","0deg");}
-  if(map){map.options.touchZoom=nav?"center":true;if(nav)map.dragging.disable();else map.dragging.enable();map.invalidateSize();}
+  if(map){map.options.touchZoom=nav?"center":true;if(map.eco){map.dragging.enable();if(!nav){map.native.jumpTo({bearing:0,pitch:0});}}else if(nav)map.dragging.disable();else map.dragging.enable();map.invalidateSize();}
   if(gmap){gmap.setOptions({gestureHandling:nav&&!vectorMode?"none":"greedy"});if(!nav&&vectorMode)gmap.moveCamera({heading:0,tilt:0});}
   $("locBtn").hidden=nav;syncReBtn();
 }
@@ -1654,7 +1786,7 @@ let rotAcc=null,gpsHeading=null,offD=0,nextGuideD=null,compassHd=null;
 let userZoom=null;try{const z=parseFloat(localStorage.getItem("mapZoom"));if(z>=5&&z<=20)userZoom=z;}catch(e){}
 function setUserZoom(z){if(!(z>=5&&z<=20))return;userZoom=z;try{localStorage.setItem("mapZoom",String(z));}catch(e){}}
 const isCity=()=>!onHighway();
-const curZoom=()=>userZoom??(isCity()?16:13);
+const curZoom=()=>userZoom??(isCity()?16:map?.eco&&nextGuideD!=null?13+Math.max(0,Math.min(2.5,(2.5-nextGuideD))):13);
 /* ---- ルート上にいるか：GPSの誤差で行き来しないよう、80m以内で戻り・150m超で外れとする ---- */
 let onRouteF=true,snapF=false;
 // 表示用：ルートの線に吸い寄せるのは、25m以内で進む向きもルートと合っている時だけ（40m超・向きが60°以上ずれたら外す）
@@ -1668,9 +1800,9 @@ function updSnap(){
 function updOnRoute(){if(!curPos){onRouteF=true;return;}if(onRouteF&&offD>0.15)onRouteF=false;else if(!onRouteF&&offD<0.08)onRouteF=true;}
 /* ---- 滑らかな追従：GPSは1秒に1回程度なので、その間は速度から先読みして毎フレーム動かす ---- */
 /* ---- 版：詳細画面に出す。開いた時・画面を戻した時に新しい版があれば知らせる（GitHub Pagesは最大10分ほど古い版を見せることがある） ---- */
-const BUILD="2026-12-29 09:16";
+const BUILD="2026-12-29 09:32";
 // 新しい版：案内中でなければ自動で読み込み直す（ホーム画面のアプリを開いた時も）。案内中はバーを出してタップで更新
-function hardReload(){try{if(!localStorage.getItem("updFrom"))localStorage.setItem("updFrom",BUILD);}catch(e){}location.replace(location.pathname+"?v="+Date.now());}
+function hardReload(){try{if(!localStorage.getItem("updFrom"))localStorage.setItem("updFrom",BUILD);}catch(e){}location.replace(location.pathname+"?v="+Date.now()+(LEGACY_MAP?"&map=google":""));}
 async function checkUpdate(auto){
   try{const r=await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"});const t=await r.text(),m=t.match(/const BUILD="([^"]+)"/);
     if(!m||m[1]===BUILD)return;
@@ -1762,10 +1894,10 @@ function drawFrame(p){
     signPinRot(hd);deckFrame();
     return;
   }
-  if(!map)return;
-  meMk.setOpacity(1);meMk.setLatLng(p);{const e=meMk.getElement();if(e&&e.firstChild)e.firstChild.style.transform=`rotate(${hd}deg)`;}
+  if(!map||!meMk)return;
+  meMk.setOpacity(1);meMk.setLatLng(p);if(!holding)setCam(cam,true);else if(A.panC&&!map.eco)setCam({c:A.panC,z:zoom,h:hd},true);
+  {const e=meMk.getElement();if(e&&e.firstChild)e.firstChild.style.transform=`rotate(${map.eco?hd-map.getBearing():hd}deg)`;}
   signPinRot(hd);deckFrame();
-  if(!holding)setCam(cam,true);else if(A.panC)setCam({c:A.panC,z:zoom,h:hd},true);
 }
 // 矢印を置く高さ（地図の上端からのpx）。速度カードと下のバーの上端から55px上、設定で上下に調整できる
 let lay={t:0};
@@ -1782,7 +1914,7 @@ const HOLD_MS=60000; // 指で動かした後、追従に戻るまで
 function getCam(){
   try{
     if(gmap){const c=gmap.getCenter();return{c:[c.lat(),c.lng()],z:gmap.getZoom(),h:vectorMode?(gmap.getHeading()||0):((rotAcc||0)%360+360)%360};}
-    if(map){const c=map.getCenter();return{c:[c.lat,c.lng],z:map.getZoom(),h:((rotAcc||0)%360+360)%360};}
+    if(map){const c=map.getCenter();return{c:[c.lat,c.lng],z:map.getZoom(),h:map.eco?map.getBearing():((rotAcc||0)%360+360)%360};}
   }catch(e){}
   return null;
 }
@@ -1792,7 +1924,7 @@ function setCam(cam,nav){
     if(gmap){
       if(vectorMode)gmap.moveCamera({center:{lat:cam.c[0],lng:cam.c[1]},zoom:cam.z,heading:nav?cam.h:0,tilt:nav?45:0});
       else{const zi=Math.round(cam.z);if(gmap.getZoom()!==zi)gmap.setZoom(zi);gmap.setCenter({lat:cam.c[0],lng:cam.c[1]});}
-    }else if(map)map.setView(cam.c,cam.z,{animate:false});
+    }else if(map?.eco)map.moveCamera(cam,nav);else if(map)map.setView(cam.c,cam.z,{animate:false});
   }catch(e){}
   progMove=false;
 }
@@ -1818,7 +1950,7 @@ function resumeFollow(){holdUntil=0;A.panC=null;startBlend();syncReBtn();}
 // 枠ごと回している地図（ラスター・国土地理院）：案内中も1本指で動かせるように
 (function(){
   let st=null;
-  const down=e=>{if(MODE!=="nav"||(vectorMode&&gmap))return;const t=e.touches?e.touches:[e];if(t.length!==1){st=null;return;}st={x:t[0].clientX,y:t[0].clientY,moved:false};};
+  const down=e=>{if(MODE!=="nav"||vectorMode)return;const t=e.touches?e.touches:[e];if(t.length!==1){st=null;return;}st={x:t[0].clientX,y:t[0].clientY,moved:false};};
   const move=e=>{if(!st)return;const t=e.touches?e.touches:[e];if(t.length!==1){st=null;return;}
     const dx=t[0].clientX-st.x,dy=t[0].clientY-st.y;if(!st.moved&&Math.hypot(dx,dy)<8)return;
     if(!st.moved){st.moved=true;holdFollow();if(!A.panC){const c=getCam();A.panC=c?c.c:null;}}
@@ -1838,7 +1970,7 @@ function slideTo(p,z){
   const pr=$("preview").getBoundingClientRect(),top=($("plan").getBoundingClientRect().bottom||60),bot=pr.height?pr.top:innerHeight-260; // 経路カードの上まで
   const off=innerHeight/2-(top+bot)/2,kpp=156543.03*Math.cos(p[0]*Math.PI/180)/Math.pow(2,z)/1000;
   const c=destPt(p,180,off*kpp);
-  if(gmap)animCam({c,z,h:0});
+  if(gmap||map?.eco)animCam({c,z,h:0});
   else if(map)map.flyTo(c,z,{duration:0.7});
 }
 function centerOn(p,z,jump){const cur=getCam();const to={c:p,z:z||(cur?cur.z:15),h:0};if(jump||!cur)setCam(to,false);else animCam(to);}
@@ -2078,7 +2210,7 @@ function sunTimes(lat,lon,d){
 function nightCheck(force){
   if(!force&&Date.now()-nightT<60e3)return;nightT=Date.now();
   let on=false;if(SET.night){const p=curPos||(hasRoute()?posAt(curKm):[35.68,139.7]),d=new Date(),m=d.getHours()*60+d.getMinutes(),t=sunTimes(p[0],p[1],d);on=m<t.rise||m>t.set;}
-  document.body.classList.toggle("night",on);
+  document.body.classList.toggle("night",on);if(map?.eco)map.setNight(on);
 }
 /* 速度のメーター：0〜140km/hを240度の弧に。今の速度はオレンジ（指定を超えたら赤みを強く） */
 const G_MAX=140,G_A0=-120,G_A1=120;
@@ -2135,7 +2267,7 @@ function syncNav(){
   {const tt=off?T("offroute"):nt?nt:tr?T("trafficBox"):ad?T("advice"):"";
    // 上の案内と同じ文（ルートから外れています）は繰り返さず、再検索ボタンだけにする
    $("nvToastTxt").textContent=tt===$("nvTxt").textContent?"":tt;$("nvToast").classList.toggle("bo",!$("nvToastTxt").textContent);}
-  $("detBtn").hidden=!(typeof google!=="undefined"&&google.maps&&typeof google.maps.importLibrary==="function");
+  $("detBtn").hidden=!LEGACY_MAP||!(typeof google!=="undefined"&&google.maps&&typeof google.maps.importLibrary==="function");
   $("detBtn").textContent=checking?"…":"迂回";
   $("rerouteBtn").hidden=!(off&&curPos&&!rerouting);
   // 曲がる所・IC・JCTが近い時は拡大ポップアップ、高速走行中は次のSA・PA
@@ -2290,7 +2422,7 @@ function signPin(){
       el.className="sgpin "+side+(far?" far":"")+(cls?" "+cls:"");el.querySelector(".hsign").className="hsign"+(cls?" "+cls:"");if(html!==q.html){q.html=html;el.querySelector(".hsign").innerHTML=html;}
       const AM=window.google&&google.maps.marker&&google.maps.marker.AdvancedMarkerElement;
       if(gmap){if(!q.mk)q.mk=new AM({content:el,zIndex:far?7:8});q.mk.zIndex=far?7:8;q.mk.position={lat:pos[0],lng:pos[1]};if(q.mk.map!==gmap)q.mk.map=gmap;}
-      else{if(!q.lmk)q.lmk=L.marker(pos,{interactive:false,zIndexOffset:900,icon:L.divIcon({className:"",iconSize:[0,0],iconAnchor:[0,0],html:""})}).addTo(map);
+      else{if(!q.lmk)q.lmk=ecoLayer("marker",pos,{interactive:false,zIndexOffset:900,icon:L.divIcon({className:"",iconSize:[0,0],iconAnchor:[0,0],html:""})}).addTo(map);
         q.lmk.setLatLng(pos);q.lmk.setZIndexOffset(far?800:900);const host=q.lmk.getElement();if(host&&el.parentNode!==host){host.innerHTML="";host.appendChild(el);}}
       q.on=true;},
     hide(){if(q.mk)q.mk.map=null;if(q.lmk){const h=q.lmk.getElement();if(h&&el.parentNode===h)h.removeChild(el);}q.on=false;}};
@@ -2304,7 +2436,7 @@ function showSignPins(list){
   SGN.onMap=true;return true;
 }
 // 毎フレーム：枠ごと回している地図では、看板を進む向きぶん回し戻す
-function signPinRot(hd){if(!SGN.onMap)return;const a=(gmap&&vectorMode)?0:hd;for(const q of SGP)if(q.on){const r=q.el.firstChild;r.style.transform=(a?`rotate(${a}deg) `:"")+`scale(${(q.el.classList.contains("far")?0.82:1)*PIN_S})`;fitPin(q);}}
+function signPinRot(hd){if(!SGN.onMap)return;const a=vectorMode?0:hd;for(const q of SGP)if(q.on){const r=q.el.firstChild;r.style.transform=(a?`rotate(${a}deg) `:"")+`scale(${(q.el.classList.contains("far")?0.82:1)*PIN_S})`;fitPin(q);}}
 const PIN_S=0.8; // 地図に貼る看板の大きさ（支柱ごと縮める）
 // 画面の端からはみ出す分だけ看板を細くする（地図が斜めの時は見た目の大きさで測る。毎フレーム少しずつ）
 function fitPin(q){
@@ -2316,6 +2448,7 @@ function fitPin(q){
 }
 /* 看板の置き場所：右上 → 右の中ほど → 左（案内の下）の順に、この先3kmのルートが画面で重ならない所 */
 function screenOf(q){
+  if(map?.eco)return map.project(q);
   const p=A.lastP||posAt(curKm),hd=((rotAcc||0)%360+360)%360*Math.PI/180,W=innerWidth,H=innerHeight;
   const kpp=156543.03*Math.cos(p[0]*Math.PI/180)/Math.pow(2,curZoom())/1000,Lo=layoutNow(),mr=$("map").getBoundingClientRect();
   const x=(q[1]-p[1])*111.32*Math.cos(p[0]*Math.PI/180),y=(q[0]-p[0])*110.57;
@@ -2400,13 +2533,13 @@ const PROBES=[];
 function probeAt(i){while(PROBES.length<=i){const e=document.createElement("div");e.style.cssText="position:absolute;left:0;top:0;width:0;height:0;pointer-events:none";map.getPane("markerPane").appendChild(e);PROBES.push(e);}return PROBES[i];}
 // kmの地点の画面の位置（Googleの地図は計算でおおよそ）
 function scrPt(km){
-  if(gmap||!map)return screenOf(posAt(km));
+  if(gmap||!map||map.eco)return screenOf(posAt(km));
   const e=probeAt(0);L.DomUtil.setPosition(e,map.latLngToLayerPoint(posAt(km)));const r=e.getBoundingClientRect();return[r.left,r.top];
 }
 // 画面に映るルートの画面の位置。ルートの先の方でも、回り込んで近くを通る所は映るので、
 // 今の位置からの直線距離で映る範囲（傾けた地図は遠くまで映る）にある点を全部。点と点が離れたら線を切る（null）
 function rtScreen(){
-  if(gmap||!map)return routeScreenPts();
+  if(gmap||!map||map.eco){const c=A.dispKm??curKm,m=posAt(c),step=Math.max(.015,Math.min(.25,(156543.03*Math.cos(m[0]*Math.PI/180)/Math.pow(2,curZoom()))*.01)),pts=[];for(let k=Math.max(0,c-.5);k<=Math.min(TOTAL,c+30)&&pts.length<300;k+=step)pts.push(screenOf(posAt(k)));return pts;}
   const c=A.dispKm??curKm,me=posAt(c),mpp=156543.03*Math.cos(me[0]*Math.PI/180)/Math.pow(2,map.getZoom());
   const R=Math.max(4,mpp*3500/1000),step=Math.max(0.015,mpp*10/1000),pts=[];let gap=false;
   for(let k=Math.max(0,c-0.5);k<=TOTAL&&pts.length<600;k+=step){const q=posAt(k);
@@ -2480,12 +2613,12 @@ function updateSaPanel(s){
   const hd=bearing(posAt(Math.max(0,s.km-0.1)),posAt(s.km+0.1));
   if(!spL){spL=L.map("spL",{zoomControl:false,attributionControl:false,dragging:false,touchZoom:false,scrollWheelZoom:false,doubleClickZoom:false,boxZoom:false,keyboard:false,zoomSnap:0});
     new CachedTiles({maxZoom:18}).addTo(spL);
-    spMe=L.marker([s.lat,s.lon],{zIndexOffset:1000,icon:L.divIcon({className:"",iconSize:[26,26],html:'<svg class="me-ar" style="width:26px;height:26px" viewBox="0 0 34 34"><path d="M17 3 L29 30 L17 23 L5 30 Z" fill="#1a73e8" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg>'})}).addTo(spL);}
+    spMe=ecoLayer("marker",[s.lat,s.lon],{zIndexOffset:1000,icon:L.divIcon({className:"",iconSize:[26,26],html:'<svg class="me-ar" style="width:26px;height:26px" viewBox="0 0 34 34"><path d="M17 3 L29 30 L17 23 L5 30 Z" fill="#1a73e8" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg>'})}).addTo(spL);}
   const key=s.name+"|"+routeKey()+"|"+(innerWidth>innerHeight); // 縦横が変わったら拡大率を出し直す
   if(key!==spKey){spKey=key;spLay.forEach(l=>l.remove());spLay=[];spL.invalidateSize();
     const [c0,c1,line]=s.fc,P=a=>{const r=[];for(let i=0;i+1<a.length;i+=2)r.push([(c0+a[i])/1e5,(c1+a[i+1])/1e5]);return r;};
     const ol=line.length?P(line):[[s.lat,s.lon]];
-    if(line.length)spLay.push(L.polygon(ol,{interactive:false,color:"#0f7d45",weight:2,dashArray:"5 4",fill:false}).addTo(spL));
+    if(line.length)spLay.push(ecoLayer("polygon",ol,{interactive:false,color:"#0f7d45",weight:2,dashArray:"5 4",fill:false}).addTo(spL));
     spLay.push(...routePolys(false,spL,6));
     drawFacOn(spL,false,facItems(s),spLay,"facic");
     // 範囲の対角が枠の短い辺に収まる拡大率（回しても切れないように）
@@ -2536,7 +2669,7 @@ function updateInset(nj,d){
   $("insetG").hidden=true;$("insetL").hidden=false;
   if(!iL){iL=L.map("insetL",{zoomControl:false,attributionControl:false,dragging:false,touchZoom:false,scrollWheelZoom:false,doubleClickZoom:false,boxZoom:false,keyboard:false,zoomSnap:0});
     new CachedTiles({maxZoom:18}).addTo(iL);
-    iMe=L.marker(p,{icon:L.divIcon({className:"",iconSize:[28,28],html:'<svg class="me-ar" style="width:28px;height:28px" viewBox="0 0 34 34"><path d="M17 3 L29 30 L17 23 L5 30 Z" fill="#1a73e8" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg>'})}).addTo(iL);}
+    iMe=ecoLayer("marker",p,{icon:L.divIcon({className:"",iconSize:[28,28],html:'<svg class="me-ar" style="width:28px;height:28px" viewBox="0 0 34 34"><path d="M17 3 L29 30 L17 23 L5 30 Z" fill="#1a73e8" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg>'})}).addTo(iL);}
   if(key!==iKey){iKey=key;iLines.forEach(l=>l.remove());
     iLines=routePolys(false,iL,8);iL.invalidateSize();}
   iL.setView(ctr,Math.min(z,18),{animate:false});$("insetRot").style.setProperty("--irot",(-hd)+"deg");
@@ -3763,6 +3896,7 @@ function saveRoute(){
 }
 function restoreRoute(){
   try{const v=JSON.parse(localStorage.getItem("navRoute")||"null");if(!v||!v.dest||Date.now()-v.t>12*3600e3)return;
+    if(!LEGACY_MAP&&v.ginfo){DEST=v.dest;MODE="preview";setTimeout(()=>planRoute(),0);return;}
     DEST=v.dest;STOP=v.stop||null;TRIPBASE=v.tripBase||0;GINFO=v.ginfo||null;JAMRAW=v.jamraw||[];
     if(v.route&&v.route.length>1){ROUTE=v.route;MANS=v.mans||[];ATTR=v.attr||[];TOLLS=v.tolls||[];CLOSE=v.close||[];CAMS=v.cams||[];LANEW=v.lanew||[];SAS=v.sas||[];RT=v.rt||RT;buildGeom();buildIndex();scheduleElev();}
     MODE=v.mode==="nav"&&hasRoute()?"nav":"preview";
@@ -3835,7 +3969,7 @@ function drawWx(){
     const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 30 30"><circle cx="15" cy="15" r="13.5" fill="#fff" fill-opacity=".92" stroke="#1a73e8" stroke-width="2"/><g transform="translate(4 4) scale(.9167)">${WXI[ic]}</g></svg>`;
     if(gmap)wxMks.push(new google.maps.Marker({position:{lat,lng:lon},map:gmap,title:nm,zIndex:0,
       icon:{url:"data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg),scaledSize:new google.maps.Size(30,30),anchor:new google.maps.Point(15,15)}}));
-    else if(map)wxMks.push(L.marker([lat,lon],{interactive:false,icon:L.divIcon({className:"facic",html:svg,iconSize:[30,30]})}).addTo(map));
+    else if(map)wxMks.push(ecoLayer("marker",[lat,lon],{interactive:false,icon:L.divIcon({className:"facic",html:svg,iconSize:[30,30]})}).addTo(map));
   }
 }
 /* ---- 再検索：ルートから外れた時にボタンで、今の位置から目的地までを引き直す ---- */
