@@ -142,15 +142,13 @@ body.eco-vector #lmap{overflow:hidden;background:#f2f0e9}body.eco-vector.night #
   .sp-map{flex:1;min-width:0;height:min(210px,calc(100vh - 210px))}
   .sp-leg{flex-direction:column;flex-wrap:nowrap;width:118px;flex-shrink:0;font-size:12px;padding:6px 8px;gap:3px;overflow:hidden}.sp-leg svg{width:16px;height:16px}}
 /* 見取り図を出している間は、案内のバナーと下のバーだけ残して見やすく（ルート外れの再検索は出す） */
-body.spon #hSign,body.spon #sDeck,body.spon #sLead,body.spon .sgpin,body.spon #sapaCard,body.spon #tunCard,body.spon #jamCard,body.spon #detCard,body.spon #skiCard,body.spon #navEco{display:none!important}
+body.spon #hSign,body.spon #sDeck,body.spon #sLead,body.spon .sgpin,body.spon #sapaCard,body.spon #tunCard,body.spon #jamCard,body.spon #detCard,body.spon #navEco{display:none!important}
 body.spon #nvToast{display:none!important}
 #rerouteBtn{white-space:nowrap;flex:none}
 .nav-stack .nav-toast.bo{justify-content:flex-end;padding-top:5px;padding-bottom:5px}
 /* 左の案内が下のバーまで届く時（行き先の提案・迂回の提案が出た時など）は、下のバーをしまう */
 body.stfit .nav-bottom{transform:translateY(calc(100% + 24px))}
-@media (orientation:landscape){
-  .skisug{padding:6px 12px;gap:2px}.skisug .dr small{font-size:11.5px}.skisug .nm{font-size:14px}
-  .skisug .db{margin-top:2px}.skisug button{padding:6px 10px;font-size:13.5px}} /* ルート外れの再検索は見取り図の見出しに出す */
+/* ルート外れの再検索は見取り図の見出しに出す */
 .sapa .nm{display:block;overflow:hidden;text-overflow:ellipsis}
 .sapa .fi{display:flex;gap:4px;margin-top:3px}
 #mapNote{left:auto;top:auto;right:8px;bottom:calc(max(8px,env(safe-area-inset-bottom)) + 70px)}
@@ -294,7 +292,6 @@ body.sheet .app .jct{display:none}
 .detour .db{display:flex;gap:8px;margin-top:4px}
 .detour button{flex:1;padding:8px 12px;border:0;border-radius:18px;background:#1a73e8;color:#fff;font-size:14px}
 .detour button.x{background:#f1f3f4;color:#202124}
-.skisug .th{font-size:12px;color:#c26401;font-weight:700}.skisug .nm{font:700 15px var(--jp);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.skisug .dr{gap:6px}.skisug .dr small{font-size:12px}
 /* トンネル内の分岐：灰色の看板 */
 .sapa.tun{background:#3c4043;box-shadow:inset 0 0 0 3px #3c4043,inset 0 0 0 5px #fff,0 3px 12px rgba(0,0,0,.35)}
 .sapa .th{font-size:12px;font-weight:700;opacity:.9;padding:2px 4px 4px}
@@ -395,16 +392,6 @@ body.pv .locbtn{bottom:calc(max(12px,env(safe-area-inset-bottom)) + 230px)}
 .pv-ic .icr b{font-size:15px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pv-ic .icr button{height:30px;border:1px solid #dadce0;background:#fff;color:#1a73e8;border-radius:8px;font-size:13px;padding:0}
 .pv-ic .smt{display:inline-block;margin-left:5px;padding:0 5px;border-radius:5px;background:#7b1fa2;color:#fff;font:700 10px/1.6 var(--num);font-style:normal;vertical-align:2px}
-.pv-ski{margin-top:8px;border:1px solid #c6dafc;background:#f4f8fe;border-radius:10px;padding:6px 8px;font-size:12px;color:#3c4043}
-.pv-ski .sk-h{display:flex;justify-content:space-between;align-items:baseline;gap:6px}.pv-ski .sk-h b{font-size:14px;color:#1967d2}.pv-ski .sk-h span{color:#5f6368;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.pv-ski .sk-s{display:flex;gap:10px;margin-top:3px}.pv-ski .sk-s span{flex:1}.pv-ski .sk-s small{display:block;color:#5f6368;font-size:10px}.pv-ski .sk-s b{font-size:15px;color:#202124}
-.pv-ski .sk-q{display:grid;grid-template-columns:2.6em 1fr 1fr 1fr;gap:2px 4px;margin-top:4px;align-items:center}.pv-ski .sk-q small{color:#5f6368;font-size:10px;text-align:center}
-.pv-ski .sk-q b{font-size:11px;text-align:center;border-radius:5px;padding:2px 1px;background:#eceff1;color:#37474f;line-height:1.25}
-.pv-ski .q-powder{background:#1a73e8!important;color:#fff!important}.pv-ski .q-fresh{background:#d2e3fc!important;color:#174ea6!important}.pv-ski .q-pack{background:#e8eaed!important}
-.pv-ski .q-ice{background:#fce8e6!important;color:#c5221f!important}.pv-ski .q-zarame{background:#fef7e0!important;color:#b06000!important}.pv-ski .q-wet{background:#f1e4dc!important;color:#7a4b2a!important}.pv-ski .q-none{background:#f1f3f4!important;color:#80868b!important}
-.pv-ski .sk-t{display:flex;gap:2px;overflow-x:auto;margin-top:5px;padding-bottom:2px}.pv-ski .sk-t span{flex:0 0 auto;min-width:34px;display:flex;flex-direction:column;align-items:center;font-size:10px;line-height:1.3}
-.pv-ski .sk-t b{font-size:12px}.pv-ski .sk-t i{font-style:normal;color:#1967d2;min-height:1.3em}.pv-ski .sk-t em{font-style:normal;color:#80868b}
-.pv-ski .sk-w{margin-top:4px;color:#c5221f;font-weight:700}.pv-ski .sk-n{display:block;margin-top:3px;color:#80868b;font-size:10px}
 .pv-short.icx{background:#e8f0fe;color:#1967d2}
 .pv-short{display:inline-block;margin-left:6px;padding:1px 6px;border-radius:6px;background:#e6f4ea;color:#137333;font:700 11px/1.5 var(--jp,sans-serif);vertical-align:2px;font-style:normal}
 .wxmk{display:flex!important;color:#202124;align-items:center;justify-content:center;background:rgba(255,255,255,.9);border:2px solid #1a73e8;border-radius:50%;font-size:17px;line-height:1}
@@ -694,7 +681,6 @@ body.night .nav-eco .spd{background:linear-gradient(180deg,#222C36,#171E25)!impo
   <div class="inset" id="inset" hidden><div class="inset-map"><div id="insetRot"><div id="insetG"></div><div id="insetL" hidden></div></div></div><div class="inset-cap" hidden><b id="insetAr"></b><span id="insetTxt"></span></div></div>
   <div class="sapan" id="saPanel" hidden><div class="sp-hd"><b class="kd" id="spKd">SA</b><span class="n" id="spName"></span><span class="k" id="spDist"></span><button type="button" id="spRe" hidden>再検索</button></div><div class="sp-body"><div class="sp-map"><div id="spRot"><div id="spL"></div></div></div><div class="sp-leg" id="spLeg"></div></div></div>
   <div class="detour" id="detCard" hidden></div>
-  <div class="detour skisug" id="skiCard" hidden></div>
   <div class="jamc" id="jamCard" hidden></div>
   <div class="sapa tun" id="tunCard" hidden></div>
   <div class="sapa" id="sapaCard" hidden></div>
@@ -1800,7 +1786,7 @@ function updSnap(){
 function updOnRoute(){if(!curPos){onRouteF=true;return;}if(onRouteF&&offD>0.15)onRouteF=false;else if(!onRouteF&&offD<0.08)onRouteF=true;}
 /* ---- 滑らかな追従：GPSは1秒に1回程度なので、その間は速度から先読みして毎フレーム動かす ---- */
 /* ---- 版：詳細画面に出す。開いた時・画面を戻した時に新しい版があれば知らせる（GitHub Pagesは最大10分ほど古い版を見せることがある） ---- */
-const BUILD="2026-12-29 09:32";
+const BUILD="2026-12-29 09:44";
 // 新しい版：案内中でなければ自動で読み込み直す（ホーム画面のアプリを開いた時も）。案内中はバーを出してタップで更新
 function hardReload(){try{if(!localStorage.getItem("updFrom"))localStorage.setItem("updFrom",BUILD);}catch(e){}location.replace(location.pathname+"?v="+Date.now()+(LEGACY_MAP?"&map=google":""));}
 async function checkUpdate(auto){
@@ -2323,7 +2309,6 @@ function syncNav(){
       `<div class="dr go"><span class="l">迂回</span><b>${hm(D.eta)}着</b><small>${Math.abs(sv)<1?"同じくらい":sv>0?sv+"分早い":-sv+"分遅い"}${D.dy==null?"":" ・ 料金"+(Math.abs(D.dy)<1?"同じ":(D.dy>0?"+":"−")+yen(Math.abs(D.dy)))}</small></div>`+
       `<div class="db"><button type="button" data-a="go">迂回する</button><button type="button" data-a="x" class="x">このまま</button></div>`;
     if(h!==detHtml){detHtml=h;$("detCard").innerHTML=h;}}
-  try{skiSugTick();}catch(e){showErr("スキー場の提案",e);}
   if(!$("sapaCard").hidden){
     const h=next.map(x=>{const on=STOP&&STOP.name===x.name,d=x.km-curKm;
       return `<button type="button" class="${on?"on":""}" data-n="${esc(x.name)}"><b class="kd">${saKind(x.name)}</b><span class="n"><span class="nm">${esc(saShort(x.name))}</span>${saIcons(x)}</span>${on?'<span class="yr">寄る</span>':""}${(w=>w?`<span class="w">${wxTxt(w)}</span>`:"")(wxAt(x.km,etaAt(x.km)))}<span class="k">${d<1?d.toFixed(1):d.toFixed(0)}<small>km</small></span></button>`;}).join("");
@@ -3177,193 +3162,12 @@ async function icChange(i,k,dir){
     await icScan();showPreview();
   }catch(e){if(seq===planSeq){showPreview();note("そのICを使う経路が見つかりませんでした");}}
 }
-/* ---- ゲレンデ情報：目的地がスキー場の時、着く日の山頂・山麓の時間ごとの天気・積雪・新雪と、雪質の予想（目安）。
-   スキー場の範囲とリフトの両端は ski.json（tools/make_ski.py で OpenStreetMap の全国データから作る）。
-   山頂・山麓＝リフトの端で一番高い所・低い所（標高は Open-Meteo の標高データ）。予報は Open-Meteo（キー不要・無料） ---- */
-let SKIDB=null;const SKI={key:"",t:0,busy:false,res:null,pts:null};
-const SKI_RE=/スキー|スノー|ゲレンデ|ski|snow/i;
+// 通常の目的地検索用の施設名と座標だけ。ゲレンデ予報・走行中提案は取得しない。
+let SKIDB=null;
 function skiDb(){
-  if(!SKIDB)SKIDB=fetch("ski.json").then(r=>{if(!r.ok)throw new Error(r.status);return r.json();}).then(d=>d.s.map(r=>{const c=[r[1]/1e5,r[2]/1e5],pl=a=>{const o=[];for(let i=0;i+1<a.length;i+=2)o.push([c[0]+a[i]/1e5,c[1]+a[i+1]/1e5]);return o;};
-    const e=r[5];return{name:r[0],c,line:pl(r[3]),lifts:pl(r[4]),el:e?{top:[e[0]/1e5,e[1]/1e5,e[2]],base:[e[3]/1e5,e[4]/1e5,e[5]]}:null};})).catch(e=>{SKIDB=null;throw e;});
+  if(!SKIDB)SKIDB=fetch("ski.json").then(r=>{if(!r.ok)throw new Error(r.status);return r.json();}).then(d=>d.s.map(r=>({name:r[0],c:[r[1]/1e5,r[2]/1e5]}))).catch(e=>{SKIDB=null;throw e;});
   return SKIDB;
 }
-function inPolyLL(p,line){let ins=false;for(let i=0,j=line.length-1;i<line.length;j=i++){const a=line[i],b=line[j];if((a[0]>p[0])!==(b[0]>p[0])&&p[1]<(b[1]-a[1])*(p[0]-a[0])/(b[0]-a[0])+a[1])ins=!ins;}return ins;}
-// 目的地のスキー場：範囲の中か、範囲の線から1.5km以内。名前がスキー場らしい時は中心から6kmまで
-async function skiFind(d){
-  const db=await skiDb(),p=[d.lat,d.lon];let best=null,bd=1e9;
-  for(const r of db){const dc=distKm(p,r.c);if(dc>15)continue;
-    const de=r.line.length>2&&inPolyLL(p,r.line)?0:Math.min(dc,...r.line.map(q=>distKm(p,q)));
-    if(de<bd){bd=de;best=r;}}
-  if(best&&(bd<=1.5||SKI_RE.test(d.name+(d.addr||""))&&distKm(p,best.c)<=6))return best;
-  return null;
-}
-async function skiLoad(){
-  if(!DEST)return;const key=DEST.lat.toFixed(4)+","+DEST.lon.toFixed(4);
-  if(SKI.busy||SKI.key===key&&Date.now()-SKI.t<60*60e3)return;
-  SKI.busy=true;
-  try{
-    const res=await skiFind(DEST);
-    if(!res){SKI.key=key;SKI.t=Date.now();SKI.res=null;SKI.pts=null;return;}
-    // 山頂・山麓：リフトの端の標高で一番高い所・低い所（リフトが分からない時は真ん中だけ）
-    let pts;
-    if(res.el){const E=res.el;pts=[{nm:"山麓",p:E.base,e:E.base[2]}];if(E.top[2]-E.base[2]>=80)pts.unshift({nm:"山頂",p:E.top,e:E.top[2]});} // 一覧に標高がある時（tools/make_ski_elev.py）
-    else{
-    const cand=res.lifts.length>=2?res.lifts.slice(0,100):[res.c];
-    const er=await fetch(`https://api.open-meteo.com/v1/elevation?latitude=${cand.map(p=>p[0].toFixed(5)).join(",")}&longitude=${cand.map(p=>p[1].toFixed(5)).join(",")}`);
-    const el=(await er.json()).elevation||[];if(!el.length)throw new Error("elev");
-    let lo=0,hi=0;el.forEach((e,i)=>{if(e<el[lo])lo=i;if(e>el[hi])hi=i;});
-    pts=[{nm:"山麓",p:cand[lo],e:el[lo]}];if(cand.length>1&&el[hi]-el[lo]>=80)pts.unshift({nm:"山頂",p:cand[hi],e:el[hi]});}
-    const u="https://api.open-meteo.com/v1/forecast?latitude="+pts.map(x=>x.p[0].toFixed(4)).join(",")+"&longitude="+pts.map(x=>x.p[1].toFixed(4)).join(",")+"&elevation="+pts.map(x=>Math.round(x.e)).join(",")+
-      "&hourly=temperature_2m,snowfall,rain,weather_code,wind_speed_10m,wind_gusts_10m,snow_depth,is_day&past_days=3&forecast_days=7&timezone=Asia%2FTokyo&timeformat=unixtime&wind_speed_unit=ms";
-    const r=await fetch(u);if(!r.ok)throw new Error(r.status);
-    let d=await r.json();if(!Array.isArray(d))d=[d];
-    pts.forEach((x,i)=>{const h=(d[i]||{}).hourly||{};Object.assign(x,{time:h.time||[],temp:h.temperature_2m||[],snow:h.snowfall||[],rain:h.rain||[],code:h.weather_code||[],wind:h.wind_speed_10m||[],gust:h.wind_gusts_10m||[],depth:h.snow_depth||[],day:h.is_day||[]});});
-    if(!DEST||key!==DEST.lat.toFixed(4)+","+DEST.lon.toFixed(4))return;
-    SKI.key=key;SKI.t=Date.now();SKI.res=res;SKI.pts=pts;
-    if(MODE==="preview"&&!$("pvGo").disabled)showPreview();
-  }catch(e){SKI.key=key;SKI.t=Date.now()-50*60e3;} // 取れない時は10分後にもう一度
-  finally{SKI.busy=false;}
-}
-// 雪質の予想（目安）：その時刻までの新雪・気温・雨から
-function snowQ(w,i){
-  if(i<0)return null;
-  const T=w.temp,S=w.snow,R=w.rain,t=T[i];if(t==null)return null;
-  const sum=(a,b)=>{let x=0;for(let k=Math.max(0,a);k<=b;k++)x+=S[k]||0;return x;};
-  const new24=sum(i-24,i),now3=sum(i-2,i);
-  let melt=false;for(let k=Math.max(0,i-48);k<i;k++)if((R[k]||0)>=0.3||T[k]>1.5)melt=true; // この2日で雨か、プラスの気温
-  let last=-1;for(let k=i;k>=Math.max(0,i-48);k--)if((S[k]||0)>=0.3){last=k;break;}
-  let warm=false;if(last>=0)for(let k=last;k<=i;k++)if(T[k]>-0.5||(R[k]||0)>=0.2)warm=true; // 降った後に緩んだ
-  if((w.depth[i]||0)<0.05&&new24<3)return{k:"none",t:"雪が少ない"};
-  if((R[i]||0)>=0.3)return{k:"wet",t:"雨・重い雪"};
-  if(now3>=1&&t<0)return new24>=10?{k:"powder",t:"パウダー（降雪中）"}:{k:"fresh",t:"新雪（降雪中）"};
-  if(new24>=10&&!warm)return{k:"powder",t:"パウダー"};
-  if(t>0){let fz=false;for(let k=Math.max(0,i-14);k<i;k++)if(T[k]<=-2)fz=true; // 夜に凍ってから緩んだ＝ザラメ。凍らずに暖かい＝シャバ雪
-    if(fz&&t<6)return{k:"zarame",t:"ザラメ"};
-    if(t>=4)return{k:"wet",t:"シャバ雪・重い"};
-    return{k:"zarame",t:"柔らかめ"};}
-  if(new24>=3&&!warm)return{k:"fresh",t:"新雪少し"};
-  if(melt||warm)return{k:"ice",t:"アイスバーン・硬い"};
-  return{k:"pack",t:t<=-8?"圧雪・よく締まる":"圧雪"};
-}
-function skiHtml(){
-  if(!SKI.res||!SKI.pts||!DEST)return"";
-  // 着く日（16時より後に着く時は次の日）の 8時〜17時
-  const eta=new Date(etaAt(TOTAL)),day=new Date(eta.getFullYear(),eta.getMonth(),eta.getDate()+(eta.getHours()>=16?1:0));
-  const t0=day.getTime()/1000;
-  const idx=(w,h)=>{if(!w.time.length)return-1;const i=Math.round((t0+h*3600-w.time[0])/3600);return i>=0&&i<w.time.length?i:-1;};
-  const P=SKI.pts,top=P[0];
-  if(idx(top,8)<0)return"";
-  const wd="日月火水木金土"[day.getDay()];
-  let h=`<div class="pv-ski"><div class="sk-h"><b>ゲレンデ情報</b><span>${esc(SKI.res.name||DEST.name)}・${day.getMonth()+1}/${day.getDate()}(${wd})</span></div>`;
-  // 積雪・新雪（朝8時の時点、新雪は前の24時間）
-  h+=`<div class="sk-s">`+P.map(w=>{const i=idx(w,8),dep=Math.round((w.depth[i]||0)*100);let n=0;for(let k=Math.max(0,i-24);k<=i;k++)n+=w.snow[k]||0;
-    return`<span><small>${w.nm} ${Math.round(w.e)}m</small>積雪 <b>${dep}</b>cm${n>=0.5?` ・ 新雪 <b>${Math.round(n)}</b>cm`:""}</span>`;}).join("")+`</div>`;
-  // 雪質：朝・昼・午後
-  h+=`<div class="sk-q"><span></span><small>朝</small><small>昼</small><small>午後</small>`+
-    P.map(w=>`<small>${w.nm}</small>`+[9,12,15].map(hr=>{const q=snowQ(w,idx(w,hr));return q?`<b class="q-${q.k}">${q.t}</b>`:"<b>—</b>";}).join("")).join("")+`</div>`;
-  // 時間ごと（山頂、なければ山麓）：天気・気温・降雪・風
-  h+=`<div class="sk-t">`;for(let hr=8;hr<=17;hr++){const i=idx(top,hr);if(i<0)continue;const c=WXC(top.code[i]),sn=top.snow[i]||0;
-    h+=`<span><small>${hr}時</small>${c?wxIcon(c[0],18):""}<b>${Math.round(top.temp[i])}°</b><i>${sn>=0.5?Math.round(sn*10)/10+"cm":""}</i><em>${Math.round(top.wind[i]||0)}m</em></span>`;}
-  h+=`</div>`;
-  let g=0;for(let hr=8;hr<=17;hr++){const i=idx(top,hr);if(i>=0)g=Math.max(g,top.gust[i]||0);}
-  if(g>=20)h+=`<div class="sk-w">⚠ 強風（最大 ${Math.round(g)}m/s）：リフトが止まるかも</div>`;else if(g>=15)h+=`<div class="sk-w">風が強い（最大 ${Math.round(g)}m/s）：上のリフトは止まるかも</div>`;
-  return h+`<small class="sk-n">雪質・積雪は天気予報からの目安（時間ごとは${P.length>1?"山頂":"山麓"}）</small></div>`;
-}
-/* ---- もっと良いスキー場の提案：目的地がスキー場の時、今の方向から行ける（+90分まで・リフト3本以上）スキー場の
-   着く時刻の雪を点数にして比べ、はっきり良い所があれば、そこへの道が今のルートから分かれる地点の手前で提案する。
-   点数＝雪質（パウダーが最高）＋新雪・積雪の量、雨の時間帯はマイナス。分かれる地点の15km手前で予報を取り直す。
-   時間はValhallaの「まとめて時間を測る」1回、分かれる地点は一番良い所への経路1回（Googleは使わない） ---- */
-const SKS={t:0,busy:false,prop:null,no:new Set(),said:new Set(),html:""};
-const QPT={powder:10,fresh:6,pack:4,zarame:3,ice:1,wet:-2,none:-20};
-const QTX={powder:"パウダー",fresh:"新雪",pack:"圧雪",zarame:"ザラメ",ice:"アイスバーン",wet:"重い雪",none:"雪が少ない"};
-// 着く時刻から（16時より後に着く時は次の日の）9・12・15時の雪
-function skiScore(w,arrMs){
-  if(!w||!w.time||!w.time.length)return null;
-  const a=new Date(arrMs),nx=a.getHours()>=16,day=new Date(a.getFullYear(),a.getMonth(),a.getDate()+(nx?1:0)),t0=day.getTime()/1000;
-  const idx=h=>{const i=Math.round((t0+h*3600-w.time[0])/3600);return i>=0&&i<w.time.length?i:-1;};
-  const hs=[9,12,15].filter(h=>nx||h>=a.getHours()-1);if(!hs.length)hs.push(15);
-  let q=0,n=0,rain=0,first=null;
-  for(const h of hs){const i=idx(h);if(i<0)continue;const r=snowQ(w,i);if(!r)continue;if(!first)first={r,i};
-    q+=QPT[r.k];n++;let rr=0;for(let k=Math.max(0,i-1);k<=Math.min(w.rain.length-1,i+1);k++)rr+=w.rain[k]||0;if(rr>=0.5)rain++;}
-  if(!n)return null;
-  let nw=0;for(let k=Math.max(0,first.i-24);k<=first.i;k++)nw+=w.snow[k]||0;
-  const dep=Math.round((w.depth[first.i]||0)*100);
-  return{score:q/n+Math.min(nw,40)*0.25+Math.min(dep,300)/60-rain*3,k:first.r.k,nw:Math.round(nw),dep,rain};
-}
-async function skiScan(){
-  if(SKS.busy||MODE!=="nav"||!SKI.res||!DEST||!hasRoute())return;
-  const from=curPos||posAt(curKm);if(!from)return;
-  SKS.busy=true;SKS.t=Date.now();
-  const key=routeKey();
-  try{
-    const db=await skiDb(),cur=SKI.res;
-    let cs=db.filter(r=>r.name!==cur.name&&r.lifts.length>=6&&distKm(r.c,cur.c)>2&&distKm(r.c,cur.c)<=120);
-    cs.sort((a,b)=>distKm(a.c,cur.c)-distKm(b.c,cur.c));cs=cs.slice(0,20);
-    if(!cs.length){SKS.prop=null;return;}
-    const all=[cur,...cs];
-    // 標高：リフトの端（1か所6点まで）。山頂＝一番高い所、山麓（行き先にする所）＝一番低い所
-    const ends=[];all.forEach((r,j)=>{if(r.el){ends.push({j,p:r.el.top,e:r.el.top[2]},{j,p:r.el.base,e:r.el.base[2]});return;}const L=r.lifts.length?r.lifts:[r.c],st=Math.max(1,Math.floor(L.length/6));for(let k=0,c=0;k<L.length&&c<6;k+=st,c++)ends.push({j,p:L[k]});});
-    const ask=ends.filter(e=>e.e==null),el=[];for(let i=0;i<ask.length;i+=100){const ch=ask.slice(i,i+100);
-      const r=await fetch(`https://api.open-meteo.com/v1/elevation?latitude=${ch.map(e=>e.p[0].toFixed(5)).join(",")}&longitude=${ch.map(e=>e.p[1].toFixed(5)).join(",")}`);
-      el.push(...((await r.json()).elevation||[]));}
-    ask.forEach((e,i)=>e.e=el[i]??0);
-    const top=all.map((r,j)=>ends.filter(e=>e.j===j).reduce((a,b)=>b.e>a.e?b:a)),base=all.map((r,j)=>ends.filter(e=>e.j===j).reduce((a,b)=>b.e<a.e?b:a));
-    // 山頂の予報：まとめて1回。今の目的地よりはっきり良い（+4点以上）所を、点数の高い順に
-    const u="https://api.open-meteo.com/v1/forecast?latitude="+top.map(t=>t.p[0].toFixed(4)).join(",")+"&longitude="+top.map(t=>t.p[1].toFixed(4)).join(",")+"&elevation="+top.map(t=>Math.round(t.e)).join(",")+
-      "&hourly=temperature_2m,snowfall,rain,snow_depth&past_days=2&forecast_days=3&timezone=Asia%2FTokyo&timeformat=unixtime";
-    const fr=await fetch(u);if(!fr.ok)throw new Error(fr.status);
-    let fd=await fr.json();if(!Array.isArray(fd))fd=[fd];
-    const W=all.map((r,k)=>{const h=(fd[k]||{}).hourly||{};return{time:h.time||[],temp:h.temperature_2m||[],snow:h.snowfall||[],rain:h.rain||[],depth:h.snow_depth||[]};});
-    const remain=driveMin(curKm,TOTAL),arr=m=>nowMs()+m*60e3;
-    const me=skiScore(W[0],arr(remain));if(!me)return;
-    // 着く時刻はまだ分からないので、まず今の目的地と同じ時刻で比べて上位3か所に絞る
-    const cand=all.map((r,i)=>({i,r,s:skiScore(W[i],arr(remain))})).slice(1).filter(x=>x.s&&x.s.k!=="none"&&x.s.score>=me.score+4).sort((a,b)=>b.s.score-a.s.score).slice(0,3);
-    if(!cand.length){SKS.prop=null;return;}
-    // 経路：今の目的地（比べる基準）と候補へ。分かれる所＝新しい道の点が今のルートから150m離れる手前
-    const hd=onRouteF?routeHdAt(curKm):null,keep=DEST,ks=STOP;let tMe,best=null;
-    try{
-      STOP=null;tMe=(await fetchTrip(from,hd)).time/60;
-      for(const x of cand){DEST={name:x.r.name,lat:base[x.i].p[0],lon:base[x.i].p[1]};
-        let t;try{t=await fetchTrip(from,hd);}catch(e){continue;}
-        const extra=t.time/60-tMe;if(extra>90)continue;
-        const s2=skiScore(W[x.i],arr(remain+extra))||x.s;if(s2.score<me.score+4)continue;
-        best={r:x.r,base:base[x.i].p,s:s2,extra,trip:t};break;}
-    }finally{DEST=keep;STOP=ks;}
-    if(key!==routeKey())return;
-    if(!best){SKS.prop=null;return;}
-    const t=best.trip;let dec=null;
-    for(let i=1;i<t.route.length;i++){const q=project(t.route[i][0],t.route[i][1]);if(q.d>0.15){dec=project(t.route[i-1][0],t.route[i-1][1]).km;break;}}
-    if(dec==null||dec<curKm-0.2)dec=curKm;
-    const g=GUIDE.find(j=>Math.abs(j.km-dec)<0.6&&j.name);
-    SKS.prop={name:best.r.name,lat:best.base[0],lon:best.base[1],s:best.s,me,extra:Math.round(best.extra),dec,at:g?g.name:""};
-  }catch(e){SKS.err=String(e&&e.message||e);}
-  finally{SKS.busy=false;}
-}
-function skiSugTick(){
-  const card=$("skiCard");
-  if(MODE!=="nav"||!DEST||arrived){card.hidden=true;return;}
-  if(!SKI.res){skiLoad();card.hidden=true;return;}
-  const now=Date.now();
-  if(!SKS.busy&&now-SKS.t>60*60e3)skiScan();
-  const p=SKS.prop;if(!p){card.hidden=true;return;}
-  const d=p.dec-curKm,lead=onHighway()?5:1;
-  if(d<-0.3){SKS.prop=null;card.hidden=true;return;} // 分かれる所を過ぎた
-  if(d<=lead+10&&now-SKS.t>20*60e3&&!SKS.busy)skiScan(); // 分かれる所の15km手前で取り直す
-  const on=d<=lead&&!SKS.no.has(p.name);card.hidden=!on;if(!on)return;
-  const sn=x=>`${QTX[x.k]}${x.nw>=1?"・新雪"+x.nw+"cm":""}${x.dep?"・積雪"+x.dep+"cm":""}${x.rain?"・雨":""}`;
-  const h=`<div class="th">${d>0.05?`${fmtKm(d)}先${p.at?"の"+esc(p.at):"の分かれ道"}までに決めてください`:"今なら行き先を変えられます"}</div>`+
-    `<div class="dr go"><span class="l">提案</span><b class="nm">${esc(p.name)}</b></div><div class="dr"><span class="l"></span><small>${sn(p.s)} ・ ${p.extra>=1?"+"+p.extra+"分":p.extra<=-1?-p.extra+"分早い":"時間は同じくらい"}</small></div>`+
-    `<div class="dr"><span class="l">今</span><b class="nm">${esc(SKI.res.name||DEST.name)}</b></div><div class="dr"><span class="l"></span><small>${sn(p.me)}</small></div>`+
-    `<div class="db"><button type="button" data-a="go">行き先を変える</button><button type="button" data-a="x" class="x">このまま</button></div>`;
-  if(h!==SKS.html){SKS.html=h;card.innerHTML=h;}
-  if(!SKS.said.has(p.name)){SKS.said.add(p.name);speak(`${p.at?p.at+"の手前です。":""}${p.name}の方が雪が良さそうです。${QTX[p.s.k]}${p.s.nw>=1?"、新雪"+p.s.nw+"センチ":""}。${p.extra>=1?"プラス"+p.extra+"分です":p.extra<=-1?-p.extra+"分早く着きます":"時間は同じくらいです"}`);}
-}
-$("skiCard").addEventListener("click",async e=>{const b=e.target.closest("button[data-a]");if(!b||!SKS.prop)return;const p=SKS.prop;
-  if(b.dataset.a==="x"){SKS.no.add(p.name);$("skiCard").hidden=true;return;}
-  const prev=DEST;DEST={name:p.name,addr:"",lat:p.lat,lon:p.lon};STOP=null;
-  const ok=await reroute(true);
-  if(!ok){DEST=prev;return;}
-  SKS.prop=null;SKS.html="";$("skiCard").hidden=true;SKI.key="";SKI.res=null;SKS.t=Date.now();addHist(DEST);drawMarks();saveRoute();speak(p.name+"に行き先を変えました");});
 // 左の案内の列が下のバーに重なるかを調べる（バーがしまわれていても、出ている時の位置で比べる）
 function fitStack(){
   const st=$("navStack"),bb=$("navBottom");if(!st||!bb)return;
@@ -3417,7 +3221,6 @@ function showPreview(msg){
   ensureWX();
   {const it=SAKM.map(x=>({n:saShort(x.name),km:x.km})).concat([{n:"目的地",km:TOTAL,dst:true}]).map(x=>({...x,w:wxAt(x.km,etaAt(x.km))})).filter(x=>x.w);
     if(it.length)h+=`<div class="pv-wx">`+it.map(x=>`<span class="${x.dst?"dst":wxWet(x.w)?"wet":""}"><small>${esc(x.n)}</small><b>${hm(new Date(etaAt(x.km)))}</b>${wxTxt(x.w,x.dst)}</span>`).join("")+`</div>`;}
-  skiLoad();h+=skiHtml();
   $("pvSum").innerHTML=h;
   {const u=$("undoAvoid");if(u)u.onclick=e=>{e.stopPropagation();undoAvoid();};}
   $("pvGo").disabled=false;
