@@ -767,7 +767,7 @@ body:not(.nav) .app .target-option{display:none}
   <div class="demo">
     <label for="sim"><span>デモ：ルート上の位置</span><span id="simKm">0 km</span></label>
     <input type="range" id="sim" min="0" max="10" step="0.5" value="0">
-    <label class="chk" for="jamSim"><input type="checkbox" id="jamSim"> 渋滞を再現する</label>
+    <label class="chk" for="jamSim"><input type="checkbox" id="jamSim"> 低速走行テスト</label>
     <div class="demo-sp" id="demoSp">速さ<button type="button" data-x="1">実際</button><button type="button" data-x="2">2倍</button><button type="button" data-x="5">5倍</button><button type="button" data-x="20">20倍</button><button type="button" data-x="80">80倍</button></div>
     <button id="playBtn">デモ走行を再生</button>
   </div>
@@ -1069,7 +1069,7 @@ function driveMin(from,to){
 /* ---- 時計（デモでは早送り） ---- */
 let simOffset=0;const nowMs=()=>Date.now()+simOffset;
 
-/* ---- GPS履歴から実測ペースと渋滞を判定 ---- */
+/* ---- GPS履歴は実測ペースの補正用。渋滞判定には使わない ---- */
 let hist=[]; // {t,km,spd,alt}
 function addSample(km,spd,alt){
   const t=nowMs();hist.push({t,km,spd,alt:alt??null});
@@ -1099,28 +1099,10 @@ function paceFactor(){
   const w=Math.min(1,act/10),r=Math.max(0.65,Math.min(1.25,plan/act));
   return 1+w*(r-1);
 }
-// 一般道の混み具合：直近5分で進んだ距離を、その区間をふだん走る時間（経路検索の想定速度）と比べる。
-// 信号1回の待ちでは5分平均はそこまで落ちないので、渋滞にならない
-function cityTraffic(){
-  if(curPos&&offD>0.05)return{state:"none"};
-  const t=nowMs(),w=hist.filter(h=>t-h.t<=5*60e3);if(w.length<2)return{state:"none"};
-  const dt=(w[w.length-1].t-w[0].t)/60e3;if(dt<4)return{state:"none"}; // 5分ぶんのデータがたまってから
-  const k0=w[0].km,k1=w[w.length-1].km,dist=Math.max(0,k1-k0);if(dist<0.05)return{state:"none"}; // ほぼ動いていない（駐車・長い停車）は判定しない
-  const exp=driveMin(k0,k1),ratio=exp/dt,v=dist/(dt/60);
-  if(ratio<0.35)return{state:"jam",v,city:true};
-  if(ratio<0.55)return{state:"slow",v,city:true};
-  return{state:"flow",v,city:true};
-}
-function traffic(hw){
-  if(!hw)return cityTraffic();
+// GPS速度は実測ペースの表示・到着見積り用だけ。低速や停止を渋滞とは決めつけない。
+function observedPace(){
   const w=windowSpeed(3);
-  if(!w)return{state:"none"};
-  const v=w.gps!=null?Math.min(w.gps,w.prog*1.2):w.prog;
-  if(w.dist<0.3)return{state:"stop",v:0};
-  if(!hw)return{state:"none",v};
-  if(v<40)return{state:"jam",v};
-  if(v<65)return{state:"slow",v};
-  return{state:"flow",v};
+  return {v:w?(w.gps??w.prog):null,state:"none"};
 }
 // 直近1.5kmの高度を距離で回帰して勾配（%）を出す。GPS高度は±10m程度ぶれるので短い区間では判定しない
 function measuredGrade(){
@@ -1155,16 +1137,11 @@ function targetDate(now){
 function fmtMin(m){const s=m<0?"−":"+";m=Math.abs(Math.round(m));return m>=60?`${s}${Math.floor(m/60)}時間${pad(m%60)}分`:`${s}${m}分`;}
 function fmtDur(m){m=Math.round(m);return m>=60?`${Math.floor(m/60)}時間${pad(m%60)}分`:`${m}分`;}
 
-// 残り時間（分）：渋滞中は今の速さが先の数kmも続くと見なし、残りは実測ペースで補正
-function measuredJamEnd(km,to,tr){
-  if(!(tr.state==="jam"||tr.state==="slow")||!Number.isFinite(tr.v)||tr.v<=3)return km;
-  return km+Math.min(tr.city?(tr.state==="jam"?1.5:1):(tr.state==="jam"?8:5),Math.max(0,to-km));
-}
+// 残り時間（分）：走行実績は経路全体のペース補正だけに利用する。
 function remainMin(km,to,tr,f){
   if(to<=km)return 0;
-  const start=measuredJamEnd(km,to,tr),factor=Number.isFinite(f)&&f>0?f:1;
-  const lead=start>km?(start-km)/tr.v*60:0;
-  return lead+driveMin(start,to)/factor;
+  const factor=Number.isFinite(f)&&f>0?f:1;
+  return driveMin(km,to)/factor;
 }
 /* ===================== 燃費最適化（高速だけ） =====================
    1) 坂の先読み：ルート全体の200mごとの標高をValhallaから取り、トンネル上の山・橋の下の谷を除いて道路の高さを推定。
@@ -1368,7 +1345,7 @@ function render(km){
   if(!hasRoute()){syncNav();return;}
   km=curKm=Math.max(0,Math.min(TOTAL,km));
   const at=attrAt(km),hw=onHighway();
-  const tr=traffic(hw),f=paceFactor();ETA_MODEL={key:routeKey(),km,tr,f};
+  const tr=observedPace(),f=paceFactor();ETA_MODEL={key:routeKey(),km,tr,f};
   ECO.B=null;
   const sl=ECO.state==="ok"?profSl(km):slope();
   // 速度は実測と地図の制限速度のみ表示する。到着見積りは案内速度とは別扱い。
@@ -1379,10 +1356,10 @@ function render(km){
   $("advice").hidden=true;$("advice").textContent="";
   $("grade").textContent=sl?`勾配 ${sl.g>=0?"+":"−"}${Math.abs(sl.g).toFixed(1)}%`:"";
   const tb=$("trafficBox");
-  if(tr.state==="jam"){tb.hidden=false;tb.textContent=`${map?.eco?"実測 ":""}渋滞 ${tr.v.toFixed(0)} km/h`;}
-  else if(tr.state==="slow"){tb.hidden=false;tb.textContent=`${map?.eco?"実測 ":""}${tr.city?"混雑":"流れ遅め"} ${tr.v.toFixed(0)} km/h`;}
-  else if(tr.state==="stop"&&hw){tb.hidden=false;tb.textContent="停車中";}
-  else tb.hidden=true;
+  // 位置が確かで、今回の経路に照合できたTomTomの新しい情報のみ表示。
+  const verified=MODE==="nav"&&onRouteF&&(timer||(!drOn()&&performance.now()-A.fixT<=3000&&GPSI.acc<=50));
+  const tc=verified?tomTrafficAt(km):null;
+  tb.hidden=!tc;tb.textContent=tc?(tc.closed?"TomTom 通行止め情報":tc.speed==="TRAFFIC_JAM"?"TomTom 渋滞":"TomTom 混雑"):"";
 
   $("zoneName").textContent=hw?`高速道路`+(at.lim?`（制限${at.lim}）`:""):"一般道";
   $("set").textContent=lim==null?"—":lim;
@@ -1426,7 +1403,6 @@ function render(km){
     else{$("jctKm").textContent=d<10?d.toFixed(1):d.toFixed(0);$("jctUnit").textContent="km";}
     $("jctBox").classList.toggle("soon",d<(isCity()?0.3:2));}
   syncNav();
-  refreshLocalTraffic();
   ttTick();
   updateMap();
 }
@@ -1454,10 +1430,10 @@ function routePolys(gm,target,w){
   if(gm){const P=pts=>pts.map(r=>({lat:r[0],lng:r[1]}));
     return[new google.maps.Polyline({path:P(ROUTE),strokeColor:"#fff",strokeWeight:w+3,strokeOpacity:.95,map:target}),
       ...routeRuns().map(r=>new google.maps.Polyline({path:P(r.pts),strokeColor:r.hw?HW_COLOR:RD_COLOR,strokeWeight:w,strokeOpacity:.95,map:target})),
-      ...JAMS.map(j=>new google.maps.Polyline({path:P(ptsBetween(j.a,j.b)),strokeColor:jamColor(j),strokeWeight:w,strokeOpacity:1,map:target}))];}
+      ...ttVisible().map(j=>new google.maps.Polyline({path:P(ptsBetween(j.a,j.b)),strokeColor:jamColor(j),strokeWeight:w,strokeOpacity:1,map:target}))];}
   const c=target===map?"rtline":""; // メインの地図のルートの線（看板と重なるか調べる）
   return[ecoLayer("polyline",ROUTE,{color:"#fff",weight:w+3,opacity:.95,className:c}),...routeRuns().map(r=>ecoLayer("polyline",r.pts,{color:target?.eco?"#1769e8":r.hw?HW_COLOR:RD_COLOR,weight:w,opacity:.95,className:c})),
-    ...JAMS.map(j=>ecoLayer("polyline",ptsBetween(j.a,j.b),{color:jamColor(j),weight:w,opacity:1,className:c})),...ttVisible().map(j=>ecoLayer("polyline",ptsBetween(j.a,j.b),{color:jamColor(j),weight:w,opacity:1,className:c}))].map(l=>l.addTo(target));
+    ...ttVisible().map(j=>ecoLayer("polyline",ptsBetween(j.a,j.b),{color:jamColor(j),weight:w,opacity:1,className:c}))].map(l=>l.addTo(target));
 }
 const jamColor=j=>j.speed==="TRAFFIC_JAM"?"#d93025":"#f29900";
 /* EcoNavi: TomTom Orbis v2 traffic-flow vector decoder and conservative route matching. */
@@ -1505,7 +1481,8 @@ const TT={key:"proxy",route:"",segments:[],last:0,attempt:0,active:false,cache:n
 // 交通APIキーは中継サーバーのみ。ブラウザには配信しない。
 function ttCounter(){const d=new Date(),month=d.getFullYear()+"-"+(d.getMonth()+1),day=d.toDateString();let x={};try{x=JSON.parse(localStorage.getItem("ecoTomTomCount")||"{}");}catch(e){}return {month,day,m:x.month===month?+x.m||0:0,d:x.day===day?+x.d||0:0};}
 function ttReserve(){let n=ttCounter();if(n.m>=12000||n.d>=600)throw Error("この端末の無料枠保護上限");n.m++;n.d++;try{localStorage.setItem("ecoTomTomCount",JSON.stringify(n));}catch(e){throw Error("端末内の使用量を保存できません");}return n;}
-function ttVisible(){return SET.routeTraffic&&TT.key&&TT.route===routeKey()&&Date.now()-TT.last<720000?TT.segments:[];}
+function ttVisible(){return SET.routeTraffic&&TT.key&&TT.route===routeKey()&&TT.last&&Date.now()-TT.last<720000?TT.segments:[];}
+function tomTrafficAt(km){return ttVisible().find(j=>km>=j.a&&km<j.b)||null;}
 function ttStatus(){const e=$("ttStatus"),v=$("pvTrafficStatus");const msg=TT.active?"取得中":TT.error?(TT.coverage>0?"一部取得（照合 "+TT.coverage.toFixed(1)+"km）":"取得できません"):TT.last?"照合 "+TT.coverage.toFixed(1)+"km・"+new Date(TT.last).toLocaleTimeString("ja-JP",{hour:"2-digit",minute:"2-digit"}):"取得待ち";if(e)e.textContent=msg;if(v)v.textContent=msg;}
 function ttReset(){TT.route="";TT.last=0;TT.attempt=0;TT.segments=[];TT.cache.clear();TT.error="";TT.coverage=0;ttStatus();if(hasRoute())drawRouteLine();}
 ttStatus();
@@ -1530,18 +1507,9 @@ async function ttTick(){
  }catch(e){TT.error=String(e.message||"取得失敗");TT.segments=[];TT.last=0;}
  finally{TT.active=false;ttStatus();if(rkey===routeKey())drawRouteLine();}
 }
-let localTrafficLine=null,localTrafficKey="";
-function refreshLocalTraffic(force=false){
-  if(gmap||!map||!map.eco||!hasRoute()||MODE!=="nav"||!SET.routeTraffic){if(localTrafficLine)localTrafficLine.remove();localTrafficLine=null;localTrafficKey="";return;}
-  // GPSで観測した混雑区間だけ色を変える。未観測の前方は青のまま（渋滞なしと断定しない）。
-  const t=traffic(onHighway()),w=windowSpeed(onHighway()?3:5),b=curKm,a=Math.max(0,b-(w?.dist||0)),state=t.state;
-  const key=state==="jam"||state==="slow"?state+"|"+a.toFixed(1)+"|"+b.toFixed(1):"";
-  if(!force&&key===localTrafficKey)return;if(localTrafficLine)localTrafficLine.remove();localTrafficLine=null;localTrafficKey=key;
-  if(key&&b-a>.03)localTrafficLine=ecoLayer("polyline",ptsBetween(a,b),{color:state==="jam"?"#d93025":"#f29900",weight:8,opacity:1}).addTo(map);
-}
 function drawRouteLine(){
   if(gmap){gLines.forEach(l=>l.setMap(null));gLines=hasRoute()?routePolys(true,gmap,7):[];return;}
-  if(!map)return;routeLines.forEach(l=>l.remove());routeLines=hasRoute()?routePolys(false,map,7):[];refreshLocalTraffic(true);
+  if(!map)return;routeLines.forEach(l=>l.remove());routeLines=hasRoute()?routePolys(false,map,7):[];
 }
 // 目的地とSA・PAの印
 function drawMarks(){
@@ -1694,7 +1662,7 @@ $("sheetBg").addEventListener("click",()=>document.body.classList.remove("sheet"
 $("rerouteBtn").addEventListener("click",()=>{if(curPos)reroute();});
 $("rerouteSheet").addEventListener("click",()=>{if(MODE!=="nav"||!hasRoute())return;document.body.classList.remove("sheet");reroute(true);});
 for(const [id,k] of [["setVoice","voice"],["setSapa","sapa"],["setArea","area"],["setOrbis","orbis"],["setTraffic",LEGACY_MAP?"traffic":"routeTraffic"],["setAutoRe","autoReroute"],["setNight","night"],["setVoicePack","voicePack"]]){
-  $(id).checked=!!SET[k];$(id).addEventListener("change",e=>{SET[k]=e.target.checked;saveSet();if(k==="orbis")drawMarks();if(k==="traffic"||k==="routeTraffic"){applyTraffic();refreshLocalTraffic(true);if(hasRoute())drawRouteLine();ttTick();}if(k==="night")nightCheck(true);if(k==="voice"&&SET.voice)speak("音声案内をオンにしました",true);render(curKm);});
+  $(id).checked=!!SET[k];$(id).addEventListener("change",e=>{SET[k]=e.target.checked;saveSet();if(k==="orbis")drawMarks();if(k==="traffic"||k==="routeTraffic"){applyTraffic();if(hasRoute())drawRouteLine();ttTick();}if(k==="night")nightCheck(true);if(k==="voice"&&SET.voice)speak("音声案内をオンにしました",true);render(curKm);});
 }
 $("voiceTest").addEventListener("click",()=>{if(VP.clips)vpCtx();ttsUnlock();if(SET.voicePack&&VP.clips)speak("1キロ先、左方向、出口です。左車線を走行してください",true);else speak("1キロ先、左方向、新東名、静岡、名古屋方面です",true);});
 let saving=false;
@@ -1870,7 +1838,7 @@ function updSnap(){
 function updOnRoute(){if(!curPos){onRouteF=true;return;}if(onRouteF&&offD>0.15)onRouteF=false;else if(!onRouteF&&offD<0.08)onRouteF=true;}
 /* ---- 滑らかな追従：GPSは1秒に1回程度なので、その間は速度から先読みして毎フレーム動かす ---- */
 /* ---- 版：詳細画面に出す。開いた時・画面を戻した時に新しい版があれば知らせる（GitHub Pagesは最大10分ほど古い版を見せることがある） ---- */
-const BUILD="2026-12-29 14:10";
+const BUILD="2026-12-29 14:20";
 // 新しい版：案内中でなければ自動で読み込み直す（ホーム画面のアプリを開いた時も）。案内中はバーを出してタップで更新
 function hardReload(){try{if(!localStorage.getItem("updFrom"))localStorage.setItem("updFrom",BUILD);}catch(e){}location.replace(location.pathname+"?v="+Date.now()+(LEGACY_MAP?"&map=google":""));}
 async function checkUpdate(auto){
@@ -2384,14 +2352,8 @@ function syncNav(){
   document.body.classList.toggle("hsg",showSign);
   drawDeck(shown.map(gp=>({key:"h"+gp[0].km.toFixed(3),km:gp[0].km,html:signHtmlOf(gp[0],gp[0].km-curKm,[])})).concat(cj.map(j=>({key:"c"+j.km.toFixed(3),km:j.km,html:citySignHtml(j,j.km-curKm),cls:"cty"}))));
   $("sapaCard").hidden=!(SET.sapa&&hw&&!showInset&&!showSign&&next.length&&$("tunCard").hidden);
-  // 次の渋滞（30km先まで）：どこから・長さ・通過にかかる時間。2km手前で1回読む
-  const jm=GINFO&&GINFO.same!==false&&Date.now()-GINFO.t<30*60e3?JAMS.find(j=>j.b>curKm&&j.a-curKm<30):null;
-  $("jamCard").hidden=!jm;
-  if(jm){const inJ=jm.a<=curKm,len=jm.b-Math.max(jm.a,curKm),pm=jm.passMin*len/(jm.b-jm.a);
-    $("jamCard").className="jamc"+(jm.speed==="TRAFFIC_JAM"?"":" slow");
-    $("jamCard").innerHTML=`<b>${jm.speed==="TRAFFIC_JAM"?"渋滞":"混雑"}</b><span>${inJ?"ここから":fmtKm(jm.a-curKm)+"先"} ${fmtKm(len)}</span><span class="k">約${Math.max(1,Math.round(pm))}分</span>`;
-    const key="jam@"+jm.a.toFixed(1);if(fresh&&!inJ&&jm.a-curKm<=2&&!spoken.has(key)){spoken.add(key);
-      speak(`${fmtSay(jm.a-curKm)}から${jm.speed==="TRAFFIC_JAM"?"渋滞":"混雑"}、${fmtKm(len).replace("km","キロ").replace("m","メートル")}、通過に約${Math.max(1,Math.round(pm))}分`);}}
+  // 交通表示はTomTomの照合済み区間のルート色・現在区間の案内のみ。
+  $("jamCard").hidden=true;
   // 迂回案：このまま（到着・渋滞の遅れ）と迂回（到着・早い/遅い・料金の差）を並べる。3分たったら消す
   if(DETOUR&&Date.now()-DETOUR.t>180000){DETOUR=null;detHtml="";}
   $("detCard").hidden=!DETOUR;
@@ -3236,7 +3198,7 @@ function jamDelayAhead(km,inJam=false,to=TOTAL,coveredUntil=km){
   }
   return m;
 }
-function etaMinutes(km,to,tr,f){return remainMin(km,to,tr,f)+jamDelayAhead(km,true,to,measuredJamEnd(km,to,tr));}
+function etaMinutes(km,to,tr,f){return remainMin(km,to,tr,f);}
 const yen=v=>"¥"+Math.round(v).toLocaleString("ja-JP");
 // 選んだ経路を案内する経路にする：Googleの経路はValhallaになぞらせる
 // Googleの経路をなぞる。経由点が隣の道（高架の下の道・反対車線など）に付くと大回りになるので、
@@ -3279,7 +3241,7 @@ async function navCheck(manual){
   const sc=gs.map(g=>({g,ov:ov(g)})),cur=sc.find(x=>x.ov>=0.9);
   if(cur){GINFO={t:Date.now(),durMin:cur.g.durMin,staticMin:cur.g.staticMin,yen:cur.g.yen,tollKnown:cur.g.tollKnown,same:true};JAMRAW=gJamList(cur.g);mapJams();drawRouteLine();saveRoute();}
   // このまま：Googleの時間（なければこのナビの見積もり）と、渋滞による遅れ
-  const base=cur?cur.g.durMin:etaMinutes(curKm,TOTAL,traffic(onHighway()),paceFactor());
+  const base=cur?cur.g.durMin:etaMinutes(curKm,TOTAL,observedPace(),paceFactor());
   const delay=cur?Math.max(0,cur.g.durMin-cur.g.staticMin):jamDelayAhead(curKm,false);
   const stay={eta:new Date(Date.now()+base*60e3),delay};
   const best=sc.filter(x=>x!==cur&&x.ov<0.9).sort((a,b)=>a.g.durMin-b.g.durMin)[0];
