@@ -1008,6 +1008,25 @@ body.theme-bttf.nav #navStack #inset .inset-map{height:clamp(86px,calc(100dvh - 
  body.theme-bttf.nav .tc-row{padding-block:3px 2px;gap:2px}
  body.theme-bttf.nav .nav-eco .spd .retro-mph b{font-size:32px}
 }
+
+/* The small flux capacitor sits in the unused strip above the time circuits. */
+#retroFluxBox{display:none}
+body.theme-bttf.nav #retroFluxBox{
+ position:absolute;left:7px;bottom:calc(100% + 5px);display:block;
+ width:clamp(0px,calc(100% - var(--tc-speed-w,162px) - var(--tc-alarm-w,88px) - 35px),68px);
+ height:auto;aspect-ratio:84/102;pointer-events:none;overflow:visible;
+ filter:drop-shadow(0 3px 4px #0008)
+}
+body.theme-bttf.nav #retroFluxBox .rf-glow{transition:opacity .4s ease}
+body.theme-bttf.nav.flux-armed #retroFluxBox .rf-glow{opacity:.7}
+body.theme-bttf.nav.flux-jumped #retroFluxBox .rf-glow{opacity:.95}
+body.theme-bttf.nav.flux-jumped #retroFluxBox .rf-light{stroke:#fff6dd}
+@media(prefers-reduced-motion:reduce){body.theme-bttf.nav #retroFluxBox .rf-glow{transition:none}}
+
+#retroFluxBox .rf-flow path{stroke-dasharray:3 15;stroke-dashoffset:18;opacity:.72;animation:rfFlow 2s linear infinite}
+@keyframes rfFlow{from{stroke-dashoffset:18}to{stroke-dashoffset:0}}
+body.theme-bttf.nav.flux-jumped #retroFluxBox .rf-flow path{stroke:#fff9cc;opacity:.95}
+@media(prefers-reduced-motion:reduce){#retroFluxBox .rf-flow path{animation:none;stroke-dashoffset:0;opacity:.5}}
 </style>
 
 <div class="mapbox"><div id="map"><div id="mapNote" hidden></div><div id="rot"><div id="gmap"></div><div id="lmap" hidden></div></div></div></div>
@@ -1049,7 +1068,34 @@ body.theme-bttf.nav #navStack #inset .inset-map{height:clamp(86px,calc(100dvh - 
     <circle cx="50" cy="50" r="48" class="g-rim"/><circle cx="50" cy="50" r="45.5" fill="url(#gFace)"/>
     <path class="g-trk" d=""/><path class="g-val" id="gVal" d=""/><g id="gTicks"></g><g id="gSet" class="g-set"><path d="M50 17 L45.6 6.5 H54.4 Z"/></g><g id="gLim" class="g-lim"><circle cx="50" cy="9" r="3.4"/></g></svg><b id="nvSpd">--</b><small>km/h</small><div class="retro-mph retro-only" aria-label="Miles per hour"><b id="retroMPH">--</b><span>MPH</span></div><span class="gset" id="gSetT" hidden></span><span class="lbar"><i id="lbV"></i><em id="lbS"></em></span></div>
 </div>
-<div class="nav-bottom" id="navBottom"><svg id="retroAlarm" viewBox="0 0 100 112" aria-label="ドクのアナログ目覚まし時計" role="img" xmlns="http://www.w3.org/2000/svg">
+<div class="nav-bottom" id="navBottom"><svg id="retroFluxBox" viewBox="0 0 84 102" role="img" aria-label="Flux capacitor" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="rfMetal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#bfc6c3"/><stop offset=".24" stop-color="#7b8581"/><stop offset=".7" stop-color="#4a5350"/><stop offset="1" stop-color="#727b78"/></linearGradient>
+<linearGradient id="rfGlass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d4e2df" stop-opacity=".24"/><stop offset=".45" stop-color="#526967" stop-opacity=".04"/><stop offset="1" stop-color="#aab9a8" stop-opacity=".12"/></linearGradient>
+<radialGradient id="rfBrass"><stop stop-color="#f6d98c"/><stop offset=".75" stop-color="#a78139"/><stop offset="1" stop-color="#533e23"/></radialGradient>
+<filter id="rfGlow" x="-70%" y="-70%" width="240%" height="240%"><feGaussianBlur stdDeviation="1.8"/></filter>
+</defs>
+<path d="M27 11V6Q27 2 32 2H40Q45 2 45 6V10M49 10V5Q49 1 54 1Q59 1 59 6V11" fill="none" stroke="#454e4b" stroke-width="8" stroke-linecap="round"/>
+<path d="M27 11V6Q27 2 32 2H40Q45 2 45 6V10M49 10V5Q49 1 54 1Q59 1 59 6V11" fill="none" stroke="#a5aeac" stroke-width="5.6" stroke-linecap="round"/>
+<path d="M76 51H81Q83 51 83 55V61Q83 65 79 66H76" fill="url(#rfMetal)" stroke="#313b37" stroke-width="1.2"/>
+<rect x="3" y="9" width="75" height="91" rx="5" fill="url(#rfMetal)" stroke="#26312c" stroke-width="1.5"/>
+<rect x="8" y="14" width="64" height="80" rx="4" fill="#646e69" stroke="#a1aaa5" stroke-width=".6"/>
+<rect x="11" y="28" width="59" height="62" rx="14" fill="#191d1c" stroke="#242928" stroke-width="5"/>
+<rect x="15" y="31" width="51" height="56" rx="9" fill="#111817" stroke="#909b93" stroke-width=".8"/>
+<circle cx="25" cy="41" r="7" fill="url(#rfBrass)" stroke="#a58d4c" stroke-width=".7"/><circle cx="57" cy="41" r="7" fill="url(#rfBrass)" stroke="#a58d4c" stroke-width=".7"/><circle cx="41" cy="78" r="7" fill="url(#rfBrass)" stroke="#a58d4c" stroke-width=".7"/>
+<path d="M22 42V51Q22 55 28 53M60 42V51Q60 55 54 54M42 79H55Q59 79 59 74" fill="none" stroke="#dcbc43" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M22 42V37M60 42V37M42 79H47" stroke="#aa442d" stroke-width="4.4" stroke-linecap="round"/>
+<path d="M27 43L41 58L55 43M41 58V75" fill="none" stroke="#7c683d" stroke-width="5.8" stroke-linecap="round"/>
+<path d="M27 43L41 58L55 43M41 58V75" fill="none" stroke="#ced0b2" stroke-width="4.2" stroke-linecap="round"/>
+<path class="rf-glow" d="M28 44L41 58L54 44M41 58V74" stroke="#ffc460" stroke-width="4.4" fill="none" stroke-linecap="round" filter="url(#rfGlow)" opacity=".48"/>
+<path class="rf-light" d="M28 44L41 58L54 44M41 58V74" stroke="#fff1c7" stroke-width="1.8" stroke-linecap="round" fill="none" opacity=".86"/>
+<g class="rf-flow" fill="none" stroke="#fffbe5" stroke-width="2.7" stroke-linecap="round"><path d="M28 44L41 58"/><path d="M54 44L41 58"/><path d="M41 74L41 58"/></g><circle cx="41" cy="58" r="2" fill="#f9e7b4" stroke="#8f7740" stroke-width=".55"/>
+<rect x="15" y="31" width="51" height="56" rx="9" fill="url(#rfGlass)" pointer-events="none"/>
+<path d="M18 43Q19 35 32 34" fill="none" stroke="#e2e9df" stroke-width=".7" opacity=".35" stroke-linecap="round"/>
+<rect x="14" y="15" width="53" height="5.4" rx=".7" fill="#922f2a"/><rect x="24" y="21" width="34" height="4.9" rx=".7" fill="#922f2a"/><text x="40.5" y="18.8" font-family="Arial,sans-serif" font-size="2.65" font-weight="bold" fill="#fff1e6" text-anchor="middle" letter-spacing=".16">DISCONNECT CAPACITOR DRIVE</text><text x="41" y="24.6" font-family="Arial,sans-serif" font-size="2.7" font-weight="bold" fill="#fff1e6" text-anchor="middle" letter-spacing=".1">BEFORE OPENING</text>
+<rect x="20" y="66" width="43" height="5.5" rx=".5" fill="#9d362c"/><text x="41" y="69.9" font-family="Arial,sans-serif" font-size="3" font-weight="bold" fill="#fff2e9" text-anchor="middle" letter-spacing=".1">SHIELD EYES FROM LIGHT</text>
+<g fill="#c0c9bf" stroke="#313933" stroke-width=".6"><circle cx="8" cy="16" r="1.3"/><circle cx="73" cy="16" r="1.3"/><circle cx="8" cy="94" r="1.3"/><circle cx="73" cy="94" r="1.3"/><rect x="74" y="33" width="4" height="8" rx=".5"/><rect x="74" y="75" width="4" height="8" rx=".5"/></g>
+</svg><svg id="retroAlarm" viewBox="0 0 100 112" aria-label="ドクのアナログ目覚まし時計" role="img" xmlns="http://www.w3.org/2000/svg">
 <defs><linearGradient id="raBronze" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#513222"/><stop offset=".24" stop-color="#daaa77"/><stop offset=".43" stop-color="#8e5635"/><stop offset=".64" stop-color="#493329"/><stop offset=".83" stop-color="#b47d55"/><stop offset="1" stop-color="#3d2a20"/></linearGradient>
 <radialGradient id="raBell" cx=".3" cy=".2" r=".85"><stop stop-color="#f3d3a1"/><stop offset=".33" stop-color="#b67d52"/><stop offset=".72" stop-color="#71452f"/><stop offset="1" stop-color="#38271d"/></radialGradient>
 <radialGradient id="raFace"><stop stop-color="#f1d991"/><stop offset=".7" stop-color="#d6ba77"/><stop offset="1" stop-color="#a78547"/></radialGradient>
@@ -1401,6 +1447,7 @@ function fluxUi(){
   $("fluxIdle").hidden=!on||(!fluxGate.armed&&!fluxDepartAt);
   $("fluxIdleLabel").textContent=fluxGate.armed?"FLUX CAPACITOR ARMED":"LAST TIME DEPARTED";
   $("fluxIdleTime").textContent=fluxDepartAt?fluxStamp(fluxDepartAt):"";
+  document.body.classList.toggle("flux-armed",on&&fluxGate.armed);
   document.body.classList.toggle("flux-jumped",on&&fluxDepartAt!=null);
 }
 function fluxCancel(clear=false){
@@ -2387,7 +2434,7 @@ function updSnap(){
 function updOnRoute(){if(!curPos){onRouteF=true;return;}if(onRouteF&&offD>0.15)onRouteF=false;else if(!onRouteF&&offD<0.08)onRouteF=true;}
 /* ---- 滑らかな追従：GPSは1秒に1回程度なので、その間は速度から先読みして毎フレーム動かす ---- */
 /* ---- 版：詳細画面に出す。開いた時・画面を戻した時に新しい版があれば知らせる（GitHub Pagesは最大10分ほど古い版を見せることがある） ---- */
-const BUILD="2026-12-29 16:10";
+const BUILD="2026-12-29 16:14";
 // 新しい版：案内中でなければ自動で読み込み直す（ホーム画面のアプリを開いた時も）。案内中はバーを出してタップで更新
 function hardReload(){try{if(!localStorage.getItem("updFrom"))localStorage.setItem("updFrom",BUILD);}catch(e){}location.replace(location.pathname+"?v="+Date.now()+(LEGACY_MAP?"&map=google":""));}
 async function checkUpdate(auto){
@@ -3903,6 +3950,7 @@ function fitStack(){
     const write=(k,n)=>{const v=Math.ceil(n)+"px";if(style.getPropertyValue(k)!==v)style.setProperty(k,v)};
     if(bb.offsetHeight>0)write("--tc-bottom-h",bb.offsetHeight);
     write("--tc-speed-h",eco?.offsetHeight||0);write("--tc-alarm-h",alarm?.getBoundingClientRect().height||0);
+    write("--tc-speed-w",eco?.offsetWidth||0);write("--tc-alarm-w",alarm?.getBoundingClientRect().width||0);
     document.body.classList.remove("stfit");return;
   }
   let low=0;for(const c of st.children)if(!c.hidden&&c.offsetParent!==null)low=Math.max(low,c.getBoundingClientRect().bottom);
