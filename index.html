@@ -656,6 +656,19 @@ body.night .nav-eco .spd{background:linear-gradient(180deg,#222C36,#171E25)!impo
 .vp-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px}
 .vp-row #vpInfo{flex:1;min-width:0}
 .vp-btn{display:inline-block;width:auto;padding:6px 12px;border-radius:16px;border:1px solid var(--line);background:transparent;color:inherit;font-size:13px;cursor:pointer}
+
+/* ==== 簡素化したオプション ==== */
+/* SA・PAの案内は走行画面で確認。描画処理用DOMは残す。 */
+.app #restBox{display:none!important}
+body:not(.nav) .app .target-option{display:none}
+.app .options-advanced{min-width:0;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--panel)}
+.app .options-advanced>summary{cursor:pointer;font-size:15px;font-weight:700;padding:4px 0;list-style-position:inside}
+.app .options-advanced[open]>summary{margin-bottom:8px}
+.app .options-advanced>.settings{border:0;padding:0;background:none}
+.app .options-advanced>.demo,.app .options-advanced>.info{margin-top:8px}
+.app .options-inner{display:flex;flex-direction:column;gap:8px}
+.app .settings>.options-advanced{background:none;padding:6px 8px}
+.app .settings>.options-advanced>summary{font-size:13px;color:var(--muted)}
 </style>
 
 <div class="mapbox"><div id="map"><div id="mapNote" hidden></div><div id="rot"><div id="gmap"></div><div id="lmap" hidden></div></div></div></div>
@@ -708,10 +721,12 @@ body.night .nav-eco .spd{background:linear-gradient(180deg,#222C36,#171E25)!impo
     <h2>音声</h2>
     <label>音声案内<input type="checkbox" id="setVoice"></label>
 
+    <details class="options-advanced"><summary>音声の詳細設定</summary><div class="options-inner">
     <button id="voiceTest">音声のテスト</button>
     <small id="voiceDiag" class="vdiag"></small>
     <label>好きな声で案内（声のパック）<input type="checkbox" id="setVoicePack"></label>
     <div class="vp-row"><span id="vpInfo">声のパック：なし</span><label class="vp-btn">読み込む<input type="file" id="vpFile" accept=".zip,application/zip" hidden></label><button type="button" class="vp-btn" id="vpDel" hidden>消す</button></div>
+    </div></details>
   </section>
   <section class="settings">
     <h2>表示</h2>
@@ -723,9 +738,9 @@ body.night .nav-eco .spd{background:linear-gradient(180deg,#222C36,#171E25)!impo
     <label>夜は暗い表示（日の入り〜日の出）<input type="checkbox" id="setNight" checked></label>
   </section>
   <section class="settings">
-    <h2>走り方・休憩</h2>
+    <h2>休憩・到着時刻</h2>
 
-    <label>目標到着<input type="time" id="target" style="width:7em"></label>
+    <label class="target-option">目標到着<input type="time" id="target" style="width:7em"></label>
 
     <label>確保する休憩（合計・分）<input type="number" id="setRestMin" min="0" max="240" step="5" inputmode="numeric" style="width:5.5em"></label>
   </section>
@@ -737,8 +752,8 @@ body.night .nav-eco .spd{background:linear-gradient(180deg,#222C36,#171E25)!impo
     </div>
     <table id="saTable" aria-label="この先のSA・PA"></table>
   </section>
+  <details class="options-advanced"><summary>地図の詳細設定</summary>
   <section class="settings">
-    <h2>地図</h2>
     <label>現在地の上下位置<input type="range" id="setMeY" min="-200" max="100" step="10"></label>
     <button type="button" id="zoomReset">地図の拡大率を自動に戻す</button>
     <button type="button" id="compassBtn">コンパス（向き）の使用を許可</button>
@@ -746,6 +761,7 @@ body.night .nav-eco .spd{background:linear-gradient(180deg,#222C36,#171E25)!impo
     <button id="fullBtn">全画面</button>
     <div id="a2hs" class="alert" hidden>iPhoneは、Safari下の共有ボタン →「ホーム画面に追加」で追加したアイコンから開くと、URLバーなしの全画面になります。</div>
   </section>
+  </details>
   <section class="settings">
     <h2>地図・経路</h2>
     <div class="alert">地図・施設検索・経路検索はGoogle APIキー不要。外部渋滞情報はTomTom（任意）。</div>
@@ -756,6 +772,7 @@ body.night .nav-eco .spd{background:linear-gradient(180deg,#222C36,#171E25)!impo
     <small>任意設定。ルート前方のタイル座標をTomTomに送信します。自分の無料枠キーを入力してください。実測・未確認区間と区別します。</small>
     <div class="usage" id="usage"></div>
   </section>
+  <details class="options-advanced"><summary>デモ・診断</summary>
   <div class="demo">
     <label for="sim"><span>デモ：ルート上の位置</span><span id="simKm">0 km</span></label>
     <input type="range" id="sim" min="0" max="10" step="0.5" value="0">
@@ -766,8 +783,10 @@ body.night .nav-eco .spd{background:linear-gradient(180deg,#222C36,#171E25)!impo
   <div class="info">
     <span id="gpsState"><span class="dot demo"></span>GPS待ち</span>
     <small id="gpsAge"></small>
-    <small id="buildTag"></small><button type="button" id="updNow" class="upd-now">最新版に更新</button>
+    <small id="buildTag"></small>
   </div>
+  </details>
+  <button type="button" id="updNow" class="upd-now">最新版に更新</button>
   <!-- 案内画面が値を読む部品（詳細画面には出さない） -->
   <div class="legacy" hidden>
     <span class="remain num" id="remain">--</span>
@@ -1378,7 +1397,7 @@ function render(km){
   $("set").textContent=lim==null?"—":lim;
   $("setUnit").textContent=lim==null?"":"制限速度";
   $("remain").textContent=(TOTAL-km).toFixed(TOTAL-km<10?1:0);
-  $("spd").textContent=gpsSpeed!=null?gpsSpeed.toFixed(0):"--";
+  $("spd").textContent=gpsSpeed!=null&&(MODE!=="nav"||timer||performance.now()-A.fixT<=3000&&GPSI.acc<=50)?gpsSpeed.toFixed(0):"--";
   $("diff").textContent="";$("diff").className="";
   // 時間
   $("eta").textContent=hm(eta);
@@ -1860,7 +1879,7 @@ function updSnap(){
 function updOnRoute(){if(!curPos){onRouteF=true;return;}if(onRouteF&&offD>0.15)onRouteF=false;else if(!onRouteF&&offD<0.08)onRouteF=true;}
 /* ---- 滑らかな追従：GPSは1秒に1回程度なので、その間は速度から先読みして毎フレーム動かす ---- */
 /* ---- 版：詳細画面に出す。開いた時・画面を戻した時に新しい版があれば知らせる（GitHub Pagesは最大10分ほど古い版を見せることがある） ---- */
-const BUILD="2026-12-29 13:39";
+const BUILD="2026-12-29 14:04";
 // 新しい版：案内中でなければ自動で読み込み直す（ホーム画面のアプリを開いた時も）。案内中はバーを出してタップで更新
 function hardReload(){try{if(!localStorage.getItem("updFrom"))localStorage.setItem("updFrom",BUILD);}catch(e){}location.replace(location.pathname+"?v="+Date.now()+(LEGACY_MAP?"&map=google":""));}
 async function checkUpdate(auto){
@@ -1921,7 +1940,7 @@ function frame(now){
     A.dispKm=tk+(A.errKm||0)*fade;
   }
   let p;
-  if(curPos&&!snapF&&A.fixPos){
+  if(curPos&&!snapF&&A.fixPos&&!drOn()){
     const tp=hd!=null&&A.spd>5?destPt(A.fixPos,hd,ahead):A.fixPos;
     if(A.errPT!==A.fixT||A.wasSnap){A.errPT=A.fixT;const q=A.lastP||tp;A.errP=distKm(q,tp)<0.3?[q[0]-tp[0],q[1]-tp[1]]:[0,0];}
     p=[tp[0]+A.errP[0]*fade,tp[1]+A.errP[1]*fade];A.wasSnap=false;
@@ -2296,12 +2315,12 @@ function gaugeSet(v,set,lim){
 function syncNav(){
   const T=id=>$(id).textContent;
   if(MODE!=="nav"||!hasRoute())return;
-  const dr=drOn(),navOn=(curPos&&performance.now()-A.fixT<5000&&GPSI.acc<=50)||!!timer||dr;
+  const drState=drMode(),dr=!!drState,fresh=!!timer||!!(curPos&&performance.now()-A.fixT<=3000&&GPSI.acc<=50),navOn=fresh||dr;
   const has=!$("jctBox").hidden&&navOn;
   $("nvAr").innerHTML=arIcon(arrived?"⚑":has?T("jctArrow"):"⚑");
-  $("nvDist").innerHTML=!arrived&&has?`${T("jctKm")}<small>${T("jctUnit")}</small>`:"";
+  $("nvDist").innerHTML=!arrived&&has&&drState!=="hold"?`${dr?"約":""}${T("jctKm")}<small>${T("jctUnit")}</small>`:"";
   {const g=GUIDE.find(j=>j.km>curKm+0.02);$("nvName").textContent=!arrived&&has?(g&&g.tun?`トンネル内 ${g.ord}/${g.tun.g.length}`:T("jctName")):"";}
-  $("nvTxt").textContent=arrived?"目的地に到着しました":!navOn?"GPSの位置を確認中":has?T("jctText"):(curPos&&offD>0.1)?"ルートから外れています":"まもなく目的地";
+  $("nvTxt").textContent=arrived?"目的地に到着しました":!navOn?"GPSの位置を確認中":has?T("jctText"):dr?"GPS再受信を待っています":(curPos&&offD>0.1)?"ルートから外れています":"まもなく目的地";
   $("navTop").classList.toggle("soon",$("jctBox").classList.contains("soon"));
   const hw=onHighway();
   document.body.classList.toggle("ctyroad",!hw);
@@ -2314,7 +2333,7 @@ function syncNav(){
   nightCheck();
   $("nvSetBox").hidden=true;
   const limit=navOn&&Number.isFinite(attrAt(curKm).lim)&&attrAt(curKm).lim>0?attrAt(curKm).lim:null;
-  $("nvSpd").textContent=navOn?T("spd"):"--";gaugeSet(navOn?parseFloat(T("spd")):NaN,null,limit);
+  $("nvSpd").textContent=fresh?T("spd"):"--";gaugeSet(fresh?parseFloat(T("spd")):NaN,null,fresh?limit:null);
   $("nvEta").textContent=T("eta");
   const tg=$("target").value;$("nvSlack").textContent=tg?`目標${tg}・余裕 ${T("slack")}`:"";$("nvSlack").hidden=!tg;
   // 目的地までの進み具合：ここまで走った距離÷（走った距離＋残り）。SA/PAは小さな点、半分に目盛り
@@ -2323,9 +2342,9 @@ function syncNav(){
     const h=`<i style="width:${pc(f)}"></i><b class="h"></b>`+SAKM.filter(x=>x.km>0&&x.km<TOTAL).map(x=>`<b class="s" style="left:${pc((TRIPBASE+x.km)/all)}"></b>`).join("")+`<b class="c" style="left:${pc(f)}"></b>`;
     if(h!==progHtml){progHtml=h;$("nvProg").innerHTML=h;}
     $("nvProgP").textContent=Math.floor(f*100)+"%";
-    if(f>=0.5&&!progSaid&&all>20&&!arrived){progSaid=true;if(SET.voice&&f<0.6)speak("目的地まで半分を過ぎました");}}
+    if(fresh&&f>=0.5&&!progSaid&&all>20&&!arrived){progSaid=true;if(SET.voice&&f<0.6)speak("目的地まで半分を過ぎました");}}
   ensureWX();if(Math.floor(Date.now()/300e3)!==wxTick){wxTick=Math.floor(Date.now()/300e3);drawWx();}
-  {const w=wxAt(TOTAL,etaAt(TOTAL));$("nvRemain").innerHTML="残り "+T("remain")+" km"+(w?" ・ 着 "+wxTxt(w):"");}
+  {const w=wxAt(TOTAL,etaAt(TOTAL));$("nvRemain").innerHTML=(drState==="hold"?"位置未確認・残り距離 参考 ":dr?"残り 約 ":"残り ")+T("remain")+" km"+(w?" ・ 着 "+wxTxt(w):"");}
   $("navBottom").style.setProperty("--sc",getComputedStyle($("slackBox")).getPropertyValue("--sc").trim()||"#188038");
   // 重ねて出す一言：ルート外れ＞渋滞＞坂・遅れなど
   const off=!$("offroute").hidden,tr=!$("trafficBox").hidden,ad=!$("advice").hidden;
@@ -2340,16 +2359,16 @@ function syncNav(){
   // 曲がる所・IC・JCTが近い時は拡大ポップアップ、高速走行中は次のSA・PA
   const city=isCity(),nj=GUIDE.find(j=>j.km>curKm+0.02),d=nj?nj.km-curKm:null;
   // GPS信頼性は上の案内と共通
-  const sp=navOn?saPanelFor():null;
+  const sp=fresh?saPanelFor():null;
   $("saPanel").hidden=!sp;if(sp)updateSaPanel(sp);document.body.classList.toggle("spon",!!sp);
   $("saTop").hidden=!(sp&&SP_IN);document.body.classList.toggle("insa",!!(sp&&SP_IN));saClock(!!(sp&&SP_IN));$("spRe").hidden=!(sp&&off&&curPos&&!rerouting);
   const showInset=!sp&&navOn&&nj&&!off&&onRouteF&&d>0&&d<(city?0.3:1.0)&&insetClosed!==nj.km;
   $("inset").hidden=!showInset;
   insetFor=showInset?nj.km:null;
   if(showInset)updateInset(nj,d);
-  $("nvDr").hidden=!!timer||navOn&&!drOn();$("nvDr").textContent=drOn()?"推定":"GPS待ち";
+  $("nvDr").hidden=!!timer||fresh;$("nvDr").textContent=drState==="estimate"?"GPSなし・推定位置":drState==="hold"?"GPSなし・位置未確認":"GPS待ち";
   {const t=hw?shortRoad(attrAt(curKm).nm):"";if($("nvRoad").textContent!==t)$("nvRoad").textContent=t||"高速";}$("nvRoad").hidden=!hw;$("nvRoad").classList.toggle("hw",hw);
-  if(navOn&&curPos&&hwOn!=null&&hwSaid!==hwOn&&!timer){if(hwSaid!=null&&SET.voice)speak(hwOn?"高速道路に入りました":"一般道に入りました");hwSaid=hwOn;}
+  if(fresh&&curPos&&hwOn!=null&&hwSaid!==hwOn&&!timer){if(hwSaid!=null&&SET.voice)speak(hwOn?"高速道路に入りました":"一般道に入りました");hwSaid=hwOn;}
   const next=SAKM.filter(x=>x.km>curKm+0.3).slice(0,3);
   if(STOP&&!next.some(x=>x.name===STOP.name)){const st=SAKM.find(x=>x.name===STOP.name&&x.km>curKm);if(st)next.push(st);}
   const tun=TUN.find(t=>t.b>curKm&&curKm>=t.a-(hw?2:0.6)&&t.g.some(g=>g.km>curKm+0.02));
@@ -2361,7 +2380,7 @@ function syncNav(){
     if(h!==tunHtml){tunHtml=h;$("tunCard").innerHTML=h;}
   }
   // 入口の1km手前（高速）・300m手前（一般道）で、中の分岐をまとめて読む
-  if(tun&&navOn&&!off&&onRouteF&&MODE==="nav"){const key="tun@"+tun.a.toFixed(2);
+  if(tun&&fresh&&!off&&onRouteF&&MODE==="nav"){const key="tun@"+tun.a.toFixed(2);
     if(!spoken.has(key)&&tun.a-curKm<=(hw?1:0.3)&&tun.a>curKm){spoken.add(key);
       speak(`この先のトンネル内で、分岐が${tun.g.length}か所あります。`+tun.g.map(g=>`${g.ord}つ目、${g.text}`).join("。"));}}
   // 看板：高速の出口・分岐の2.2km手前から（トンネル内の分岐のまとめが出ている時は出さない）。奥の看板は小さく薄く
@@ -2380,7 +2399,7 @@ function syncNav(){
   if(jm){const inJ=jm.a<=curKm,len=jm.b-Math.max(jm.a,curKm),pm=jm.passMin*len/(jm.b-jm.a);
     $("jamCard").className="jamc"+(jm.speed==="TRAFFIC_JAM"?"":" slow");
     $("jamCard").innerHTML=`<b>${jm.speed==="TRAFFIC_JAM"?"渋滞":"混雑"}</b><span>${inJ?"ここから":fmtKm(jm.a-curKm)+"先"} ${fmtKm(len)}</span><span class="k">約${Math.max(1,Math.round(pm))}分</span>`;
-    const key="jam@"+jm.a.toFixed(1);if(!inJ&&jm.a-curKm<=2&&!spoken.has(key)){spoken.add(key);
+    const key="jam@"+jm.a.toFixed(1);if(fresh&&!inJ&&jm.a-curKm<=2&&!spoken.has(key)){spoken.add(key);
       speak(`${fmtSay(jm.a-curKm)}から${jm.speed==="TRAFFIC_JAM"?"渋滞":"混雑"}、${fmtKm(len).replace("km","キロ").replace("m","メートル")}、通過に約${Math.max(1,Math.round(pm))}分`);}}
   // 迂回案：このまま（到着・渋滞の遅れ）と迂回（到着・早い/遅い・料金の差）を並べる。3分たったら消す
   if(DETOUR&&Date.now()-DETOUR.t>180000){DETOUR=null;detHtml="";}
@@ -2395,7 +2414,11 @@ function syncNav(){
       return `<button type="button" class="${on?"on":""}" data-n="${esc(x.name)}"><b class="kd">${saKind(x.name)}</b><span class="n"><span class="nm">${esc(saShort(x.name))}</span>${saIcons(x)}</span>${on?'<span class="yr">寄る</span>':""}${(w=>w?`<span class="w">${wxTxt(w)}</span>`:"")(wxAt(x.km,etaAt(x.km)))}<span class="k">${d<1?d.toFixed(1):d.toFixed(0)}<small>km</small></span></button>`;}).join("");
     if(h!==sapaHtml){sapaHtml=h;$("sapaCard").innerHTML=h;} // 毎回作り直すとタッチが外れるので、変わった時だけ
   }
-  if(navOn&&!off&&onRouteF&&!arrived){remindTick(curKm);voiceGuide(nj,d,city);} // 位置が不確実・ルート外では案内を進めない
+  if(fresh&&!off&&onRouteF&&!arrived){remindTick(curKm);voiceGuide(nj,d,city);}
+  else if(drState==="estimate"&&!off&&onRouteF&&!arrived&&nj&&d>0.3&&d<=2&&!city){
+    // 推定中は「まもなく」「今曲がる」のような精密な指示・通過扱いはしない。
+    const key="estimated@"+nj.km.toFixed(2);if(!spoken.has(key)){spoken.add(key);speak("GPS受信待ちのため位置は推定です。この先、"+phraseOf(nj)+"。実際の標識に従ってください");}
+  } // 位置が不確実・ルート外では案内を進めない
 
 }
 // SA・PAの看板：種類（SA/PA）と、上り・下りやSA/PAを除いた名前
@@ -3283,6 +3306,7 @@ async function takeDetour(){
 }
 // ルートを入れ替える（新しい目的地・再検索の両方）。SA・PAは再検索では前のものを使い回す
 function setRoute(t,keepSA){
+  DR.fix=null;
   if(MODE==="nav"&&hasRoute())TRIPBASE+=Math.max(0,curKm); // 案内中の引き直し：ここまで走った分を足しておき、旅全体の進み具合を出す
   if(typeof LASTCHK!=="undefined")LASTCHK=null; // 迂回の比べた結果は前のルートのものなので捨てる
   ROUTE=t.route;MANS=t.mans;RT={time:t.time,len:t.len,toll:t.toll};TOLLS=[];CLOSE=[];CAMS=[];LANEW=[];if(!keepSA)SAS=[];
@@ -4031,15 +4055,14 @@ let gpsWatch=null,lastFix=null,lastFixT=0,firstFix=true;
 let gpsRestartT=0,gpsRestarts=0,gpsHealth=null;
 function restartGps(why){
   const t=Date.now();if(t-gpsRestartT<10000)return;gpsRestartT=t;gpsRestarts++;
-  try{if(gpsWatch!=null)navigator.geolocation.clearWatch(gpsWatch);}catch(e){}
-  gpsWatch=null;startGps();
+  if(why==="resume"||!drOn()||gpsWatch==null){try{if(gpsWatch!=null)navigator.geolocation.clearWatch(gpsWatch);}catch(e){}gpsWatch=null;startGps();}
   try{navigator.geolocation.getCurrentPosition(onFix,()=>{},{enableHighAccuracy:true,maximumAge:0,timeout:10000});}catch(e){}
 }
 setInterval(()=>{
   if(document.hidden)return;
   const age=lastFixT?(Date.now()-lastFixT)/1000:null;
   if(MODE==="nav"&&gpsWatch!=null&&(age==null||age>5||performance.now()-A.fixT>5000))restartGps("stale");
-  if(MODE==="nav"){const health=!!timer||!!(curPos&&performance.now()-A.fixT<5000&&GPSI.acc<=50)||drOn();if(gpsHealth!==health){gpsHealth=health;syncNav();}}
+  if(MODE==="nav"){const health=timer?"demo":curPos&&performance.now()-A.fixT<=3000&&GPSI.acc<=50?"gps":drMode()||"waiting";if(gpsHealth!==health){gpsHealth=health;syncNav();}}
   const el=$("gpsAge");if(el)el.textContent=age==null?"GPS：まだ受信していません":`最後のGPS ${age<1?"1秒以内":Math.round(age)+"秒前"}・掛け直し ${gpsRestarts}回`;
 },1000);
 function startGps(){
@@ -4049,32 +4072,44 @@ function startGps(){
 }
 function onGpsErr(e){
   if(e&&(e.code===2||e.code===3)&&MODE==="nav"){setTimeout(()=>restartGps("err"),1000);} // 位置が取れない・時間切れ：掛け直す
-  if(e&&e.code===1){gpsWatch!=null&&navigator.geolocation.clearWatch(gpsWatch);gpsWatch=null;setStatus("bad","位置情報が許可されていません");
+  if(e&&e.code===1){DR.denied=true;DR.fix=null;gpsWatch!=null&&navigator.geolocation.clearWatch(gpsWatch);gpsWatch=null;setStatus("bad","位置情報が許可されていません");
     const off=$("offroute");off.hidden=false;off.textContent="位置情報が許可されていません。iPhoneの「設定 → プライバシー → 位置情報サービス → Safari」で許可してください。";}
 }
-/* ---- GPSが途切れた時（トンネル等）：ルートの上を最後の速さで進めた「推定位置」で案内を続ける（最大10分）。
-   GPSが戻ったら本当の位置に合わせる ---- */
-const DR={goodT:0,ext:0,t:0,stopped:false};
-// 推定で進めるのは、GPSが毎秒ちゃんと来ていたのに途切れた時で、トンネル（の手前300m〜）にいる時か、直前のGPSが弱かった時だけ。
-// 画面を戻した直後・開き直した直後（最後のGPSが古い）は推定しない
-function drOn(){
-  const t=performance.now()-A.fixT;
-  if(!(MODE==="nav"&&!!curPos&&!timer&&onRouteF&&(A.spd>=10||MOT.ok)&&t>3000&&t<600000))return false;
-  if(A.resumeT&&A.fixT<A.resumeT)return false; // 画面を戻してから、まだ新しいGPSが来ていない
-  if(!(GPSI.iv!=null&&GPSI.iv<2.5))return false; // そもそもGPSが毎秒来ていなかった
-  const k=A.fixKm,inTun=typeof TUN!=="undefined"&&TUN.some(x=>k>=x.a-0.3&&k<=x.b+0.2);
-  return inTun||GPSI.weak;
+/* ---- GPSが途切れても直前のルート案内を保つ。推定は最後の確かな測位から既知のトンネル出口まで。
+   トンネル情報がない時は、急な高速上の測位喪失に限り最大30秒/500m。以後は最後の推定位置で待つ。 */
+const DR={goodT:0,ext:0,t:0,stopped:false,fix:null,denied:false,cap:0};
+function drRemember(km,speed,t,acc){
+  DR.fix={key:routeKey(),km,t,speed:Math.min(140,Math.max(0,speed||0)),acc,continuous:GPSI.iv!=null&&GPSI.iv<=6};
+  DR.ext=0;DR.t=performance.now();DR.stopped=false;DR.cap=0;DR.denied=false;
 }
-// 最後のGPSから進んだ距離（km）。GPSが途切れている間は、止まっている時は進めず、走っている時は最後の速さで進める
-// （渋滞で一度止まった後は、速さが分からないので25km/hで）
+function drMode(now=performance.now()){
+  const f=DR.fix,sec=(now-A.fixT)/1000;
+  if(!(MODE==="nav"&&hasRoute()&&curPos&&!timer&&onRouteF&&f&&!DR.denied&&f.key===routeKey()&&Math.abs(A.fixKm-f.km)<0.001&&sec>3))return "";
+  if(A.resumeT&&A.fixT<A.resumeT)return "";
+  const tun=TUN.find(x=>f.km>=x.a-0.3&&f.km<=x.b+0.02);
+  const moving=f.speed>=5&&f.acc<=50;
+  // 有効な道路データがあるトンネルは、GPSの更新間隔が遅い機種でも推定を許す。
+  // 既知トンネル外では高速本線かつ連続した良好な測位が直前まであった時だけ短く推定。
+  const fallback=f.continuous&&f.speed>=25&&hxAt(f.km)&&!tun;
+  const portal=tun?Math.min(TOTAL,tun.b):Math.min(TOTAL,f.km+0.5);
+  // GPS未確認の分岐を通過済みにしない。出口・分岐の直前で位置を保持。
+  const fork=GUIDE.find(j=>!j.stop&&j.km>f.km+0.02&&j.km<=portal);
+  const bound=fork?Math.max(f.km,fork.km-0.03):portal;
+  DR.cap=Math.max(0,bound-f.km);
+  if(moving&&(tun||fallback)&&sec<=(tun?1800:30)&&DR.ext<DR.cap-0.0001)return "estimate";
+  return "hold";
+}
+function drOn(){return !!drMode();}
 function drAhead(now){
-  if(A.resumeT&&A.fixT<A.resumeT)return 0; // 画面を戻した直後は、新しいGPSが来るまで先読みしない（古い速さで勝手に進まない）
-  const sec=(now-A.fixT)/1000;
-  if(sec<=2.5||!drOn()){DR.ext=Math.min(sec,1.5)*A.spd/3600;DR.t=now;DR.stopped=false;return DR.ext;}
+  if(A.resumeT&&A.fixT<A.resumeT)return 0;
+  const sec=Math.max(0,(now-A.fixT)/1000),mode=drMode(now);
+  if(mode==="hold"){DR.t=now;DR.ext=Math.min(DR.ext,DR.cap);return DR.ext;}
+  if(mode!=="estimate"){DR.ext=Math.min(sec,1.5)*A.spd/3600;DR.t=now;DR.stopped=false;return DR.ext;}
   const dt=Math.max(0,Math.min(1,(now-DR.t)/1000));DR.t=now;
-  if(MOT.still&&A.spd<20)DR.stopped=true; // 揺れが小さいだけ（速い時）では止まったと見なさない
-  const v=MOT.still&&A.spd<20?0:DR.stopped?Math.min(Math.max(A.spd,10),25):A.spd;
-  DR.ext+=dt*v/3600;return DR.ext;
+  // センサー未許可/静かな車では停車を断定しない。低速で学習済みの静止信号のみ使う。
+  if(MOT.ok&&MOT.still&&MOT.sS.length>=20&&MOT.sM.length>=20&&DR.fix.speed<20)DR.stopped=true;
+  const v=DR.stopped?(MOT.still?0:Math.min(DR.fix.speed,25)):DR.fix.speed;
+  DR.ext=Math.min(DR.cap,DR.ext+dt*v/3600);return DR.ext;
 }
 /* ---- 加速度センサー：揺れの大きさ（2秒間のばらつき）で停車を見分ける。しきい値はGPSで止まっている時・走っている時の揺れから学ぶ ---- */
 const MOT={ok:false,on:false,buf:[],sd:null,still:false,stillT:0,moveT:0,thr:0.05,sS:[],sM:[]};
@@ -4099,7 +4134,7 @@ function learnMotion(spd,acc){
   if(MOT.sS.length>=20&&MOT.sM.length>=20){const med=a=>[...a].sort((x,y)=>x-y)[a.length>>1];
     MOT.thr=Math.max(0.01,Math.min(0.5,Math.sqrt(med(MOT.sS)*med(MOT.sM))));}
 }
-setInterval(()=>{if(drOn())render(Math.min(TOTAL,A.fixKm+drAhead(performance.now())));},1000); // 推定位置で案内の距離・音声を進める
+setInterval(()=>{if(!document.hidden&&drOn())render(Math.min(TOTAL,A.fixKm+drAhead(performance.now())));},1000); // 推定位置で案内の距離・音声を進める
 function onFix(p){
   try{onFix0(p);}catch(e){showErr("GPSの処理",e);}
 }
@@ -4133,15 +4168,16 @@ function onFix0(p){
   // 50m超の測位は道路の取り違えを防ぐためナビ進捗には使わない。
   if(c.accuracy>50){arriveCount=0;return;}
   const pr=projectTrack(c.latitude,c.longitude,t,s,gpsHeading,c.accuracy);
+  if(!pr.matched&&trackCandidate&&drOn()){arriveCount=0;return;} // GPS復帰時の再捕捉は実測3点の確認を待つ
   if(pr.reacquired){hist=[];lastFix=null;arriveCount=0;}
   if(s==null&&lastFix&&pr.matched){const dt=(t-lastFix.t)/1000,delta=pr.km-lastFix.km;const v=delta*3600/dt;
     if(dt>=0.5&&dt<=8&&delta*1000>Math.max(5,c.accuracy*0.7)&&v>=0&&v<=160)s=v;}
   curPos=raw;offD=pr.d;gpsSpeed=s;feedFix(pr.km,curPos,s??0,t);
-  if(pr.matched){lastFix={t,km:pr.km};if(c.accuracy<=35){
+  if(pr.matched){lastFix={t,km:pr.km};drRemember(pr.km,s,t,c.accuracy);if(c.accuracy<=35){
     const alt=Number.isFinite(c.altitude)&&(c.altitudeAccuracy==null||c.altitudeAccuracy<=20)?c.altitude:null;
     hwUpdate(c.latitude,c.longitude,(s??0)>8?(gpsHeading??A.moveHd):null,pr.km);
     if(offD<0.1){recordSpeed(pr.km,s);addSample(pr.km,s,alt);}
-  }}else{lastFix=null;hist=[];hwUpdate(c.latitude,c.longitude,gpsHeading,null);}
+  }}else{DR.fix=null;lastFix=null;hist=[];hwUpdate(c.latitude,c.longitude,gpsHeading,null);}
   try{checkArea(curPos);}catch(e){showErr("市区町村",e);}trackStop(s);
   if(FUEL.needStart){FUEL.needStart=false;FUEL.startKm=pr.km;fuelStore();}
   const off=$("offroute");
