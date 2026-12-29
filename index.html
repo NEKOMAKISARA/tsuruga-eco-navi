@@ -762,16 +762,7 @@ body:not(.nav) .app .target-option{display:none}
     <div id="a2hs" class="alert" hidden>iPhoneは、Safari下の共有ボタン →「ホーム画面に追加」で追加したアイコンから開くと、URLバーなしの全画面になります。</div>
   </section>
   </details>
-  <section class="settings">
-    <h2>地図・経路</h2>
-    <div class="alert">地図・施設検索・経路検索はGoogle APIキー不要。外部渋滞情報はTomTom（任意）。</div>
-    <label>TomTom交通情報キー<input id="ttKey" type="password" autocomplete="off" placeholder="未設定" style="width:9em"></label>
-    <button id="ttSave" type="button">TomTomキーを保存</button>
-    <button id="ttClear" type="button">TomTomキーを削除</button>
-    <div class="usage" id="ttStatus">未設定</div>
-    <small>任意設定。ルート前方のタイル座標をTomTomに送信します。自分の無料枠キーを入力してください。実測・未確認区間と区別します。</small>
-    <div class="usage" id="usage"></div>
-  </section>
+  <div id="ttStatus" hidden></div><div id="usage" hidden></div>
   <details class="options-advanced"><summary>デモ・診断</summary>
   <div class="demo">
     <label for="sim"><span>デモ：ルート上の位置</span><span id="simKm">0 km</span></label>
@@ -1509,17 +1500,17 @@ function makeIndex(features,origin){const kx=111320*Math.cos(origin[0]*Math.PI/1
 function colorFor(v){return v.closed?"TRAFFIC_JAM":v.ratio===null?null:v.ratio<.42?"TRAFFIC_JAM":v.ratio<.72?"SLOW":null}
 global.EcoTomTraffic={decode,tileAt,makeIndex,colorFor};
 })(typeof window==="undefined"?globalThis:window);
-const TT={key:"",route:"",segments:[],last:0,attempt:0,active:false,cache:new Map(),error:"",coverage:0,month:0,day:0};
-try{TT.key=localStorage.getItem("ecoTomTomKey")||"";}catch(e){}
+const TRAFFIC_PROXY="https://kawasaki-navi-traffic.jammyboat8.chatgpt.site/tile/";
+const TT={key:"proxy",route:"",segments:[],last:0,attempt:0,active:false,cache:new Map(),error:"",coverage:0,month:0,day:0};
+// 交通APIキーは中継サーバーのみ。ブラウザには配信しない。
 function ttCounter(){const d=new Date(),month=d.getFullYear()+"-"+(d.getMonth()+1),day=d.toDateString();let x={};try{x=JSON.parse(localStorage.getItem("ecoTomTomCount")||"{}");}catch(e){}return {month,day,m:x.month===month?+x.m||0:0,d:x.day===day?+x.d||0:0};}
 function ttReserve(){let n=ttCounter();if(n.m>=12000||n.d>=600)throw Error("この端末の無料枠保護上限");n.m++;n.d++;try{localStorage.setItem("ecoTomTomCount",JSON.stringify(n));}catch(e){throw Error("端末内の使用量を保存できません");}return n;}
 function ttVisible(){return SET.routeTraffic&&TT.key&&TT.route===routeKey()&&Date.now()-TT.last<720000?TT.segments:[];}
-function ttStatus(){const e=$("ttStatus");if(!e)return;const n=ttCounter();e.textContent=!TT.key?"未設定（走行実測のみ）":TT.active?"TomTom取得中…":TT.error?"TomTom: "+TT.error:TT.last?"TomTom参考 "+new Date(TT.last).toLocaleTimeString("ja-JP",{hour:"2-digit",minute:"2-digit"})+"・照合済 "+TT.coverage.toFixed(1)+"km":"キー設定済（経路検索後に取得）";e.textContent+=" / 当日 "+n.d+"・当月 "+n.m+" タイル（端末内）";}
+function ttStatus(){const e=$("ttStatus"),v=$("pvTrafficStatus");const msg=TT.active?"取得中":TT.error?(TT.coverage>0?"一部取得（照合 "+TT.coverage.toFixed(1)+"km）":"取得できません"):TT.last?"照合 "+TT.coverage.toFixed(1)+"km・"+new Date(TT.last).toLocaleTimeString("ja-JP",{hour:"2-digit",minute:"2-digit"}):"取得待ち";if(e)e.textContent=msg;if(v)v.textContent=msg;}
 function ttReset(){TT.route="";TT.last=0;TT.attempt=0;TT.segments=[];TT.cache.clear();TT.error="";TT.coverage=0;ttStatus();if(hasRoute())drawRouteLine();}
-$("ttSave").addEventListener("click",()=>{const v=$("ttKey").value.trim();if(!v)return;try{localStorage.setItem("ecoTomTomKey",v);TT.key=v;$("ttKey").value="";ttReset();ttTick();}catch(e){$("ttStatus").textContent="キーを保存できません";}});
-$("ttClear").addEventListener("click",()=>{try{localStorage.removeItem("ecoTomTomKey")}catch(e){}TT.key="";$("ttKey").value="";ttReset();});ttStatus();
+ttStatus();
 async function ttTile(tile,apiKey){const id=tile.join("/"),now=Date.now(),old=TT.cache.get(id);if(old&&now-old.t<300000)return old.f;ttReserve();const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),9000);
- try{const url="https://api.tomtom.com/maps/orbis/traffic/flow/vector/tile/"+id+"?apiVersion=2";const r=await fetch(url,{headers:{"TomTom-Api-Key":apiKey},credentials:"omit",referrerPolicy:"no-referrer",signal:ctl.signal});
+ try{const url=TRAFFIC_PROXY+id;const r=await fetch(url,{credentials:"omit",mode:"cors",referrerPolicy:"no-referrer",signal:ctl.signal});
  if(!r.ok)throw Error("HTTP "+r.status);const bytes=await r.arrayBuffer();if(bytes.byteLength>8000000)throw Error("タイルが大きすぎます");const f=EcoTomTraffic.decode(bytes,...tile);if(apiKey===TT.key){TT.cache.set(id,{t:Date.now(),f});while(TT.cache.size>90)TT.cache.delete(TT.cache.keys().next().value);}return f;}finally{clearTimeout(to);}}
 async function ttTick(){
  if(!TT.key||!SET.routeTraffic||!hasRoute()||document.hidden||!(MODE==="nav"||MODE==="preview"))return;
@@ -1879,7 +1870,7 @@ function updSnap(){
 function updOnRoute(){if(!curPos){onRouteF=true;return;}if(onRouteF&&offD>0.15)onRouteF=false;else if(!onRouteF&&offD<0.08)onRouteF=true;}
 /* ---- 滑らかな追従：GPSは1秒に1回程度なので、その間は速度から先読みして毎フレーム動かす ---- */
 /* ---- 版：詳細画面に出す。開いた時・画面を戻した時に新しい版があれば知らせる（GitHub Pagesは最大10分ほど古い版を見せることがある） ---- */
-const BUILD="2026-12-29 14:04";
+const BUILD="2026-12-29 14:10";
 // 新しい版：案内中でなければ自動で読み込み直す（ホーム画面のアプリを開いた時も）。案内中はバーを出してタップで更新
 function hardReload(){try{if(!localStorage.getItem("updFrom"))localStorage.setItem("updFrom",BUILD);}catch(e){}location.replace(location.pathname+"?v="+Date.now()+(LEGACY_MAP?"&map=google":""));}
 async function checkUpdate(auto){
@@ -3438,7 +3429,7 @@ function showPreview(msg){
       return `<button type="button" class="${i===OPT_I?"on":""}" data-i="${i}"><b>${hm(new Date(now.getTime()+om*60e3))}${o.short?'<em class="pv-short">最短距離</em>':""}${o.ic?'<em class="pv-short icx">IC指定</em>':""}</b><span>${fmtDur(om)} ・ ${o.dist.toFixed(0)}km${o.src==="g"?" ・ "+tollTxt(o):""}${jamTxt(o)?" ・ "+jamTxt(o):""}</span><small>${diff}</small></button>`;}).join("")+`</div>`;
   }
   if(gErr)h+=`<small class="pv-note">料金・渋滞：${esc(gErr)}</small>`;
-  if(TT.key){h+=`<small class="pv-note">交通参考: TomTom（照合できた区間のみ。未取得区間は不明）</small>`;ttTick();}
+  if(SET.routeTraffic){h+=`<small class="pv-note">交通情報: TomTom・<span id="pvTrafficStatus">取得待ち</span>（未取得区間は不明）</small>`;ttTick();}
   h+=icHtml();
   if(AVOIDED)h+=`<div class="pv-avoid">✓ 冬期閉鎖の道（${esc(AVOIDED.names.join("・"))}）を避けた経路にしました（${(m=>m>=1?"+"+Math.round(m)+"分":m<=-1?Math.round(m)+"分":"時間はほぼ同じ")(driveMin(0,TOTAL)-AVOIDED.min)}・${(TOTAL-AVOIDED.km>=0?"+":"")+(TOTAL-AVOIDED.km).toFixed(Math.abs(TOTAL-AVOIDED.km)<10?1:0)}km）<button type="button" id="undoAvoid">元の経路に戻す</button></div>`;
   if(CLOSE.length)h+=`<div class="pv-close">⚠ 冬期閉鎖の道を通ります`+CLOSE.map(c=>`<br><b>${esc(c.name)}</b>（${esc(c.txt)}）・${fmtKm(c.a)}先`).join("")+`<br><small>別の経路を選ぶか、道路情報で確認してください</small></div>`;
