@@ -579,6 +579,8 @@ body.ctyroad .nav-top{background:linear-gradient(180deg,#2A5EB6 0%,var(--ctc) 55
 .nav-stack:has(.nav-toast:not([hidden])) .nav-top::before{border-bottom-left-radius:4px;border-bottom-right-radius:4px}
 .nav-top .ar{filter:drop-shadow(0 2px 2px rgba(0,0,0,.3))}
 .nav-top .dist{text-shadow:0 2px 3px rgba(0,0,0,.25)}
+/* 車線：オレンジは推奨、薄い白色は通行可能（現在走行中の車線は判定しない） */
+.nav-top .ln2 span.valid:not(.on),.ln span.valid:not(.on){background:rgba(255,255,255,.14)}
 /* 車線：アスファルトの帯に白い破線、入る車線はオレンジに光る */
 .nav-top .ln2{background:linear-gradient(180deg,#2E343B,#1E2329);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),inset 0 -1px 0 rgba(0,0,0,.4);padding:4px;border-radius:9px}
 .nav-top .ln2 i{border-left:2px dashed rgba(255,255,255,.75)}
@@ -914,7 +916,7 @@ let STOP=null; // 立ち寄り先のSA・PA {name,lat,lon,km}
 let ROUTE=[],MANS=[],ATTR=[],SAS=[],DEST=null,RT={time:0,len:0,toll:false};
 let P=[],RCUM=[0],TOTAL=0,SAKM=[],GUIDE=[],GENK=1,TUN=[],TOLLS=[];
 let LANEW=[]; // まっすぐ行く所で端の車線が曲がる専用になる所 {km,side:"L"|"R"}
-const CITY_TY=[9,10,11,12,13,14,15,16],LANE_TY=[9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24];
+const CITY_TY=[9,10,11,12,13,14,15,16],LANE_TY=[9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,37,38];
 let MODE="browse"; // browse＝目的地を決める／preview＝経路を確認／nav＝案内中
 const hasRoute=()=>ROUTE.length>1&&TOTAL>0;
 
@@ -1838,7 +1840,7 @@ function updSnap(){
 function updOnRoute(){if(!curPos){onRouteF=true;return;}if(onRouteF&&offD>0.15)onRouteF=false;else if(!onRouteF&&offD<0.08)onRouteF=true;}
 /* ---- 滑らかな追従：GPSは1秒に1回程度なので、その間は速度から先読みして毎フレーム動かす ---- */
 /* ---- 版：詳細画面に出す。開いた時・画面を戻した時に新しい版があれば知らせる（GitHub Pagesは最大10分ほど古い版を見せることがある） ---- */
-const BUILD="2026-12-29 14:20";
+const BUILD="2026-12-29 14:29";
 // 新しい版：案内中でなければ自動で読み込み直す（ホーム画面のアプリを開いた時も）。案内中はバーを出してタップで更新
 function hardReload(){try{if(!localStorage.getItem("updFrom"))localStorage.setItem("updFrom",BUILD);}catch(e){}location.replace(location.pathname+"?v="+Date.now()+(LEGACY_MAP?"&map=google":""));}
 async function checkUpdate(auto){
@@ -2286,7 +2288,7 @@ function syncNav(){
   // 車線：上の案内の札の中に（一般道350m・高速2.2km手前から）
   {const g=GUIDE.find(j=>j.km>curKm+0.02),nt=$("navTop");let ln=nt.querySelector(".ln2");
     const ok=!arrived&&has&&g&&g.x&&g.x.lanes&&g.km-curKm<=(hw?2.2:0.35);
-    if(ok){const h=g.x.lanes.map((l,i)=>(i?"<i></i>":"")+`<span class="${l.on?"on":""}">${laneSvg(l.g,l.on)}</span>`).join("");
+    if(ok){const h=g.x.lanes.map((l,i)=>(i?"<i></i>":"")+`<span class="${l.on?"on":l.valid?"valid":""}">${laneSvg(l.g,l.on||l.valid)}</span>`).join("");
       if(!ln){ln=document.createElement("div");ln.className="ln2";nt.appendChild(ln);}if(ln.dataset.h!==h){ln.dataset.h=h;ln.innerHTML=h;}}
     else if(ln)ln.remove();}
   nightCheck();
@@ -2420,7 +2422,7 @@ function laneSvg(g,on){const c=on?"#fff":"rgba(255,255,255,.45)",w=4.5;let p="";
   const ut=one("M13 41V16A7.5 7.5 0 0 1 28 16V25",28,25,180);
   if(g.includes("L"))p+=lt;if(g.includes("sL"))p+=sl;if(g.includes("S")||!g.length)p+=up;if(g.includes("sR"))p+=sr;if(g.includes("R"))p+=rt;if(g.includes("U"))p+=ut;
   return`<svg viewBox="0 0 40 42">${p}</svg>`;}
-function laneRow(ls){return`<div class="ln">${ls.map((l,i)=>`${i?"<i></i>":""}<span class="${l.on?"on":""}">${laneSvg(l.g,l.on)}</span>`).join("")}</div>`;}
+function laneRow(ls){return`<div class="ln">${ls.map((l,i)=>`${i?"<i></i>":""}<span class="${l.on?"on":l.valid?"valid":""}">${laneSvg(l.g,l.on||l.valid)}</span>`).join("")}</div>`;}
 // 道路番号のマーク：国道は逆台形、都道府県道は六角形
 function shieldSvg(n,k,x,y){
   const w=Math.max(30,12+String(n).length*8),h=w/2;
@@ -3093,7 +3095,8 @@ function parseTrip(d){
       if(m.type>=4&&m.type<=6){
         if(!last){mans.push([...s[m.begin_shape_index],(STOP?STOP.name:"経由地")+"（立ち寄り）",m.type,m.begin_shape_index+off,"stop"]);continue;}
         t=m.type===5?"目的地（右側）":m.type===6?"目的地（左側）":"目的地";}
-      mans.push([...s[m.begin_shape_index],t,m.type,m.begin_shape_index+off,null,nm,sig]);
+      const vl=valLaneAssist(m);
+      mans.push([...s[m.begin_shape_index],t,m.type,m.begin_shape_index+off,null,nm,sig,vl?{...vl,valLane:vl}:null]);
     }
   });
   return{route:sh,mans,ms,time:d.trip.summary.time,len:d.trip.summary.length,toll:!!d.trip.summary.has_toll};
@@ -3108,7 +3111,7 @@ async function fetchTrips(from,heading,opt={}){
       // 裏道も使う：生活道路・細い道を嫌わない（Valhallaの標準より少し使いやすく）。未舗装と林道だけは使わない。
       // 道の格の絞り込み（出発地・目的地から離れると幹線しか探さない）を切って、本当に早い道を探す（遠回りの元）
       costing_options:{auto:Object.assign({use_living_streets:0.5,use_tracks:0,service_penalty:15,maneuver_penalty:5,exclude_unpaved:true},
-        filt!=="nohp"?{disable_hierarchy_pruning:true}:{},SET.pref==="notoll"?{use_tolls:0}:{use_highways:1})},directions_options:{language:"ja-JP",units:"km"}};
+        filt!=="nohp"?{disable_hierarchy_pruning:true}:{},SET.pref==="notoll"?{use_tolls:0}:{use_highways:1})},turn_lanes:true,directions_options:{language:"ja-JP",units:"km"}};
     if(opt.alt&&!STOP&&!(opt.vias||[]).length)q.alternates=opt.alt;
     if(AVOID.length&&!opt.noAvoid)q.exclude_locations=AVOID.slice(0,50); // 冬期閉鎖の道を避ける
     const r=await fetch(VAL+"/route?json="+encodeURIComponent(JSON.stringify(q)));
@@ -3591,6 +3594,61 @@ function lanePhrase(ls,side,hw){
   else w=k===1?`左から${a+1}番目の車線`:`左から${a+1}〜${b+1}番目の車線`;
   if(only&&(w==="左車線"&&side==="L"||w==="右車線"&&side==="R"))return turn;
   return only?`${w}の${turn}`:w;}
+// Valhalla route API: lane bitmasks, not current GPS lane. No additional network requests.
+// https://valhalla.github.io/valhalla/api/route/api-reference/
+const VAL_LANE_G=[[2,"S"],[4,"L"],[8,"L"],[16,"sL"],[32,"sR"],[64,"R"],[128,"R"],[256,"U"],[512,"sL"],[1024,"sR"]];
+function laneSideFor(ty){
+  if([9,10,11,18,20,23,37].includes(ty))return"R";
+  if([14,15,16,19,21,24,38].includes(ty))return"L";
+  if([12,13].includes(ty))return"U";
+  if([17,22].includes(ty))return"S";
+  return null;
+}
+function valLaneAssist(m){
+  const side=laneSideFor(m.type),a=m.lanes;
+  if(!side||!Array.isArray(a)||a.length<2||a.length>12)return null;
+  const maskOk=n=>Number.isInteger(n)&&n>=0&&n<=2047;
+  const allowed={L:4|8|16|512,R:32|64|128|1024,S:2,U:256}[side];
+  for(const l of a){
+    if(!l||!maskOk(l.directions)||l.directions<2||(l.directions&1))return null;
+    for(const k of ["active","valid"]){const n=l[k]??0;if(!maskOk(n)||(n&~l.directions)||(n&~allowed))return null;}
+  }
+  const active=a.some(l=>!!l.active);
+  if(!active&&!a.some(l=>!!l.valid))return null;
+  const lanes=a.map(l=>({g:[...new Set(VAL_LANE_G.filter(([n])=>l.directions&n).map(([,g])=>g))],on:!!l.active,valid:!!(l.active||l.valid)}));
+  return {lanes,lp:active?lanePhrase(lanes,side==="U"?"U":side,!CITY_TY.includes(m.type)):"",laneSource:"valhalla"};
+}
+// Match explicit incoming OSM lane tags only if two close, aligned points identify a unique way.
+function osmLaneAssist(ways,kJ,hIn,side,slight,ty){
+  if(!side||kJ<0.032)return null;
+  const a=posAt(kJ-0.012),b=posAt(kJ-0.03),hits=[];
+  for(const w of ways){
+    if(!w.tags)continue;
+    const ha=wayAt(w,a,hIn),hb=wayAt(w,b,hIn);
+    if(!ha||!hb||ha.fwd!==hb.fwd||ha.d>5||hb.d>5)continue;
+    if(isOneway(w.tags)&&ha.fwd===(w.tags.oneway==="-1"))continue;
+    hits.push({w,h:ha,d:ha.d+hb.d});
+  }
+  hits.sort((a,b)=>a.d-b.d);
+  if(!hits.length||hits.length>1&&hits[1].d-hits[0].d<6)return null;
+  const {w,h}=hits[0],tl=turnLanes(w.tags,h.fwd);
+  const tags=/^(through|left|sharp_left|slight_left|right|sharp_right|slight_right|reverse|merge_to_left|merge_to_right)$/;
+  if(!tl||tl.length<2||tl.length>12||tl.some(ind=>!ind.length||ind.some(v=>!tags.test(v))))return null;
+  const n=isOneway(w.tags)?w.tags.lanes:w.tags[h.fwd?"lanes:forward":"lanes:backward"];
+  if(n!=null&&(!/^\d+$/.test(String(n))||+n!==tl.length))return null;
+  const on=tl.map(ind=>side==="U"?ind.includes("reverse"):laneOk(ind,side,slight));
+  const lanes=tl.map((ind,i)=>({g:glyph(ind),on:on[i],valid:on[i]}));
+  return{lanes,lp:lanePhrase(lanes,side,!CITY_TY.includes(ty)),laneSource:"osm"};
+}
+function mergeLaneAssist(v,o){
+  if(!v)return o&&o.lanes.some(l=>l.on)?o:null;
+  if(!o)return v;
+  // Only compare high-confidence OSM matches. Conflicts are withheld rather than overwritten.
+  if(v.lanes.length!==o.lanes.length||v.lanes.some((l,i)=>{
+    const k=o.lanes[i];return l.g.length!==k.g.length||l.g.some(g=>!k.g.includes(g))||((l.on||l.valid)&&!k.on);
+  }))return {laneConflict:true};
+  return v;
+}
 // 道の番号・名前・方面
 function roadLab(t,awayFwd){
   if(!t)return null;const o={t:[]};
@@ -3604,14 +3662,9 @@ function roadLab(t,awayFwd){
 async function loadLanes(){
   const key=routeKey();if(!key)return;
   const need=MANS.map((m,i)=>({m,km:m[4]!=null&&RCUM[m[4]]!=null?RCUM[m[4]]:null})).filter(x=>x.km!=null&&x.m[5]!=="stop"&&LANE_TY.includes(x.m[3])).slice(0,120);
-  // 一般道の部分のルートの線（まっすぐ行く所の車線を調べる）。長い時は手前の2500点まで
-  const polys=[];let cur=[],cnt=0;
-  for(let i=0;i<ROUTE.length&&cnt<2500;i++){const city=!hwAt(RCUM[i]);if(city){cur.push(ROUTE[i]);cnt++;if(cur.length>=400){polys.push(cur);cur=[ROUTE[i]];}}else if(cur.length){if(cur.length>1)polys.push(cur);cur=[];}}
-  if(cur.length>1)polys.push(cur);
-  if(!need.length&&!polys.length)return;
+  if(!need.length)return;
   const pt=q=>q[0].toFixed(5)+","+q[1].toFixed(5);
-  const q=`[out:json][timeout:60];(`+need.map(x=>`way(around:30,${pt(x.m)})["highway"~"${ROADS}"];node(around:35,${pt(x.m)})["highway"="traffic_signals"]["name"];`).join("")+
-    polys.map(pl=>`way(around:8,${pl.map(pt).join(",")})["highway"~"${ROADS}"][~"^(turn:)?lanes(:forward|:backward)?$"~"."];`).join("")+`);out tags geom;`;
+  const q=`[out:json][timeout:60];(`+need.map(x=>`way(around:40,${pt(x.m)})["highway"~"${ROADS}"];node(around:35,${pt(x.m)})["highway"="traffic_signals"]["name"];`).join("")+`);out tags geom;`;
   for(const u of OVERPASS){
     try{
       const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),70000);
@@ -3631,14 +3684,13 @@ function applyLanes(need,els){
     const side=[12,13].includes(ty)?"U":R_TY.includes(ty)?"R":L_TY.includes(ty)?"L":Math.abs(dl)>30?(dl>0?"R":"L"):"S";
     const slight=SL_TY.includes(ty)||(side!=="S"&&Math.abs(dl)<55);
     const o={dl:Math.round(dl)};
-    // 手前の道の車線
-    const A=posAt(Math.max(0,kJ-0.02));let ap=null;
-    for(const w of ways){const h=wayAt(w,A,hIn);if(h&&(!ap||h.d<ap.h.d))ap={w,h};}
-    if(ap){const tl=turnLanes(ap.w.tags,ap.h.fwd);
-      if(tl&&tl.length>=2){let on=tl.map(ind=>laneOk(ind,side,slight));
-        if(!on.some(Boolean)&&slight)on=tl.map(ind=>laneOk(ind,side,false));
-        if(!on.some(Boolean)&&side==="S")on=tl.map(ind=>ind.some(s=>/slight/.test(s)));
-        if(on.some(Boolean)){o.lanes=tl.map((ind,i)=>({g:glyph(ind),on:on[i]}));o.lp=lanePhrase(o.lanes,side==="U"?"R":side,!CITY_TY.includes(ty));}}}
+    const val=x.m[8]?.valLane||null;
+    const explicitSide=laneSideFor(ty);
+    const osm=explicitSide==="S"&&Math.abs(dl)>30?null:osmLaneAssist(ways,kJ,hIn,explicitSide,slight,ty);
+    const lanes=mergeLaneAssist(val,osm);
+    if(lanes)Object.assign(o,lanes);
+    if(val)o.valLane=val;
+    o.osmChecked=true;
     // 一般道：交差点の形・名前
     if(CITY_TY.includes(ty)){
       let jn=null,jd=12;for(const w of ways)for(const g of w.geometry){const d=distKm(J,[g.lat,g.lon])*1000;if(d<jd){jd=d;jn=[g.lat,g.lon];}}
@@ -3658,27 +3710,10 @@ function applyLanes(need,els){
       let sn=null,sd=40;for(const n of sigs){const d=distKm(J,[n.lat,n.lon])*1000;if(d<sd){sd=d;sn=n;}}
       if(sn)o.nm=sn.tags.name.replace(/交差点$/,"");
     }
-    if(o.lanes||o.br||o.nm)x.m[8]=o;
+    if(o.osmChecked)x.m[8]=o;
   }
-  // まっすぐ行く所で、端の車線が曲がる専用に変わる所
+  // 車線減少の推測はしない。交差点・分岐の明示的な車線情報だけを案内する。
   LANEW=[];
-  const turns=GUIDE.filter(j=>CITY_TY.includes(j.ty));
-  const segs=[];
-  for(const w of ways){const g=w.geometry;let ks=[];
-    for(const v of g){const pr=project(v.lat,v.lon);if(pr.d<0.012)ks.push(pr.km);}
-    if(ks.length<2)continue;
-    const fwd=ks[ks.length-1]>ks[0],a=Math.min(...ks),b=Math.max(...ks);if(b-a<0.02)continue;
-    if(hwAt((a+b)/2))continue;
-    segs.push({w,fwd,a,b,n:laneCount(w.tags,fwd),tl:turnLanes(w.tags,fwd)});}
-  segs.sort((p,q)=>p.a-q.a);
-  for(const sg of segs){if(!sg.tl||sg.tl.length<2)continue;
-    if(turns.some(j=>Math.abs(j.km-sg.b)<0.05))continue; // 曲がる所は案内で言う
-    const pv=segs.filter(o=>o!==sg&&Math.abs(o.b-sg.a)<0.015).sort((p,q)=>q.b-p.b)[0];if(!pv||!pv.n)continue;
-    if(pv.n<sg.tl.length)continue; // 車線が増えた（右折・左折の車線が足された）なら、はまらない
-    for(const sd of["L","R"]){const e=sd==="L"?sg.tl[0]:sg.tl[sg.tl.length-1];
-      if(!e.every(s=>s.includes(sd==="L"?"left":"right")))continue;
-      const pe=pv.tl?(sd==="L"?pv.tl[0]:pv.tl[pv.tl.length-1]):null;if(pe&&pe.every(s=>s.includes(sd==="L"?"left":"right")))continue;
-      LANEW.push({km:+sg.b.toFixed(3),side:sd});}}
 }
 /* ---- 冬期閉鎖の道：OpenStreetMapで「◯月〜◯月は通行止め」の印が付いた道がルートに入っていないか調べる ----
    motor_vehicle:conditional=no @ (Dec 1-Apr 25) などと、seasonal=summer（夏だけ通れる）を見る。データのある所だけ */
@@ -3880,7 +3915,7 @@ function restoreRoute(){
   try{const v=JSON.parse(localStorage.getItem("navRoute")||"null");if(!v||!v.dest||Date.now()-v.t>12*3600e3)return;
     if(!LEGACY_MAP&&v.ginfo){DEST=v.dest;MODE="preview";setTimeout(()=>planRoute(),0);return;}
     DEST=v.dest;STOP=v.stop||null;TRIPBASE=v.tripBase||0;GINFO=v.ginfo||null;JAMRAW=v.jamraw||[];
-    if(v.route&&v.route.length>1){ROUTE=v.route;MANS=v.mans||[];ATTR=v.attr||[];TOLLS=v.tolls||[];CLOSE=v.close||[];CAMS=v.cams||[];LANEW=v.lanew||[];SAS=v.sas||[];RT=v.rt||RT;buildGeom();buildIndex();scheduleElev();}
+    if(v.route&&v.route.length>1){ROUTE=v.route;MANS=v.mans||[];for(const m of MANS){const x=m[8];if(x&&!x.laneSource&&!x.osmChecked){delete x.lanes;delete x.lp;}}ATTR=v.attr||[];TOLLS=v.tolls||[];CLOSE=v.close||[];CAMS=v.cams||[];LANEW=[];SAS=v.sas||[];RT=v.rt||RT;buildGeom();buildIndex();scheduleElev();}
     MODE=v.mode==="nav"&&hasRoute()?"nav":"preview";
   }catch(e){}
 }
@@ -4191,7 +4226,7 @@ restoreRoute();
 applyMapMode();syncMap();startGps();
 if(MODE==="preview"&&DEST){showPreview();setTimeout(()=>slideTo([DEST.lat,DEST.lon],16),500);}
 if(MODE==="nav")render(0);
-if(hasRoute()&&ATTR.some(s=>s.lim)){if(!MANS.some(m=>m[8]))loadLanes();loadSA();}
+if(hasRoute()&&ATTR.some(s=>s.lim)){if(!MANS.some(m=>m[8]?.osmChecked))loadLanes();loadSA();}
 if(hasRoute()&&!ATTR.some(s=>s.lim))loadAttr().then(()=>{loadJct().then(loadDest);loadLanes();loadClosures();loadCams();loadSA();});
 
 $("buildTag").textContent="版 "+BUILD;nightCheck(true);setInterval(()=>nightCheck(true),60e3);$("updBar").addEventListener("click",e=>{const b=e.currentTarget;if(b.dataset.done){b.hidden=true;delete b.dataset.done;}else hardReload();});
