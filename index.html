@@ -962,6 +962,71 @@ body.theme-bttf.flux-jumped .tc-row.departed{border-color:#ffcc37;box-shadow:ins
 body.theme-bttf .flux-demo-complete{animation:fluxTestJump .65s ease-out both}
 @keyframes fluxTestJump{0%{transform:scale(.98);box-shadow:0 0 2px #ffcc37}50%{transform:scale(1);box-shadow:0 0 18px #ffcc3780}100%{transform:scale(1);box-shadow:none}}
 @media(prefers-reduced-motion:reduce){body.theme-bttf .flux-demo-complete{animation:none!important}}
+
+/* Keep the BTTF time circuits visible during SA/PA guidance and intersection zooms.
+   Portrait reserves instrument height; landscape separates guidance and instruments. */
+#retroAlarm{display:none}
+body.theme-bttf.nav{
+ --tc-speed-h:83px;--tc-alarm-h:84px;
+ --tc-gutter-l:max(8px,env(safe-area-inset-left));
+ --tc-gutter-r:max(8px,env(safe-area-inset-right));
+ --tc-gutter-t:max(8px,env(safe-area-inset-top));
+ --tc-gutter-b:max(8px,env(safe-area-inset-bottom));
+ --tc-side-w:min(360px,calc((100vw - var(--tc-gutter-l) - var(--tc-gutter-r) - 12px)/2));
+ --tc-above-h:max(var(--tc-speed-h),var(--tc-alarm-h));
+}
+body.theme-bttf.nav #navBottom{transform:none!important;transition:none;z-index:6}
+body.theme-bttf.nav #retroAlarm{
+ position:absolute;display:block;right:10px;bottom:calc(100% + 5px);
+ width:clamp(67px,21vw,90px);height:auto;aspect-ratio:100/112;
+ pointer-events:none;filter:drop-shadow(0 3px 4px #000a);overflow:visible;
+}
+body.theme-bttf.nav #navStack{
+ max-height:max(88px,calc(100dvh - var(--tc-gutter-t) - var(--tc-gutter-b) - var(--tc-bottom-h) - var(--tc-above-h) - 18px));
+ overflow-x:hidden;overflow-y:auto;overscroll-behavior-y:contain;scrollbar-width:thin;
+ -webkit-overflow-scrolling:touch;box-sizing:border-box;
+}
+body.theme-bttf.nav #navStack>*{flex-shrink:0;max-width:100%;box-sizing:border-box}
+body.theme-bttf.nav #navTop,body.theme-bttf.nav #saTop{position:sticky;top:0;z-index:2}
+body.theme-bttf.nav #navEco{left:auto;right:calc(var(--tc-gutter-r) + clamp(78px,23vw,101px));bottom:calc(var(--tc-gutter-b) + var(--tc-bottom-h) + 7px);z-index:6}
+body.theme-bttf.nav #navStack #saPanel .sp-map{height:clamp(92px,calc(100dvh - var(--tc-bottom-h) - var(--tc-above-h) - 190px),190px);min-height:0}
+body.theme-bttf.nav #navStack #inset .inset-map{height:clamp(86px,calc(100dvh - var(--tc-bottom-h) - var(--tc-above-h) - 160px),150px)}
+@media(orientation:landscape){
+ html body.theme-bttf.nav #navBottom{left:auto;right:var(--tc-gutter-r);width:var(--tc-side-w);box-sizing:border-box}
+ body.theme-bttf.nav #navStack{right:auto;left:var(--tc-gutter-l);width:var(--tc-side-w);max-height:calc(100dvh - var(--tc-gutter-t) - var(--tc-gutter-b))}
+ body.theme-bttf.nav #retroAlarm{width:clamp(62px,10vw,86px)}
+ body.theme-bttf.nav #navEco{right:calc(var(--tc-gutter-r) + clamp(73px,12vw,97px))}
+ body.theme-bttf.nav #navStack #saPanel .sp-map{height:clamp(100px,calc(100dvh - 166px),220px);min-height:0;flex:1}
+ body.theme-bttf.nav #navStack #inset .inset-map{height:clamp(90px,calc(100dvh - 146px),190px)}
+ body.theme-bttf.nav.insa #saClock{right:calc(var(--tc-gutter-r) + clamp(85px,13vw,108px))}
+ /* Short landscape viewports: compact gauges and clock, never move the circuits offscreen. */
+}
+@media(orientation:landscape) and (max-height:380px){
+ body.theme-bttf.nav #retroAlarm{width:clamp(54px,8vw,72px)}
+ body.theme-bttf.nav #navEco{right:calc(var(--tc-gutter-r) + clamp(63px,10vw,83px))}
+ body.theme-bttf.nav .tc-cell b,body.theme-bttf.nav .tc-cell.m b{font-size:clamp(16px,2.6vw,22px)}
+ body.theme-bttf.nav .tc-row{padding-block:3px 2px;gap:2px}
+ body.theme-bttf.nav .nav-eco .spd .retro-mph b{font-size:32px}
+}
+
+/* The small flux capacitor sits in the unused strip above the time circuits. */
+#retroFluxBox{display:none}
+body.theme-bttf.nav #retroFluxBox{
+ position:absolute;left:7px;bottom:calc(100% + 5px);display:block;
+ width:clamp(0px,calc(100% - var(--tc-speed-w,162px) - var(--tc-alarm-w,88px) - 35px),68px);
+ height:auto;aspect-ratio:84/102;pointer-events:none;overflow:visible;
+ filter:drop-shadow(0 3px 4px #0008)
+}
+body.theme-bttf.nav #retroFluxBox .rf-glow{transition:opacity .4s ease}
+body.theme-bttf.nav.flux-armed #retroFluxBox .rf-glow{opacity:.7}
+body.theme-bttf.nav.flux-jumped #retroFluxBox .rf-glow{opacity:.95}
+body.theme-bttf.nav.flux-jumped #retroFluxBox .rf-light{stroke:#fff6dd}
+@media(prefers-reduced-motion:reduce){body.theme-bttf.nav #retroFluxBox .rf-glow{transition:none}}
+
+#retroFluxBox .rf-flow path{stroke-dasharray:3 15;stroke-dashoffset:18;opacity:.72;animation:rfFlow 2s linear infinite}
+@keyframes rfFlow{from{stroke-dashoffset:18}to{stroke-dashoffset:0}}
+body.theme-bttf.nav.flux-jumped #retroFluxBox .rf-flow path{stroke:#fff9cc;opacity:.95}
+@media(prefers-reduced-motion:reduce){#retroFluxBox .rf-flow path{animation:none;stroke-dashoffset:0;opacity:.5}}
 </style>
 
 <div class="mapbox"><div id="map"><div id="mapNote" hidden></div><div id="rot"><div id="gmap"></div><div id="lmap" hidden></div></div></div></div>
@@ -1003,7 +1068,54 @@ body.theme-bttf .flux-demo-complete{animation:fluxTestJump .65s ease-out both}
     <circle cx="50" cy="50" r="48" class="g-rim"/><circle cx="50" cy="50" r="45.5" fill="url(#gFace)"/>
     <path class="g-trk" d=""/><path class="g-val" id="gVal" d=""/><g id="gTicks"></g><g id="gSet" class="g-set"><path d="M50 17 L45.6 6.5 H54.4 Z"/></g><g id="gLim" class="g-lim"><circle cx="50" cy="9" r="3.4"/></g></svg><b id="nvSpd">--</b><small>km/h</small><div class="retro-mph retro-only" aria-label="Miles per hour"><b id="retroMPH">--</b><span>MPH</span></div><span class="gset" id="gSetT" hidden></span><span class="lbar"><i id="lbV"></i><em id="lbS"></em></span></div>
 </div>
-<div class="nav-bottom" id="navBottom"><div class="prog" id="nvProg" hidden></div><span class="prog-p" id="nvProgP" hidden></span><div id="retroCircuits" class="retro-only" aria-label="Time circuits"><b id="retroDemoTag" hidden>DEMO</b><div class="tc-row destination"><div class="tc-label">DESTINATION TIME<small id="retroEtaLabel" hidden>EST.</small></div><div class="tc-registers"><div class="tc-cell m"><small>MONTH</small><b id="tcDmonth">---</b></div><div class="tc-cell"><small>DAY</small><b id="tcDday">--</b></div><div class="tc-cell"><small>YEAR</small><b id="tcDyear">----</b></div><div class="tc-cell"><small>HOUR</small><b id="tcDhour">--</b></div><div class="tc-cell"><small>MIN</small><b id="tcDmin">--</b></div><div class="tc-cell ampm"><span id="tcDam">AM</span><span id="tcDpm">PM</span></div></div></div><div class="tc-row present"><div class="tc-label">PRESENT TIME</div><div class="tc-registers"><div class="tc-cell m"><small>MONTH</small><b id="tcPmonth">---</b></div><div class="tc-cell"><small>DAY</small><b id="tcPday">--</b></div><div class="tc-cell"><small>YEAR</small><b id="tcPyear">----</b></div><div class="tc-cell"><small>HOUR</small><b id="tcPhour">--</b></div><div class="tc-cell"><small>MIN</small><b id="tcPmin">--</b></div><div class="tc-cell ampm"><span id="tcPam">AM</span><span id="tcPpm">PM</span></div></div></div><div class="tc-row departed"><div class="tc-label">LAST TIME DEPARTED</div><div class="tc-registers"><div class="tc-cell m"><small>MONTH</small><b id="tcLmonth">---</b></div><div class="tc-cell"><small>DAY</small><b id="tcLday">--</b></div><div class="tc-cell"><small>YEAR</small><b id="tcLyear">----</b></div><div class="tc-cell"><small>HOUR</small><b id="tcLhour">--</b></div><div class="tc-cell"><small>MIN</small><b id="tcLmin">--</b></div><div class="tc-cell ampm"><span id="tcLam">AM</span><span id="tcLpm">PM</span></div></div></div></div><div class="eta"><b id="nvEta">--:--</b><small>着</small></div><div class="meta"><span id="nvSlack"></span><span class="retro-clock retro-only" aria-label="現在時刻"><small>PRESENT</small><b id="retroNow">--:--</b></span><span id="nvRemain">--</span></div><button id="detBtn" class="det" aria-label="迂回を探す">迂回</button><button id="menuBtn" aria-label="詳細">≡</button></div>
+<div class="nav-bottom" id="navBottom"><svg id="retroFluxBox" viewBox="0 0 84 102" role="img" aria-label="Flux capacitor" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="rfMetal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#bfc6c3"/><stop offset=".24" stop-color="#7b8581"/><stop offset=".7" stop-color="#4a5350"/><stop offset="1" stop-color="#727b78"/></linearGradient>
+<linearGradient id="rfGlass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d4e2df" stop-opacity=".24"/><stop offset=".45" stop-color="#526967" stop-opacity=".04"/><stop offset="1" stop-color="#aab9a8" stop-opacity=".12"/></linearGradient>
+<radialGradient id="rfBrass"><stop stop-color="#f6d98c"/><stop offset=".75" stop-color="#a78139"/><stop offset="1" stop-color="#533e23"/></radialGradient>
+<filter id="rfGlow" x="-70%" y="-70%" width="240%" height="240%"><feGaussianBlur stdDeviation="1.8"/></filter>
+</defs>
+<path d="M27 11V6Q27 2 32 2H40Q45 2 45 6V10M49 10V5Q49 1 54 1Q59 1 59 6V11" fill="none" stroke="#454e4b" stroke-width="8" stroke-linecap="round"/>
+<path d="M27 11V6Q27 2 32 2H40Q45 2 45 6V10M49 10V5Q49 1 54 1Q59 1 59 6V11" fill="none" stroke="#a5aeac" stroke-width="5.6" stroke-linecap="round"/>
+<path d="M76 51H81Q83 51 83 55V61Q83 65 79 66H76" fill="url(#rfMetal)" stroke="#313b37" stroke-width="1.2"/>
+<rect x="3" y="9" width="75" height="91" rx="5" fill="url(#rfMetal)" stroke="#26312c" stroke-width="1.5"/>
+<rect x="8" y="14" width="64" height="80" rx="4" fill="#646e69" stroke="#a1aaa5" stroke-width=".6"/>
+<rect x="11" y="28" width="59" height="62" rx="14" fill="#191d1c" stroke="#242928" stroke-width="5"/>
+<rect x="15" y="31" width="51" height="56" rx="9" fill="#111817" stroke="#909b93" stroke-width=".8"/>
+<circle cx="25" cy="41" r="7" fill="url(#rfBrass)" stroke="#a58d4c" stroke-width=".7"/><circle cx="57" cy="41" r="7" fill="url(#rfBrass)" stroke="#a58d4c" stroke-width=".7"/><circle cx="41" cy="78" r="7" fill="url(#rfBrass)" stroke="#a58d4c" stroke-width=".7"/>
+<path d="M22 42V51Q22 55 28 53M60 42V51Q60 55 54 54M42 79H55Q59 79 59 74" fill="none" stroke="#dcbc43" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M22 42V37M60 42V37M42 79H47" stroke="#aa442d" stroke-width="4.4" stroke-linecap="round"/>
+<path d="M27 43L41 58L55 43M41 58V75" fill="none" stroke="#7c683d" stroke-width="5.8" stroke-linecap="round"/>
+<path d="M27 43L41 58L55 43M41 58V75" fill="none" stroke="#ced0b2" stroke-width="4.2" stroke-linecap="round"/>
+<path class="rf-glow" d="M28 44L41 58L54 44M41 58V74" stroke="#ffc460" stroke-width="4.4" fill="none" stroke-linecap="round" filter="url(#rfGlow)" opacity=".48"/>
+<path class="rf-light" d="M28 44L41 58L54 44M41 58V74" stroke="#fff1c7" stroke-width="1.8" stroke-linecap="round" fill="none" opacity=".86"/>
+<g class="rf-flow" fill="none" stroke="#fffbe5" stroke-width="2.7" stroke-linecap="round"><path d="M28 44L41 58"/><path d="M54 44L41 58"/><path d="M41 74L41 58"/></g><circle cx="41" cy="58" r="2" fill="#f9e7b4" stroke="#8f7740" stroke-width=".55"/>
+<rect x="15" y="31" width="51" height="56" rx="9" fill="url(#rfGlass)" pointer-events="none"/>
+<path d="M18 43Q19 35 32 34" fill="none" stroke="#e2e9df" stroke-width=".7" opacity=".35" stroke-linecap="round"/>
+<rect x="14" y="15" width="53" height="5.4" rx=".7" fill="#922f2a"/><rect x="24" y="21" width="34" height="4.9" rx=".7" fill="#922f2a"/><text x="40.5" y="18.8" font-family="Arial,sans-serif" font-size="2.65" font-weight="bold" fill="#fff1e6" text-anchor="middle" letter-spacing=".16">DISCONNECT CAPACITOR DRIVE</text><text x="41" y="24.6" font-family="Arial,sans-serif" font-size="2.7" font-weight="bold" fill="#fff1e6" text-anchor="middle" letter-spacing=".1">BEFORE OPENING</text>
+<rect x="20" y="66" width="43" height="5.5" rx=".5" fill="#9d362c"/><text x="41" y="69.9" font-family="Arial,sans-serif" font-size="3" font-weight="bold" fill="#fff2e9" text-anchor="middle" letter-spacing=".1">SHIELD EYES FROM LIGHT</text>
+<g fill="#c0c9bf" stroke="#313933" stroke-width=".6"><circle cx="8" cy="16" r="1.3"/><circle cx="73" cy="16" r="1.3"/><circle cx="8" cy="94" r="1.3"/><circle cx="73" cy="94" r="1.3"/><rect x="74" y="33" width="4" height="8" rx=".5"/><rect x="74" y="75" width="4" height="8" rx=".5"/></g>
+</svg><svg id="retroAlarm" viewBox="0 0 100 112" aria-label="ドクのアナログ目覚まし時計" role="img" xmlns="http://www.w3.org/2000/svg">
+<defs><linearGradient id="raBronze" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#513222"/><stop offset=".24" stop-color="#daaa77"/><stop offset=".43" stop-color="#8e5635"/><stop offset=".64" stop-color="#493329"/><stop offset=".83" stop-color="#b47d55"/><stop offset="1" stop-color="#3d2a20"/></linearGradient>
+<radialGradient id="raBell" cx=".3" cy=".2" r=".85"><stop stop-color="#f3d3a1"/><stop offset=".33" stop-color="#b67d52"/><stop offset=".72" stop-color="#71452f"/><stop offset="1" stop-color="#38271d"/></radialGradient>
+<radialGradient id="raFace"><stop stop-color="#f1d991"/><stop offset=".7" stop-color="#d6ba77"/><stop offset="1" stop-color="#a78547"/></radialGradient>
+<linearGradient id="raHandle"><stop stop-color="#402c20"/><stop offset=".45" stop-color="#d9bb84"/><stop offset="1" stop-color="#71472c"/></linearGradient>
+<pattern id="raTexture" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M1 1q2 1 0 2q-1-1 2-1M4 4q1-2 2 0" fill="none" stroke="#815b32" stroke-width=".4" opacity=".45"/></pattern>
+</defs>
+<path d="M26 92L21 107Q22 110 26 108L34 96M74 92L79 107Q78 110 74 108L66 96" fill="url(#raHandle)" stroke="#4a3020" stroke-width="1.5"/>
+<path d="M23 26L29 10Q31 4 40 4H60Q69 4 71 10L77 26" fill="none" stroke="#4e3525" stroke-width="4" stroke-linecap="round"/><path d="M23 25L29 10Q31 4 40 4H60Q69 4 71 10L77 25" fill="none" stroke="url(#raHandle)" stroke-width="2.4" stroke-linecap="round"/>
+<g transform="rotate(-23 23 23)"><ellipse cx="23" cy="29" rx="17" ry="5.2" fill="#3a271c"/><path d="M6 28Q7 11 23 11Q39 11 40 28Q23 36 6 28" fill="url(#raBell)" stroke="#59351e" stroke-width="1.2"/><ellipse cx="23" cy="28" rx="16.8" ry="4.2" fill="#67472f" stroke="#d0a471" stroke-width=".7"/><rect x="21" y="7" width="4" height="7" rx="1" fill="url(#raHandle)"/></g>
+<g transform="rotate(23 77 23)"><ellipse cx="77" cy="29" rx="17" ry="5.2" fill="#3a271c"/><path d="M60 28Q61 11 77 11Q93 11 94 28Q77 36 60 28" fill="url(#raBell)" stroke="#59351e" stroke-width="1.2"/><ellipse cx="77" cy="28" rx="16.8" ry="4.2" fill="#67472f" stroke="#d0a471" stroke-width=".7"/><rect x="75" y="7" width="4" height="7" rx="1" fill="url(#raHandle)"/></g>
+<rect x="48" y="18" width="4" height="13" rx="1" fill="url(#raBronze)"/><rect x="47" y="14" width="6" height="6" rx="1.5" fill="#aa8b50" stroke="#50361d" stroke-width=".8"/>
+<circle cx="50" cy="57" r="40" fill="url(#raBronze)" stroke="#39291f" stroke-width="1.6"/><circle cx="50" cy="57" r="36.5" fill="#503626" stroke="#b18256" stroke-width="1.6"/>
+<circle cx="50" cy="57" r="33.5" fill="url(#raFace)" stroke="#36291b" stroke-width="1.4"/><circle cx="50" cy="57" r="32" fill="url(#raTexture)" opacity=".6"/>
+<circle cx="50" cy="57" r="15.4" fill="none" stroke="#8b6d3e" stroke-width=".55" stroke-dasharray=".8 1.6"/>
+<path transform="rotate(0 50 57)" d="M50 43q-5 5 0 10q5-5 0-10m0 2v6" stroke="#957146" stroke-width=".5" fill="none" opacity=".65"/><path transform="rotate(30 50 57)" d="M50 43q-5 5 0 10q5-5 0-10m0 2v6" stroke="#957146" stroke-width=".5" fill="none" opacity=".65"/><path transform="rotate(60 50 57)" d="M50 43q-5 5 0 10q5-5 0-10m0 2v6" stroke="#957146" stroke-width=".5" fill="none" opacity=".65"/><path transform="rotate(90 50 57)" d="M50 43q-5 5 0 10q5-5 0-10m0 2v6" stroke="#957146" stroke-width=".5" fill="none" opacity=".65"/><path transform="rotate(120 50 57)" d="M50 43q-5 5 0 10q5-5 0-10m0 2v6" stroke="#957146" stroke-width=".5" fill="none" opacity=".65"/><path transform="rotate(150 50 57)" d="M50 43q-5 5 0 10q5-5 0-10m0 2v6" stroke="#957146" stroke-width=".5" fill="none" opacity=".65"/><path transform="rotate(180 50 57)" d="M50 43q-5 5 0 10q5-5 0-10m0 2v6" stroke="#957146" stroke-width=".5" fill="none" opacity=".65"/><path transform="rotate(210 50 57)" d="M50 43q-5 5 0 10q5-5 0-10m0 2v6" stroke="#957146" stroke-width=".5" fill="none" opacity=".65"/><path transform="rotate(240 50 57)" d="M50 43q-5 5 0 10q5-5 0-10m0 2v6" stroke="#957146" stroke-width=".5" fill="none" opacity=".65"/><path transform="rotate(270 50 57)" d="M50 43q-5 5 0 10q5-5 0-10m0 2v6" stroke="#957146" stroke-width=".5" fill="none" opacity=".65"/><path transform="rotate(300 50 57)" d="M50 43q-5 5 0 10q5-5 0-10m0 2v6" stroke="#957146" stroke-width=".5" fill="none" opacity=".65"/><path transform="rotate(330 50 57)" d="M50 43q-5 5 0 10q5-5 0-10m0 2v6" stroke="#957146" stroke-width=".5" fill="none" opacity=".65"/><path d="M50.00 29.40L50.00 26.00" stroke="#38291a" stroke-width=".8"/><path d="M53.03 28.16L53.24 26.17" stroke="#6d5731" stroke-width=".35"/><path d="M56.03 28.63L56.45 26.68" stroke="#6d5731" stroke-width=".35"/><path d="M58.96 29.42L59.58 27.52" stroke="#6d5731" stroke-width=".35"/><path d="M61.80 30.51L62.61 28.68" stroke="#6d5731" stroke-width=".35"/><path d="M63.80 33.10L65.50 30.15" stroke="#38291a" stroke-width=".8"/><path d="M67.05 33.54L68.22 31.92" stroke="#6d5731" stroke-width=".35"/><path d="M69.40 35.45L70.74 33.96" stroke="#6d5731" stroke-width=".35"/><path d="M71.55 37.60L73.04 36.26" stroke="#6d5731" stroke-width=".35"/><path d="M73.46 39.95L75.08 38.78" stroke="#6d5731" stroke-width=".35"/><path d="M73.90 43.20L76.85 41.50" stroke="#38291a" stroke-width=".8"/><path d="M76.49 45.20L78.32 44.39" stroke="#6d5731" stroke-width=".35"/><path d="M77.58 48.04L79.48 47.42" stroke="#6d5731" stroke-width=".35"/><path d="M78.37 50.97L80.32 50.55" stroke="#6d5731" stroke-width=".35"/><path d="M78.84 53.97L80.83 53.76" stroke="#6d5731" stroke-width=".35"/><path d="M77.60 57.00L81.00 57.00" stroke="#38291a" stroke-width=".8"/><path d="M78.84 60.03L80.83 60.24" stroke="#6d5731" stroke-width=".35"/><path d="M78.37 63.03L80.32 63.45" stroke="#6d5731" stroke-width=".35"/><path d="M77.58 65.96L79.48 66.58" stroke="#6d5731" stroke-width=".35"/><path d="M76.49 68.80L78.32 69.61" stroke="#6d5731" stroke-width=".35"/><path d="M73.90 70.80L76.85 72.50" stroke="#38291a" stroke-width=".8"/><path d="M73.46 74.05L75.08 75.22" stroke="#6d5731" stroke-width=".35"/><path d="M71.55 76.40L73.04 77.74" stroke="#6d5731" stroke-width=".35"/><path d="M69.40 78.55L70.74 80.04" stroke="#6d5731" stroke-width=".35"/><path d="M67.05 80.46L68.22 82.08" stroke="#6d5731" stroke-width=".35"/><path d="M63.80 80.90L65.50 83.85" stroke="#38291a" stroke-width=".8"/><path d="M61.80 83.49L62.61 85.32" stroke="#6d5731" stroke-width=".35"/><path d="M58.96 84.58L59.58 86.48" stroke="#6d5731" stroke-width=".35"/><path d="M56.03 85.37L56.45 87.32" stroke="#6d5731" stroke-width=".35"/><path d="M53.03 85.84L53.24 87.83" stroke="#6d5731" stroke-width=".35"/><path d="M50.00 84.60L50.00 88.00" stroke="#38291a" stroke-width=".8"/><path d="M46.97 85.84L46.76 87.83" stroke="#6d5731" stroke-width=".35"/><path d="M43.97 85.37L43.55 87.32" stroke="#6d5731" stroke-width=".35"/><path d="M41.04 84.58L40.42 86.48" stroke="#6d5731" stroke-width=".35"/><path d="M38.20 83.49L37.39 85.32" stroke="#6d5731" stroke-width=".35"/><path d="M36.20 80.90L34.50 83.85" stroke="#38291a" stroke-width=".8"/><path d="M32.95 80.46L31.78 82.08" stroke="#6d5731" stroke-width=".35"/><path d="M30.60 78.55L29.26 80.04" stroke="#6d5731" stroke-width=".35"/><path d="M28.45 76.40L26.96 77.74" stroke="#6d5731" stroke-width=".35"/><path d="M26.54 74.05L24.92 75.22" stroke="#6d5731" stroke-width=".35"/><path d="M26.10 70.80L23.15 72.50" stroke="#38291a" stroke-width=".8"/><path d="M23.51 68.80L21.68 69.61" stroke="#6d5731" stroke-width=".35"/><path d="M22.42 65.96L20.52 66.58" stroke="#6d5731" stroke-width=".35"/><path d="M21.63 63.03L19.68 63.45" stroke="#6d5731" stroke-width=".35"/><path d="M21.16 60.03L19.17 60.24" stroke="#6d5731" stroke-width=".35"/><path d="M22.40 57.00L19.00 57.00" stroke="#38291a" stroke-width=".8"/><path d="M21.16 53.97L19.17 53.76" stroke="#6d5731" stroke-width=".35"/><path d="M21.63 50.97L19.68 50.55" stroke="#6d5731" stroke-width=".35"/><path d="M22.42 48.04L20.52 47.42" stroke="#6d5731" stroke-width=".35"/><path d="M23.51 45.20L21.68 44.39" stroke="#6d5731" stroke-width=".35"/><path d="M26.10 43.20L23.15 41.50" stroke="#38291a" stroke-width=".8"/><path d="M26.54 39.95L24.92 38.78" stroke="#6d5731" stroke-width=".35"/><path d="M28.45 37.60L26.96 36.26" stroke="#6d5731" stroke-width=".35"/><path d="M30.60 35.45L29.26 33.96" stroke="#6d5731" stroke-width=".35"/><path d="M32.95 33.54L31.78 31.92" stroke="#6d5731" stroke-width=".35"/><path d="M36.20 33.10L34.50 30.15" stroke="#38291a" stroke-width=".8"/><path d="M38.20 30.51L37.39 28.68" stroke="#6d5731" stroke-width=".35"/><path d="M41.04 29.42L40.42 27.52" stroke="#6d5731" stroke-width=".35"/><path d="M43.97 28.63L43.55 26.68" stroke="#6d5731" stroke-width=".35"/><path d="M46.97 28.16L46.76 26.17" stroke="#6d5731" stroke-width=".35"/><g transform="translate(50.00 33.50) rotate(0)"><rect x="-5.1" y="-5.4" width="10.2" height="10.8" rx="1.7" fill="#cdbb83" stroke="#a28a56" stroke-width=".35"/><text x="0" y="2.65" font-family="Georgia,serif" font-size="7.2" font-weight="bold" text-anchor="middle" fill="#201b13">XII</text></g><g transform="translate(61.75 36.65) rotate(30)"><rect x="-5.1" y="-5.4" width="10.2" height="10.8" rx="1.7" fill="#cdbb83" stroke="#a28a56" stroke-width=".35"/><text x="0" y="2.65" font-family="Georgia,serif" font-size="7.2" font-weight="bold" text-anchor="middle" fill="#201b13">I</text></g><g transform="translate(70.35 45.25) rotate(60)"><rect x="-5.1" y="-5.4" width="10.2" height="10.8" rx="1.7" fill="#cdbb83" stroke="#a28a56" stroke-width=".35"/><text x="0" y="2.65" font-family="Georgia,serif" font-size="7.2" font-weight="bold" text-anchor="middle" fill="#201b13">II</text></g><g transform="translate(73.50 57.00) rotate(90)"><rect x="-5.1" y="-5.4" width="10.2" height="10.8" rx="1.7" fill="#cdbb83" stroke="#a28a56" stroke-width=".35"/><text x="0" y="2.65" font-family="Georgia,serif" font-size="7.2" font-weight="bold" text-anchor="middle" fill="#201b13">III</text></g><g transform="translate(70.35 68.75) rotate(120)"><rect x="-5.1" y="-5.4" width="10.2" height="10.8" rx="1.7" fill="#cdbb83" stroke="#a28a56" stroke-width=".35"/><text x="0" y="2.65" font-family="Georgia,serif" font-size="5.6" font-weight="bold" text-anchor="middle" fill="#201b13">IIII</text></g><g transform="translate(61.75 77.35) rotate(150)"><rect x="-5.1" y="-5.4" width="10.2" height="10.8" rx="1.7" fill="#cdbb83" stroke="#a28a56" stroke-width=".35"/><text x="0" y="2.65" font-family="Georgia,serif" font-size="7.2" font-weight="bold" text-anchor="middle" fill="#201b13">V</text></g><g transform="translate(50.00 80.50) rotate(180)"><rect x="-5.1" y="-5.4" width="10.2" height="10.8" rx="1.7" fill="#cdbb83" stroke="#a28a56" stroke-width=".35"/><text x="0" y="2.65" font-family="Georgia,serif" font-size="7.2" font-weight="bold" text-anchor="middle" fill="#201b13">VI</text></g><g transform="translate(38.25 77.35) rotate(210)"><rect x="-5.1" y="-5.4" width="10.2" height="10.8" rx="1.7" fill="#cdbb83" stroke="#a28a56" stroke-width=".35"/><text x="0" y="2.65" font-family="Georgia,serif" font-size="7.2" font-weight="bold" text-anchor="middle" fill="#201b13">VII</text></g><g transform="translate(29.65 68.75) rotate(240)"><rect x="-5.1" y="-5.4" width="10.2" height="10.8" rx="1.7" fill="#cdbb83" stroke="#a28a56" stroke-width=".35"/><text x="0" y="2.65" font-family="Georgia,serif" font-size="5.6" font-weight="bold" text-anchor="middle" fill="#201b13">VIII</text></g><g transform="translate(26.50 57.00) rotate(270)"><rect x="-5.1" y="-5.4" width="10.2" height="10.8" rx="1.7" fill="#cdbb83" stroke="#a28a56" stroke-width=".35"/><text x="0" y="2.65" font-family="Georgia,serif" font-size="7.2" font-weight="bold" text-anchor="middle" fill="#201b13">IX</text></g><g transform="translate(29.65 45.25) rotate(300)"><rect x="-5.1" y="-5.4" width="10.2" height="10.8" rx="1.7" fill="#cdbb83" stroke="#a28a56" stroke-width=".35"/><text x="0" y="2.65" font-family="Georgia,serif" font-size="7.2" font-weight="bold" text-anchor="middle" fill="#201b13">X</text></g><g transform="translate(38.25 36.65) rotate(330)"><rect x="-5.1" y="-5.4" width="10.2" height="10.8" rx="1.7" fill="#cdbb83" stroke="#a28a56" stroke-width=".35"/><text x="0" y="2.65" font-family="Georgia,serif" font-size="7.2" font-weight="bold" text-anchor="middle" fill="#201b13">XI</text></g>
+<g id="raH" transform="rotate(0 50 57)"><path d="M50 60L48.9 56Q44 53.5 48 50.5L50 43L52 50.5Q56 53.5 51.1 56L50 60Z" fill="#211d18" stroke="#32281e" stroke-width=".5"/><circle cx="50" cy="52.4" r="1.2" fill="#c9ad6b"/></g>
+<g id="raM" transform="rotate(0 50 57)"><path d="M50 62L48.9 56Q46.5 52 49 48L50 29L51 48Q53.5 52 51.1 56L50 62Z" fill="#201b16" stroke="#30291d" stroke-width=".5"/><circle cx="50" cy="50.5" r=".85" fill="#c9ad6b"/></g>
+<circle cx="50" cy="57" r="2.3" fill="#171712" stroke="#bda066" stroke-width=".65"/>
+<path d="M23 43Q31 28 51 24" stroke="#fff2b0" stroke-width="1" opacity=".5" fill="none" stroke-linecap="round"/>
+</svg><div class="prog" id="nvProg" hidden></div><span class="prog-p" id="nvProgP" hidden></span><div id="retroCircuits" class="retro-only" aria-label="Time circuits"><b id="retroDemoTag" hidden>DEMO</b><div class="tc-row destination"><div class="tc-label">DESTINATION TIME<small id="retroEtaLabel" hidden>EST.</small></div><div class="tc-registers"><div class="tc-cell m"><small>MONTH</small><b id="tcDmonth">---</b></div><div class="tc-cell"><small>DAY</small><b id="tcDday">--</b></div><div class="tc-cell"><small>YEAR</small><b id="tcDyear">----</b></div><div class="tc-cell"><small>HOUR</small><b id="tcDhour">--</b></div><div class="tc-cell"><small>MIN</small><b id="tcDmin">--</b></div><div class="tc-cell ampm"><span id="tcDam">AM</span><span id="tcDpm">PM</span></div></div></div><div class="tc-row present"><div class="tc-label">PRESENT TIME</div><div class="tc-registers"><div class="tc-cell m"><small>MONTH</small><b id="tcPmonth">---</b></div><div class="tc-cell"><small>DAY</small><b id="tcPday">--</b></div><div class="tc-cell"><small>YEAR</small><b id="tcPyear">----</b></div><div class="tc-cell"><small>HOUR</small><b id="tcPhour">--</b></div><div class="tc-cell"><small>MIN</small><b id="tcPmin">--</b></div><div class="tc-cell ampm"><span id="tcPam">AM</span><span id="tcPpm">PM</span></div></div></div><div class="tc-row departed"><div class="tc-label">LAST TIME DEPARTED</div><div class="tc-registers"><div class="tc-cell m"><small>MONTH</small><b id="tcLmonth">---</b></div><div class="tc-cell"><small>DAY</small><b id="tcLday">--</b></div><div class="tc-cell"><small>YEAR</small><b id="tcLyear">----</b></div><div class="tc-cell"><small>HOUR</small><b id="tcLhour">--</b></div><div class="tc-cell"><small>MIN</small><b id="tcLmin">--</b></div><div class="tc-cell ampm"><span id="tcLam">AM</span><span id="tcLpm">PM</span></div></div></div></div><div class="eta"><b id="nvEta">--:--</b><small>着</small></div><div class="meta"><span id="nvSlack"></span><span class="retro-clock retro-only" aria-label="現在時刻"><small>PRESENT</small><b id="retroNow">--:--</b></span><span id="nvRemain">--</span></div><button id="detBtn" class="det" aria-label="迂回を探す">迂回</button><button id="menuBtn" aria-label="詳細">≡</button></div>
 <div id="fluxIdle" hidden><span id="fluxIdleLabel">FLUX CAPACITOR ARMED</span><b id="fluxIdleTime"></b></div><div id="retroBoot" aria-hidden="true"><svg class="flux-icon" viewBox="0 0 42 42"><path d="M8 6L21 22L34 6M21 22L21 36"/></svg><b>TIME CIRCUITS ON</b></div><div class="sheet-bg" id="sheetBg"></div>
 <div class="app">
  <div class="col">
@@ -1269,11 +1381,26 @@ function circuitRow(prefix,ms){
   $(prefix+"am").classList.toggle("on",p.ampm==="am");
   $(prefix+"pm").classList.toggle("on",p.ampm==="pm");
 }
+
+function docAlarmAngles(ms){
+  const d=new Date(ms),h=d.getHours()%12,m=d.getMinutes(),s=d.getSeconds();
+  return {hour:h*30+m*.5+s/120,minute:m*6+s*.1};
+}
+function syncDocAlarm(){
+  if(SET.theme!=="bttf"||document.hidden||!document.body.classList.contains("nav"))return;
+  const a=docAlarmAngles(nowMs());
+  $("raH").setAttribute("transform","rotate("+a.hour+" 50 57)");
+  $("raM").setAttribute("transform","rotate("+a.minute+" 50 57)");
+}
+setInterval(syncDocAlarm,1000);
+document.addEventListener("visibilitychange",syncDocAlarm);
+
 function mileReading(kmh){
   return Number.isFinite(kmh)&&kmh>=0?String(Math.round(kmh/1.609344)):"--";
 }
 function syncRetroCircuits(fresh,drState){
   if(SET.theme!=="bttf")return;
+  syncDocAlarm();
   const demo=!!timer,now=nowMs();
   // Do not claim an exact ETA if GPS is unconfirmed. A retained estimate is marked as such.
   const eta=Number.isFinite(RESTI.eta)&&RESTI.eta>0?RESTI.eta:null;
@@ -1320,6 +1447,7 @@ function fluxUi(){
   $("fluxIdle").hidden=!on||(!fluxGate.armed&&!fluxDepartAt);
   $("fluxIdleLabel").textContent=fluxGate.armed?"FLUX CAPACITOR ARMED":"LAST TIME DEPARTED";
   $("fluxIdleTime").textContent=fluxDepartAt?fluxStamp(fluxDepartAt):"";
+  document.body.classList.toggle("flux-armed",on&&fluxGate.armed);
   document.body.classList.toggle("flux-jumped",on&&fluxDepartAt!=null);
 }
 function fluxCancel(clear=false){
@@ -2306,7 +2434,7 @@ function updSnap(){
 function updOnRoute(){if(!curPos){onRouteF=true;return;}if(onRouteF&&offD>0.15)onRouteF=false;else if(!onRouteF&&offD<0.08)onRouteF=true;}
 /* ---- 滑らかな追従：GPSは1秒に1回程度なので、その間は速度から先読みして毎フレーム動かす ---- */
 /* ---- 版：詳細画面に出す。開いた時・画面を戻した時に新しい版があれば知らせる（GitHub Pagesは最大10分ほど古い版を見せることがある） ---- */
-const BUILD="2026-12-29 15:08";
+const BUILD="2026-12-29 16:14";
 // 新しい版：案内中でなければ自動で読み込み直す（ホーム画面のアプリを開いた時も）。案内中はバーを出してタップで更新
 function hardReload(){try{if(!localStorage.getItem("updFrom"))localStorage.setItem("updFrom",BUILD);}catch(e){}location.replace(location.pathname+"?v="+Date.now()+(LEGACY_MAP?"&map=google":""));}
 async function checkUpdate(auto){
@@ -3817,11 +3945,18 @@ function skiDb(){
 function fitStack(){
   const st=$("navStack"),bb=$("navBottom");if(!st||!bb)return;
   const cs=getComputedStyle(bb),bbTop=innerHeight-(parseFloat(cs.bottom)||8)-bb.offsetHeight;
-  if(SET.theme==="bttf"&&bb.offsetHeight>0)document.body.style.setProperty("--tc-bottom-h",bb.offsetHeight+"px");
+  if(SET.theme==="bttf"&&MODE==="nav"){
+    const style=document.body.style,eco=$("navEco"),alarm=$("retroAlarm");
+    const write=(k,n)=>{const v=Math.ceil(n)+"px";if(style.getPropertyValue(k)!==v)style.setProperty(k,v)};
+    if(bb.offsetHeight>0)write("--tc-bottom-h",bb.offsetHeight);
+    write("--tc-speed-h",eco?.offsetHeight||0);write("--tc-alarm-h",alarm?.getBoundingClientRect().height||0);
+    write("--tc-speed-w",eco?.offsetWidth||0);write("--tc-alarm-w",alarm?.getBoundingClientRect().width||0);
+    document.body.classList.remove("stfit");return;
+  }
   let low=0;for(const c of st.children)if(!c.hidden&&c.offsetParent!==null)low=Math.max(low,c.getBoundingClientRect().bottom);
   document.body.classList.toggle("stfit",MODE==="nav"&&low>bbTop-6);
 }
-if(window.ResizeObserver){const ro=new ResizeObserver(()=>fitStack());ro.observe($("navStack"));ro.observe($("navBottom"));}
+if(window.ResizeObserver){const ro=new ResizeObserver(()=>fitStack());ro.observe($("navStack"));ro.observe($("navBottom"));ro.observe($("navEco"));ro.observe($("retroAlarm"));}
 addEventListener("resize",fitStack);
 let planSeq=0;
 async function planRoute(){
