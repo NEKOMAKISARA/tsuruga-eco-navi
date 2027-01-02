@@ -66,7 +66,7 @@
       "statusAt": "2027-01-02T15:08:00+09:00",
       "status": "partial",
       "source": "https://www.hakubavalley.com/weather/",
-      "note": "HAKUBA VALLEY公式：一部可能",
+      "note": "HAKUBA VALLEY公式1/2 15:08一部可能。ゴンドラ上下区間など待機調査、からまつ運行表示。スカイライナーⅡは安全点検のため運休・再開未定（https://hakubakan.com/ski-resort/20261231/）。リゾート公式1/2山頂250cm・山麓125cm（https://www.tsugaike.gr.jp/）。",
       "extent": "part",
       "observedSnowCm": 120,
       "observedAt": "2027-01-02T15:08:00+09:00",
@@ -309,17 +309,17 @@
       "openCourses": null
     },
     "川場スキー場": {
-      "asOf": "2027-01-01",
+      "asOf": "2027-01-02",
       "status": "partial",
       "source": "https://www.kawaba.co.jp/topics/475/",
-      "note": "クリスタル・桜川・白鳥ダウンヒル・ファーストステップの4滑走区画、4リフト運行予定。1/2高手ダウンヒル追加予定。",
-      "openCourses": 4,
+      "note": "1/2公式滑走可能欄：クリスタル、桜川、白鳥ダウンヒル、高手ダウンヒル、ファーストステップの5滑走区画。4リフトは運行予定表記。",
+      "openCourses": 5,
       "extent": "part",
       "observedSnowCm": 70,
       "observedAt": "2026-12-30T06:33:00+09:00",
       "observedSource": "https://www.kawaba.co.jp/",
       "observedPoint": "公式発表・測定地点未指定",
-      "statusAt": "2027-01-01"
+      "statusAt": "2027-01-02"
     },
     "野沢温泉スキー場": {
       "asOf": "2026-12-31",
@@ -597,17 +597,20 @@
       "openedSource": "https://www.naspa.co.jp/ski/news/news/entry-1162.html"
     },
     "八海山山麓スキー場": {
-      "asOf": "2026-12-31",
-      "status": "closed",
-      "source": "https://hakkai36.com/",
-      "openCourses": 0,
-      "note": "積雪不足で営業延期、6コース全て閉鎖。",
-      "statusAt": "2026-12-31T07:25:00+09:00",
-      "observedSnowCm": 30,
-      "observedAt": "2026-12-31T07:25:00+09:00",
-      "observedSource": "https://hakkai36.com/",
+      "asOf": "2027-01-02",
+      "status": "partial",
+      "source": "https://hakkai36.com/gelande_info/",
+      "openCourses": null,
+      "note": "1/2今季営業開始。7:50公式積雪50cm。滑走コース数は未確認、雪不足・ブッシュ注意。",
+      "statusAt": "2027-01-02T07:50:00+09:00",
+      "observedSnowCm": 50,
+      "observedAt": "2027-01-02T07:50:00+09:00",
+      "observedSource": "https://hakkai36.com/gelande_info/",
       "observedPoint": "公式発表・測定地点未指定",
-      "totalCourses": 6
+      "totalCourses": 6,
+      "extent": "part",
+      "openedOn": "2027-01-02",
+      "openedSource": "https://hakkai36.com/info/%E6%9C%AC%E6%97%A5%E3%82%AA%E3%83%BC%E3%83%97%E3%83%B3%E3%80%801%E6%9C%882%E6%97%A5/"
     },
     "プレジデントリゾート軽井沢　軽井沢スノーパーク": {
       "asOf": "2026-12-24",
@@ -797,17 +800,20 @@
       "plannedOpen": "2026-12-25"
     },
     "かたしな高原スキー場": {
-      "asOf": "2026-12-26",
+      "asOf": "2027-01-02",
       "status": "partial",
-      "source": "https://katashinakogen.co.jp/",
-      "note": "26日営業開始、第1リフト（黄色）・あやめコースのみ、滑走10%。スキー専用。積雪20cm。",
-      "openCourses": 1,
+      "source": "https://katashinakogen.co.jp/today/",
+      "note": "公式本日表7/13滑走区画（たかね非圧雪を含む）、第1・5・6リフト運行。スキー専用。1/3もくせい追加予定。",
+      "openCourses": 7,
       "extent": "part",
       "openedOn": "2026-12-26",
       "openedSource": "https://katashinakogen.co.jp/",
-      "observedSnowCm": 20,
-      "observedSource": "https://katashinakogen.co.jp/",
-      "observedPoint": "公式発表・測定地点未指定"
+      "observedSnowCm": 50,
+      "observedSource": "https://katashinakogen.co.jp/winter/",
+      "observedPoint": "公式発表・測定地点未指定",
+      "statusAt": "2027-01-02",
+      "totalCourses": 13,
+      "observedAt": "2027-01-02"
     },
     "池の平スノーパーク": {
       "asOf": "2026-12-29",
@@ -964,12 +970,19 @@
       "extent": "part"
     },
     "オグナほたかスキー場": {
-      "asOf": "2026-12-30",
-      "status": "closed",
-      "source": "https://k-hotaka.jp/ogna/news/3124/",
-      "note": "12/30発表：12/31開業見送り、1/2目標で準備中（未確定）。",
-      "openCourses": 0,
-      "statusAt": "2026-12-30"
+      "asOf": "2027-01-02",
+      "status": "partial",
+      "source": "https://k-hotaka.jp/ogna/slope-guide/",
+      "note": "1/2今季営業開始。6:34公式表で第1ゲレンデ・ロマンス・連絡コース3本、第1ペア・第2ロマンス運行。雪薄・ブッシュ注意。",
+      "openCourses": 3,
+      "statusAt": "2027-01-02T06:34:00+09:00",
+      "extent": "part",
+      "openedOn": "2027-01-02",
+      "openedSource": "https://k-hotaka.jp/ogna/slope-guide/",
+      "observedSnowCm": 40,
+      "observedAt": "2027-01-02",
+      "observedSource": "https://yukiyama-web.com/skiarea/99/topics/5067",
+      "observedPoint": "スキー場公式投稿・測定地点未指定"
     },
     "ピラタス蓼科スノーリゾート": {
       "asOf": "2026-12-25",
